@@ -1044,6 +1044,104 @@
       flex-shrink: 0;
     }
 
+
+    /* OPT-IN: QUERO APARECER PARA COMPRADORES */
+    .optin-card {
+      background: var(--white);
+      border: 2px solid #BFDBFE;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .optin-card.active-optin {
+      border-color: var(--green);
+      background: #F0FDF4;
+    }
+    .optin-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .switch-wrap {
+      position: relative;
+      display: inline-block;
+      width: 56px;
+      height: 32px;
+      flex-shrink: 0;
+    }
+    .switch-wrap input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: #CBD5E1;
+      transition: .25s;
+      border-radius: 999px;
+    }
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 24px;
+      width: 24px;
+      left: 4px;
+      bottom: 4px;
+      background-color: white;
+      transition: .25s;
+      border-radius: 50%;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+    input:checked + .slider { background-color: var(--green); }
+    input:checked + .slider:before { transform: translateX(24px); }
+
+
+    /* MAPA NO PAINEL PREMIUM */
+    .map-card {
+      background: var(--white);
+      border: 2px solid #BFDBFE;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .map-frame-wrap {
+      width: 100%;
+      height: 240px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #D1D5DB;
+      background: #EBF5FF;
+      margin: 10px 0;
+      position: relative;
+    }
+    .map-frame-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .map-actions-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-map-sm {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--blue-light);
+      background: var(--blue-soft);
+      color: var(--blue-dark);
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .btn-map-sm:active { background: var(--blue-light); color: var(--white); }
+
     /* ESTILO DE IMPRESSÃO / PDF NATIVO 100% OFFLINE */
     @media print {
       body {
@@ -1199,6 +1297,14 @@
             <div class="input-row">
               <input type="text" id="p-cidade" placeholder="Ex.: Campo Maior - PI" oninput="saveAll()" />
               <button type="button" class="btn-voice" onclick="startVoice('p-cidade', false)" title="Falar cidade">🎤</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="p-cep">CEP da Fazenda ou Cidade</label>
+            <div class="input-row">
+              <input type="text" id="p-cep" inputmode="numeric" maxlength="9" placeholder="Ex.: 64280-000" oninput="saveAll()" />
+              <button type="button" class="btn-voice" onclick="startVoice('p-cep', true)" title="Falar CEP">🎤</button>
             </div>
           </div>
 
@@ -1728,6 +1834,30 @@
           Dica: ao tocar em "Gerar PDF", escolha <strong>Salvar como PDF</strong> na tela do seu celular (funciona sem internet).
         </p>
       </div>
+
+      <!-- OPT-IN DO PRODUTOR: QUERO APARECER PARA COMPRADORES -->
+      <div id="optin-card" class="optin-card no-print">
+        <div class="optin-row">
+          <div>
+            <strong style="font-size:1.02rem; color:var(--blue-dark); display:block;">🤝 Quero aparecer para compradores</strong>
+            <span id="optin-desc" style="font-size:0.84rem; color:var(--gray-dark); display:block; margin-top:3px;">
+              🔒 <strong>Modo Privado:</strong> seus dados ficam só no seu celular. Ative quando achar que sua produção e documentação estão prontas para laticínios, cooperativas e governo.
+            </span>
+          </div>
+          <label class="switch-wrap" title="Ativar visibilidade para compradores">
+            <input type="checkbox" id="p-visivel" onchange="toggleOptIn()" />
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div id="optin-send-wrap" style="display:none; margin-top:12px; padding-top:12px; border-top:1px dashed #86EFAC;">
+          <button type="button" class="btn btn-primary" onclick="sendToBuyersBase()">
+            📤 Enviar meu LeitePass para a Base de Compradores
+          </button>
+          <p style="font-size:0.78rem; color:#166534; text-align:center; margin-top:6px;">
+            Autorização LGPD: você pode desativar esta opção quando quiser.
+          </p>
+        </div>
+      </div>
     </section>
 
 
@@ -1894,8 +2024,31 @@
         </div>
       </div>
 
+      <!-- MAPA INTERATIVO DE LOCALIZAÇÃO POR CEP -->
+      <div class="map-card no-print">
+        <div class="card-title" style="margin-bottom:2px;">🗺️ Mapa de Produtores por CEP</div>
+        <p id="map-selected-label" style="font-size:0.84rem; color:var(--gray-dark);">
+          Exibindo: <strong>Fazenda Carnaúba Leiteira — CEP 64280-000 (Campo Maior - PI)</strong>
+        </p>
+        <div class="map-frame-wrap">
+          <iframe id="premium-map-iframe" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            src="https://maps.google.com/maps?q=64280-000%20Campo%20Maior%20PI&t=&z=12&ie=UTF8&iwloc=&output=embed">
+          </iframe>
+        </div>
+        <div class="grid-2">
+          <a id="btn-open-gmaps" class="btn btn-primary" style="padding:10px 12px; font-size:0.88rem;"
+             href="https://www.google.com/maps/search/?api=1&query=64280-000+Campo+Maior+PI" target="_blank" rel="noopener">
+            📍 Abrir no Google Maps / Street View
+          </a>
+          <button type="button" class="btn btn-whatsapp" style="padding:10px 12px; font-size:0.88rem;" onclick="openMultiRouteMaps()">
+            🚛 Traçar Rota da Bacia
+          </button>
+        </div>
+      </div>
+
       <!-- LISTA DE PRODUTORES MAPEADOS -->
       <div id="premium-producers-list">
+        <div id="my-farm-premium-slot"></div>
         <div class="producer-row" data-tags="saudavel cpf gov">
           <div class="producer-row-top">
             <div>
@@ -1911,6 +2064,11 @@
             <span class="ptag ptag-green">🟢 Custo Saudável</span>
             <span class="ptag ptag-green">✅ CPF Gado: 70%</span>
             <span class="ptag">🏛️ CAF + CAR Ativos</span>
+            <span class="ptag">📮 CEP: 64280-000</span>
+          </div>
+          <div class="map-actions-row no-print">
+            <button type="button" class="btn-map-sm" onclick="focusMap('Fazenda Carnaúba Leiteira', '64280-000', 'Campo Maior - PI')">🗺️ Ver no Mapa</button>
+            <a class="btn-map-sm" href="https://www.google.com/maps/search/?api=1&query=64280-000+Campo+Maior+PI" target="_blank" rel="noopener">📍 Google Maps</a>
           </div>
         </div>
 
@@ -1929,6 +2087,11 @@
             <span class="ptag ptag-green">🟢 Custo Saudável</span>
             <span class="ptag ptag-green">✅ CPF Gado: 90%</span>
             <span class="ptag">🏛️ Apto PNAE / PAA</span>
+            <span class="ptag">📮 CEP: 64290-000</span>
+          </div>
+          <div class="map-actions-row no-print">
+            <button type="button" class="btn-map-sm" onclick="focusMap('Sítio Riacho Verde', '64290-000', 'Altos - PI')">🗺️ Ver no Mapa</button>
+            <a class="btn-map-sm" href="https://www.google.com/maps/search/?api=1&query=64290-000+Altos+PI" target="_blank" rel="noopener">📍 Google Maps</a>
           </div>
         </div>
 
@@ -1947,6 +2110,11 @@
             <span class="ptag ptag-yellow">🟡 Alerta de Custo</span>
             <span class="ptag">✅ CPF Gado: 60%</span>
             <span class="ptag">🏛️ CAF Ativo</span>
+            <span class="ptag">📮 CEP: 64110-000</span>
+          </div>
+          <div class="map-actions-row no-print">
+            <button type="button" class="btn-map-sm" onclick="focusMap('Fazenda Boa Vista', '64110-000', 'José de Freitas - PI')">🗺️ Ver no Mapa</button>
+            <a class="btn-map-sm" href="https://www.google.com/maps/search/?api=1&query=64110-000+Jose+de+Freitas+PI" target="_blank" rel="noopener">📍 Google Maps</a>
           </div>
         </div>
 
@@ -1965,6 +2133,11 @@
             <span class="ptag ptag-green">🟢 Custo Saudável</span>
             <span class="ptag ptag-green">✅ CPF Gado: 80%</span>
             <span class="ptag">❄️ Tanque Resfriador</span>
+            <span class="ptag">📮 CEP: 64120-000</span>
+          </div>
+          <div class="map-actions-row no-print">
+            <button type="button" class="btn-map-sm" onclick="focusMap('Sítio Olho d\'Água', '64120-000', 'União - PI')">🗺️ Ver no Mapa</button>
+            <a class="btn-map-sm" href="https://www.google.com/maps/search/?api=1&query=64120-000+Uniao+PI" target="_blank" rel="noopener">📍 Google Maps</a>
           </div>
         </div>
       </div>
@@ -2091,6 +2264,7 @@
         b.classList.toggle('active', b.dataset.tab === tabId);
       });
       if (tabId === 'tab-leitepass') updateLeitePass();
+      if (tabId === 'tab-painel-premium') renderMyFarmInPremium();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -2488,6 +2662,7 @@
         pNome: document.getElementById('p-nome').value,
         pFazenda: document.getElementById('p-fazenda').value,
         pCidade: document.getElementById('p-cidade').value,
+        pCep: document.getElementById('p-cep').value,
         pRebanho: document.getElementById('p-rebanho').value,
         pCanal: document.getElementById('p-canal').value,
         pClima: document.getElementById('p-clima').value,
@@ -2499,7 +2674,8 @@
         cOutros: document.getElementById('c-outros').value,
         cMetaExtra: document.getElementById('c-meta-extra').value,
         cpfChecks,
-        transactions
+        transactions,
+        pVisivel: document.getElementById('p-visivel').checked
       };
       localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
     }
@@ -2512,6 +2688,7 @@
           document.getElementById('p-nome').value = d.pNome || '';
           document.getElementById('p-fazenda').value = d.pFazenda || '';
           document.getElementById('p-cidade').value = d.pCidade || '';
+          document.getElementById('p-cep').value = d.pCep || '';
           document.getElementById('p-rebanho').value = d.pRebanho || '';
           if (d.pCanal) document.getElementById('p-canal').value = d.pCanal;
           if (d.pClima) document.getElementById('p-clima').value = d.pClima;
@@ -2529,11 +2706,13 @@
             });
           }
           if (Array.isArray(d.transactions)) transactions = d.transactions;
+          if (typeof d.pVisivel === 'boolean') document.getElementById('p-visivel').checked = d.pVisivel;
         } catch (e) {}
       }
       renderTransactions();
       updateCPF();
       calcAll();
+      toggleOptIn(true);
     }
 
     /* INÍCIO FUNÇÕES DEMO (PODEM SER REMOVIDAS APÓS O PITCH) */
@@ -2541,6 +2720,7 @@
       document.getElementById('p-nome').value = 'Antônio Carlos Ferreira';
       document.getElementById('p-fazenda').value = 'Fazenda Carnaúba Leiteira';
       document.getElementById('p-cidade').value = 'Campo Maior - PI';
+      document.getElementById('p-cep').value = '64280-000';
       document.getElementById('p-rebanho').value = '42';
       document.getElementById('p-canal').value = 'Cooperativa de Leite';
       document.getElementById('p-clima').value = 'Tempo de Seca';
@@ -2565,6 +2745,7 @@
       renderTransactions();
       updateCPF();
       calcAll();
+      toggleOptIn(true);
       updateLeitePass();
       showToast('⚡ Dados de exemplo carregados para o Pitch!');
     }
@@ -2575,6 +2756,97 @@
     }
     /* FIM FUNÇÕES DEMO */
 
+
+
+    // Opt-in: Quero aparecer para compradores
+    function toggleOptIn(silent) {
+      const checked = document.getElementById('p-visivel').checked;
+      const card = document.getElementById('optin-card');
+      const desc = document.getElementById('optin-desc');
+      const sendWrap = document.getElementById('optin-send-wrap');
+
+      card.classList.toggle('active-optin', checked);
+      sendWrap.style.display = checked ? 'block' : 'none';
+
+      if (checked) {
+        desc.innerHTML = '🌍 <strong>Visível para Compradores:</strong> sua fazenda já pode aparecer no Painel Premium de laticínios, cooperativas e prefeituras.';
+        if (!silent) showToast('🌍 Visibilidade para compradores ativada!');
+      } else {
+        desc.innerHTML = '🔒 <strong>Modo Privado:</strong> seus dados ficam só no seu celular. Ative quando achar que sua produção e documentação estão prontas para laticínios, cooperativas e governo.';
+        if (!silent) showToast('🔒 Modo privado ativado.');
+      }
+      renderMyFarmInPremium();
+      saveAll();
+    }
+
+    function sendToBuyersBase() {
+      updateLeitePass();
+      const m = getMetrics();
+      const cpf = getCPFProgress();
+      const nome = document.getElementById('p-nome').value || 'Produtor(a)';
+      const fazenda = document.getElementById('p-fazenda').value || 'Minha Fazenda';
+      const cidade = document.getElementById('p-cidade').value || 'Cidade/UF';
+      const dist = document.getElementById('p-distancia').value || '0';
+
+      const msg = `*🤝 AUTORIZAÇÃO LEITEPASS — QUERO APARECER PARA COMPRADORES*\n` +
+        `Autorizo a inclusão dos dados abaixo no Painel de Compradores e Poder Público:\n\n` +
+        `• *Fazenda:* ${fazenda}\n` +
+        `• *Produtor:* ${nome} (${cidade})\n` +
+        `• *Produção:* ${m.litrosDia} L/dia (${m.vacas} vacas dando leite)\n` +
+        `• *Custo/Litro:* ${fmtBRL(m.custoLitro)} (${m.pctCusto.toFixed(0)}% da venda)\n` +
+        `• *Distância até entrega:* ${dist} km\n` +
+        `• *CPF do Gado:* ${cpf.pct}% (${cpf.done}/10 passos)\n\n` +
+        `_Enviado via aplicativo LeitePass_`;
+
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    function renderMyFarmInPremium() {
+      const slot = document.getElementById('my-farm-premium-slot');
+      if (!slot) return;
+      const checked = document.getElementById('p-visivel').checked;
+      if (!checked) {
+        slot.innerHTML = '';
+        return;
+      }
+      const m = getMetrics();
+      const cpf = getCPFProgress();
+      const nome = document.getElementById('p-nome').value || 'Produtor Cadastrado';
+      const fazenda = document.getElementById('p-fazenda').value || 'Minha Propriedade';
+      const cidade = document.getElementById('p-cidade').value || 'Piauí';
+      const dist = document.getElementById('p-distancia').value || '10';
+      const cep = document.getElementById('p-cep').value || '64280-000';
+      const tags = [m.status === 'verde' ? 'saudavel' : '', cpf.pct >= 70 ? 'cpf' : '', 'gov'].join(' ');
+      const statusTag = m.status === 'verde'
+        ? '<span class="ptag ptag-green">🟢 Custo Saudável</span>'
+        : m.status === 'amarelo'
+          ? '<span class="ptag ptag-yellow">🟡 Alerta de Custo</span>'
+          : '<span class="ptag" style="background:var(--red-bg);color:#991B1B;">🔴 Custo Alto</span>';
+
+      slot.innerHTML = `
+        <div class="producer-row ${m.status !== 'verde' ? 'warn' : ''}" data-tags="${tags}" style="border-top: 2px solid var(--blue-light);">
+          <div class="producer-row-top">
+            <div>
+              <h4>⭐ ${fazenda} <small style="color:var(--green);">(Recém-enviado)</small></h4>
+              <div style="font-size:0.82rem; color:var(--gray-dark);">Produtor: ${nome} • ${cidade}</div>
+            </div>
+            <strong style="color:var(--blue-dark); font-size:0.95rem;">📍 ${dist} km</strong>
+          </div>
+          <div style="font-size:0.86rem; color:var(--black);">
+            🥛 <strong>${m.litrosDia} L/dia</strong> (${m.vacas} vacas) • Custo: <strong>${fmtBRL(m.custoLitro)}/L</strong> (${m.pctCusto.toFixed(0)}% da venda)
+          </div>
+          <div class="producer-tags">
+            ${statusTag}
+            <span class="ptag ${cpf.pct >= 70 ? 'ptag-green' : ''}">✅ CPF Gado: ${cpf.pct}%</span>
+            <span class="ptag">📮 CEP: ${cep}</span>
+          </div>
+          <div class="map-actions-row no-print">
+            <button type="button" class="btn-map-sm" onclick="focusMap('${fazenda.replace(/'/g, '')}', '${cep}', '${cidade.replace(/'/g, '')}')">🗺️ Ver no Mapa</button>
+            <a class="btn-map-sm" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(cep + ' ' + cidade)}" target="_blank" rel="noopener">📍 Google Maps</a>
+          </div>
+        </div>
+      `;
+    }
 
     // Aba Parceiros (Comprador / Poder Público + Chave Premium)
     function switchRole(role) {
@@ -2606,6 +2878,26 @@
         const tags = row.dataset.tags || '';
         row.style.display = (tag === 'todos' || tags.includes(tag)) ? 'block' : 'none';
       });
+    }
+
+
+    // Mapa interativo por CEP no Painel Premium
+    function focusMap(nomeFazenda, cep, cidade) {
+      const q = encodeURIComponent(`${cep} ${cidade}`);
+      document.getElementById('map-selected-label').innerHTML =
+        `Exibindo: <strong>${nomeFazenda} — CEP ${cep} (${cidade})</strong>`;
+      document.getElementById('premium-map-iframe').src =
+        `https://maps.google.com/maps?q=${q}&t=&z=12&ie=UTF8&iwloc=&output=embed`;
+      document.getElementById('btn-open-gmaps').href =
+        `https://www.google.com/maps/search/?api=1&query=${q}`;
+      document.getElementById('premium-map-iframe').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      showToast(`🗺️ Mapa centralizado em ${nomeFazenda}`);
+    }
+
+    function openMultiRouteMaps() {
+      const myCep = document.getElementById('p-cep').value || '64280-000';
+      const url = `https://www.google.com/maps/dir/Teresina+PI/${encodeURIComponent(myCep)}/64290-000+Altos+PI/64110-000+Jose+de+Freitas+PI`;
+      window.open(url, '_blank');
     }
 
     function sharePremiumReport() {
