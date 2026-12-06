@@ -66,6 +66,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      cursor: pointer;
     }
 
     .brand-icon {
@@ -137,6 +138,111 @@
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(4px); }
       to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* BOTÃO VOLTAR AO INÍCIO */
+    .back-home-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--white);
+      color: var(--blue-dark);
+      border: 2px solid #BFDBFE;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      cursor: pointer;
+    }
+    .back-home-btn:active { background: var(--blue-soft); }
+
+    /* TELA INICIAL (GUIA DE BOTÕES GRANDES) */
+    .home-hero {
+      background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue-light) 100%);
+      color: var(--white);
+      border-radius: 16px;
+      padding: 20px 18px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .home-hero h2 {
+      font-size: 1.35rem;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+    .home-hero p {
+      font-size: 0.94rem;
+      color: #E0F2FE;
+      line-height: 1.4;
+    }
+
+    .home-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 420px) {
+      .home-grid { grid-template-columns: 1fr; }
+    }
+
+    .home-tile {
+      background: var(--white);
+      border: 2px solid #DBEAFE;
+      border-radius: 16px;
+      padding: 18px 14px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: var(--shadow);
+      transition: transform 0.1s, border-color 0.15s;
+    }
+    .home-tile:active {
+      transform: scale(0.98);
+      border-color: var(--blue-light);
+      background: var(--blue-soft);
+    }
+
+    .home-tile-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: var(--blue-soft);
+      color: var(--blue-dark);
+      font-size: 1.65rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .home-tile.featured {
+      background: linear-gradient(135deg, #06182C 0%, #104E8B 100%);
+      border-color: #60A5FA;
+      color: var(--white);
+    }
+    .home-tile.featured .home-tile-icon {
+      background: rgba(255,255,255,0.16);
+      color: var(--white);
+    }
+    .home-tile.featured .home-tile-title { color: var(--white); }
+    .home-tile.featured .home-tile-desc { color: #DBEAFE; }
+
+    .home-tile-title {
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: var(--blue-dark);
+      line-height: 1.2;
+      margin-bottom: 3px;
+    }
+    .home-tile-desc {
+      font-size: 0.84rem;
+      color: var(--gray-dark);
+      line-height: 1.3;
     }
 
     /* CARDS */
@@ -289,13 +395,7 @@
     .btn:active { transform: scale(0.98); }
 
     .btn-primary { background: var(--blue-dark); color: var(--white); }
-    .btn-blue { background: var(--blue-light); color: var(--white); }
     .btn-whatsapp { background: #16A34A; color: var(--white); }
-    .btn-outline {
-      background: var(--white);
-      color: var(--blue-dark);
-      border: 2px solid var(--blue-dark);
-    }
 
     /* BOTÃO DISCRETO DEMO (FÁCIL DE REMOVER APÓS PITCH) */
     .demo-bar {
@@ -303,17 +403,17 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      margin-top: 10px;
+      margin-top: 8px;
       padding-top: 10px;
       border-top: 1px dashed var(--gray-border);
     }
     .btn-demo {
-      background: transparent;
+      background: var(--white);
       border: 1px solid var(--gray-border);
       color: var(--gray-mid);
       font-size: 0.78rem;
       font-weight: 600;
-      padding: 6px 10px;
+      padding: 7px 10px;
       border-radius: 8px;
       cursor: pointer;
     }
@@ -370,9 +470,9 @@
     }
     .kpi-label { font-size: 0.78rem; font-weight: 700; color: var(--gray-dark); text-transform: uppercase; }
     .kpi-val { font-size: 1.25rem; font-weight: 900; color: var(--blue-dark); margin-top: 2px; }
-    .kpi-sub { font-size: 0.76rem; color: var(--gray-dark); margin-top: 2px; }
+    .kpi-sub { font-size: 0.78rem; color: var(--gray-dark); margin-top: 2px; }
 
-    /* BENCHMARK */
+    /* COMPARATIVO */
     .bench-bar-wrap {
       background: #E5E7EB;
       border-radius: 999px;
@@ -627,7 +727,7 @@
     }
 
     .lp-stat-label { font-size: 0.76rem; color: #DBEAFE; font-weight: 700; text-transform: uppercase; }
-    .lp-stat-val { font-size: 1.25rem; font-weight: 900; color: var(--white); margin-top: 3px; }
+    .lp-stat-val { font-size: 1.22rem; font-weight: 900; color: var(--white); margin-top: 3px; }
 
     .lp-action-box {
       background: rgba(6, 24, 44, 0.75);
@@ -760,7 +860,7 @@
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
       }
-      header, nav.bottom-nav, .no-print, #toast, .numpad-modal {
+      header, nav.bottom-nav, .no-print, #toast, .numpad-modal, .back-home-btn {
         display: none !important;
       }
       main { max-width: 100% !important; padding: 0 !important; }
@@ -780,7 +880,7 @@
   <!-- CABEÇALHO FIXO COM SELO DE CONEXÃO -->
   <header>
     <div class="header-top">
-      <div class="brand">
+      <div class="brand" onclick="goTab('tab-home')" title="Voltar ao Início">
         <div class="brand-icon" aria-hidden="true">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
             <path d="M12 2.5C12 2.5 6 9.5 6 14.5C6 17.8137 8.68629 20.5 12 20.5C15.3137 20.5 18 17.8137 18 14.5C18 9.5 12 2.5 12 2.5Z" fill="#0A2540"/>
@@ -790,7 +890,7 @@
         </div>
         <div>
           <h1>LeitePass</h1>
-          <small>Passaporte da Propriedade e do Rebanho</small>
+          <small>Passaporte da Propriedade Leiteira</small>
         </div>
       </div>
       <div id="conn-badge" class="status-pill status-online">
@@ -804,11 +904,79 @@
 
   <main>
 
+    <!-- TELA INICIAL (GUIA PRINCIPAL COM BOTÕES GRANDES) -->
+    <section id="tab-home" class="tab-section active">
+      <div class="home-hero">
+        <h2>Bem-vindo ao LeitePass</h2>
+        <p>Escolha o que você deseja fazer hoje. Tudo funciona sem internet e fica salvo direto no seu celular.</p>
+      </div>
+
+      <div class="home-grid">
+        <button type="button" class="home-tile" onclick="goTab('tab-produtor')">
+          <div class="home-tile-icon">👨‍🌾</div>
+          <div>
+            <div class="home-tile-title">Quem é o Produtor</div>
+            <div class="home-tile-desc">Dados da fazenda, tamanho do rebanho e entrega do leite.</div>
+          </div>
+        </button>
+
+        <button type="button" class="home-tile" onclick="goTab('tab-calc')">
+          <div class="home-tile-icon">🧮</div>
+          <div>
+            <div class="home-tile-title">Calculadora do Leite</div>
+            <div class="home-tile-desc">Descubra quanto custa cada litro, seu lucro e metas.</div>
+          </div>
+        </button>
+
+        <button type="button" class="home-tile" onclick="goTab('tab-fin')">
+          <div class="home-tile-icon">📒</div>
+          <div>
+            <div class="home-tile-title">Caixa da Fazenda</div>
+            <div class="home-tile-desc">Anote gastos e vendas e mande o resumo para seu WhatsApp.</div>
+          </div>
+        </button>
+
+        <button type="button" class="home-tile" onclick="goTab('tab-dicas')">
+          <div class="home-tile-icon">💡</div>
+          <div>
+            <div class="home-tile-title">Dicas de Manejo</div>
+            <div class="home-tile-desc">Alimentação, queda do leite e como entregar melhor.</div>
+          </div>
+        </button>
+
+        <button type="button" class="home-tile" onclick="goTab('tab-cpf')">
+          <div class="home-tile-icon">✅</div>
+          <div>
+            <div class="home-tile-title">CPF do Gado</div>
+            <div class="home-tile-desc">Passo a passo simples para deixar seu rebanho regularizado.</div>
+          </div>
+        </button>
+
+        <button type="button" class="home-tile featured" onclick="goTab('tab-leitepass')">
+          <div class="home-tile-icon">🪪</div>
+          <div>
+            <div class="home-tile-title">Meu LeitePass</div>
+            <div class="home-tile-desc">Carta de apresentação da fazenda em PDF ou WhatsApp.</div>
+          </div>
+        </button>
+      </div>
+
+      <!-- INÍCIO BOTÃO DEMO (REMOVER ESTE BLOCO APÓS O PITCH, SE DESEJAR) -->
+      <div class="card no-print" style="padding:12px 14px;">
+        <div class="demo-bar" style="margin-top:0; padding-top:0; border-top:none;">
+          <button type="button" class="btn-demo" onclick="loadDemoData()">⚡ Carregar Dados de Exemplo (Pitch)</button>
+          <button type="button" class="btn-demo" onclick="clearAllData()">🗑️ Limpar tudo</button>
+        </div>
+      </div>
+      <!-- FIM BOTÃO DEMO -->
+    </section>
+
     <!-- ABA 1: PERFIL DO PRODUTOR -->
-    <section id="tab-produtor" class="tab-section active">
+    <section id="tab-produtor" class="tab-section">
+      <button type="button" class="back-home-btn no-print" onclick="goTab('tab-home')">← Voltar ao Início</button>
       <div class="card">
         <div class="card-title">👨‍🌾 Quem é o Produtor</div>
-        <p class="card-sub">Preencha os dados da propriedade. Tudo fica salvo offline no seu celular e vai direto para o seu <strong>LeitePass</strong>.</p>
+        <p class="card-sub">Preencha os dados da sua propriedade. Tudo fica salvo no celular e aparece automaticamente no seu <strong>LeitePass</strong>.</p>
 
         <div class="form-group">
           <label for="p-nome">Nome do Produtor</label>
@@ -819,7 +987,7 @@
         </div>
 
         <div class="form-group">
-          <label for="p-fazenda">Nome da Fazenda / Sítio</label>
+          <label for="p-fazenda">Nome da Fazenda ou Sítio</label>
           <div class="input-row">
             <input type="text" id="p-fazenda" placeholder="Ex.: Sítio Boa Esperança" oninput="saveAll()" />
             <button type="button" class="btn-voice" onclick="startVoice('p-fazenda', false)" title="Falar fazenda">🎤</button>
@@ -828,7 +996,7 @@
 
         <div class="grid-2">
           <div class="form-group">
-            <label for="p-cidade">Município / Estado</label>
+            <label for="p-cidade">Cidade e Estado</label>
             <div class="input-row">
               <input type="text" id="p-cidade" placeholder="Ex.: Campo Maior - PI" oninput="saveAll()" />
               <button type="button" class="btn-voice" onclick="startVoice('p-cidade', false)" title="Falar cidade">🎤</button>
@@ -836,7 +1004,7 @@
           </div>
 
           <div class="form-group">
-            <label for="p-rebanho">Rebanho Total (cabeças)</label>
+            <label for="p-rebanho">Total de Cabeças de Gado</label>
             <div class="input-row">
               <input type="number" id="p-rebanho" inputmode="numeric" placeholder="Ex.: 35" oninput="saveAll()" />
               <button type="button" class="btn-voice" onclick="startVoice('p-rebanho', true)" title="Falar número">🎤</button>
@@ -845,34 +1013,34 @@
               <button type="button" class="qbtn" onclick="stepVal('p-rebanho', -5)">-5</button>
               <button type="button" class="qbtn" onclick="stepVal('p-rebanho', 5)">+5</button>
               <button type="button" class="qbtn" onclick="stepVal('p-rebanho', 10)">+10</button>
-              <button type="button" class="qbtn" onclick="openNumpad('p-rebanho', 'Rebanho Total')">🔢</button>
+              <button type="button" class="qbtn" onclick="openNumpad('p-rebanho', 'Total de Cabeças')">🔢</button>
             </div>
           </div>
         </div>
 
         <div class="grid-2">
           <div class="form-group">
-            <label for="p-canal">Principal Canal de Venda</label>
+            <label for="p-canal">Para quem você vende o leite?</label>
             <select id="p-canal" onchange="saveAll()">
-              <option value="Laticínio Regional">Laticínio Regional</option>
+              <option value="Laticínio da Região">Laticínio da Região</option>
               <option value="Cooperativa de Leite">Cooperativa de Leite</option>
-              <option value="Venda Direta / Queijaria">Venda Direta / Queijaria</option>
-              <option value="Programas Públicos (PAA / PNAE)">Programas Públicos (PAA / PNAE)</option>
+              <option value="Venda Direta ou Queijaria">Venda Direta ou Queijaria</option>
+              <option value="Programas do Governo (PAA / Merenda)">Programas do Governo (PAA / Merenda)</option>
             </select>
           </div>
 
           <div class="form-group">
-            <label for="p-clima">Período Climático (Território)</label>
+            <label for="p-clima">Como está o tempo na sua região?</label>
             <select id="p-clima" onchange="saveAll()">
-              <option value="Período Seco (Estiagem)">Período Seco (Estiagem)</option>
-              <option value="Período Chuvoso (Pasto Verde)">Período Chuvoso (Pasto Verde)</option>
-              <option value="Transição Climática">Transição Climática</option>
+              <option value="Tempo de Seca">Tempo de Seca</option>
+              <option value="Tempo de Chuva (Pasto Verde)">Tempo de Chuva (Pasto Verde)</option>
+              <option value="Mudança de Estação">Mudança de Estação</option>
             </select>
           </div>
         </div>
 
         <div class="form-group">
-          <label for="p-distancia">Distância até Laticínio / Ponto de Escoamento (km)</label>
+          <label for="p-distancia">Distância até o Laticínio ou Ponto de Entrega (km)</label>
           <div class="input-row">
             <input type="number" id="p-distancia" inputmode="decimal" placeholder="Ex.: 18" oninput="saveAll()" />
             <button type="button" class="btn-voice" onclick="startVoice('p-distancia', true)" title="Falar distância">🎤</button>
@@ -885,27 +1053,21 @@
         </div>
 
         <button type="button" class="btn btn-primary" onclick="goTab('tab-calc')">
-          Ir para a Calculadora de Leite →
+          Ir para a Calculadora do Leite →
         </button>
-
-        <!-- INÍCIO BOTÃO DEMO (REMOVER ESTE BLOCO APÓS O PITCH, SE DESEJAR) -->
-        <div class="demo-bar no-print">
-          <button type="button" class="btn-demo" onclick="loadDemoData()">⚡ Carregar Dados de Exemplo (Pitch)</button>
-          <button type="button" class="btn-demo" onclick="clearAllData()">🗑️ Limpar tudo</button>
-        </div>
-        <!-- FIM BOTÃO DEMO -->
       </div>
     </section>
 
     <!-- ABA 2: CALCULADORA DE PRODUÇÃO, CUSTOS, RENTABILIDADE E METAS -->
     <section id="tab-calc" class="tab-section">
+      <button type="button" class="back-home-btn no-print" onclick="goTab('tab-home')">← Voltar ao Início</button>
       <div class="card">
         <div class="card-title">🧮 Calculadora do Leite</div>
-        <p class="card-sub">Use o microfone (online) ou os botões rápidos / teclado grande (offline) para calcular seus números.</p>
+        <p class="card-sub">Use o microfone (com internet) ou os botões rápidos e o teclado grande (sem internet) para fazer as contas.</p>
 
         <div class="grid-2">
           <div class="form-group">
-            <label for="c-vacas">Vacas em Lactação</label>
+            <label for="c-vacas">Quantas vacas estão dando leite?</label>
             <div class="input-row">
               <input type="number" id="c-vacas" inputmode="numeric" value="15" oninput="calcAll()" />
               <button type="button" class="btn-voice" onclick="startVoice('c-vacas', true)">🎤</button>
@@ -914,12 +1076,12 @@
               <button type="button" class="qbtn" onclick="stepVal('c-vacas', -1)">-1</button>
               <button type="button" class="qbtn" onclick="stepVal('c-vacas', 1)">+1</button>
               <button type="button" class="qbtn" onclick="stepVal('c-vacas', 5)">+5</button>
-              <button type="button" class="qbtn" onclick="openNumpad('c-vacas', 'Vacas em Lactação')">🔢</button>
+              <button type="button" class="qbtn" onclick="openNumpad('c-vacas', 'Vacas dando leite')">🔢</button>
             </div>
           </div>
 
           <div class="form-group">
-            <label for="c-litros">Produção Diária Total (L/dia)</label>
+            <label for="c-litros">Quantos litros de leite por dia (total)?</label>
             <div class="input-row">
               <input type="number" id="c-litros" inputmode="decimal" value="180" oninput="calcAll()" />
               <button type="button" class="btn-voice" onclick="startVoice('c-litros', true)">🎤</button>
@@ -928,14 +1090,14 @@
               <button type="button" class="qbtn" onclick="stepVal('c-litros', -10)">-10</button>
               <button type="button" class="qbtn" onclick="stepVal('c-litros', 10)">+10</button>
               <button type="button" class="qbtn" onclick="stepVal('c-litros', 50)">+50</button>
-              <button type="button" class="qbtn" onclick="openNumpad('c-litros', 'Litros por Dia')">🔢</button>
+              <button type="button" class="qbtn" onclick="openNumpad('c-litros', 'Litros por dia')">🔢</button>
             </div>
           </div>
         </div>
 
         <div class="grid-2">
           <div class="form-group">
-            <label for="c-preco">Preço de Venda (R$/Litro)</label>
+            <label for="c-preco">Por quanto você vende o litro? (R$)</label>
             <div class="input-row">
               <input type="number" step="0.05" id="c-preco" inputmode="decimal" value="2.70" oninput="calcAll()" />
               <button type="button" class="btn-voice" onclick="startVoice('c-preco', true)">🎤</button>
@@ -943,12 +1105,12 @@
             <div class="quick-btns">
               <button type="button" class="qbtn" onclick="stepVal('c-preco', -0.10)">-0,10</button>
               <button type="button" class="qbtn" onclick="stepVal('c-preco', 0.10)">+0,10</button>
-              <button type="button" class="qbtn" onclick="openNumpad('c-preco', 'Preço por Litro (R$)')">🔢</button>
+              <button type="button" class="qbtn" onclick="openNumpad('c-preco', 'Preço do litro (R$)')">🔢</button>
             </div>
           </div>
 
           <div class="form-group">
-            <label for="c-alim">Custo Alimentação (R$/mês)</label>
+            <label for="c-alim">Gasto com alimentação por mês (R$)</label>
             <div class="input-row">
               <input type="number" id="c-alim" inputmode="decimal" value="5800" oninput="calcAll()" />
               <button type="button" class="btn-voice" onclick="startVoice('c-alim', true)">🎤</button>
@@ -956,13 +1118,13 @@
             <div class="quick-btns">
               <button type="button" class="qbtn" onclick="stepVal('c-alim', -200)">-200</button>
               <button type="button" class="qbtn" onclick="stepVal('c-alim', 200)">+200</button>
-              <button type="button" class="qbtn" onclick="openNumpad('c-alim', 'Custo Alimentação/mês')">🔢</button>
+              <button type="button" class="qbtn" onclick="openNumpad('c-alim', 'Gasto com alimentação/mês')">🔢</button>
             </div>
           </div>
         </div>
 
         <div class="form-group">
-          <label for="c-outros">Outros Custos: Sanidade, Energia, Mão de Obra (R$/mês)</label>
+          <label for="c-outros">Outros gastos por mês: remédios, energia, ajudante (R$)</label>
           <div class="input-row">
             <input type="number" id="c-outros" inputmode="decimal" value="2600" oninput="calcAll()" />
             <button type="button" class="btn-voice" onclick="startVoice('c-outros', true)">🎤</button>
@@ -970,7 +1132,7 @@
           <div class="quick-btns">
             <button type="button" class="qbtn" onclick="stepVal('c-outros', -200)">-200</button>
             <button type="button" class="qbtn" onclick="stepVal('c-outros', 200)">+200</button>
-            <button type="button" class="qbtn" onclick="openNumpad('c-outros', 'Outros Custos/mês')">🔢</button>
+            <button type="button" class="qbtn" onclick="openNumpad('c-outros', 'Outros gastos/mês')">🔢</button>
           </div>
         </div>
       </div>
@@ -982,42 +1144,42 @@
           <span id="l-amarelo" class="light light-y"></span>
           <span id="l-vermelho" class="light light-r"></span>
         </div>
-        <div style="font-weight: 800; font-size: 0.9rem; text-transform: uppercase;">Custo para Produzir 1 Litro</div>
+        <div style="font-weight: 800; font-size: 0.9rem; text-transform: uppercase;">Quanto custa produzir 1 litro de leite</div>
         <div id="out-custo-litro" class="big-value">R$ 0,00</div>
-        <div id="out-semaforo-msg" style="font-weight: 800; font-size: 0.95rem;">Saudável (abaixo de 65% do preço de venda)</div>
+        <div id="out-semaforo-msg" style="font-weight: 800; font-size: 0.95rem;">Saudável (custo abaixo de 65% do valor de venda)</div>
       </div>
 
-      <!-- KPIS PRINCIPAIS -->
+      <!-- RESULTADOS PRINCIPAIS -->
       <div class="kpi-grid">
         <div class="kpi-card">
-          <div class="kpi-label">Lucro por Litro</div>
+          <div class="kpi-label">Sobra por Litro</div>
           <div id="out-lucro-litro" class="kpi-val">R$ 0,00</div>
           <div id="out-margem-pct" class="kpi-sub">Margem: 0%</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label">Rentabilidade / Vaca</div>
+          <div class="kpi-label">Lucro por Vaca</div>
           <div id="out-lucro-vaca" class="kpi-val">R$ 0,00/mês</div>
-          <div id="out-media-vaca" class="kpi-sub">Média: 0 L/vaca/dia</div>
+          <div id="out-media-vaca" class="kpi-sub">Média: 0 litros por vaca/dia</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label">Receita Mensal</div>
+          <div class="kpi-label">Venda no Mês</div>
           <div id="out-receita-mes" class="kpi-val">R$ 0,00</div>
-          <div id="out-lucro-mes" class="kpi-sub">Lucro: R$ 0,00</div>
+          <div id="out-lucro-mes" class="kpi-sub">Lucro livre: R$ 0,00</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label">Projeção Anual</div>
+          <div class="kpi-label">Previsão no Ano</div>
           <div id="out-proj-ano" class="kpi-val">R$ 0,00</div>
-          <div id="out-litros-ano" class="kpi-sub">0 L/ano</div>
+          <div id="out-litros-ano" class="kpi-sub">0 litros/ano</div>
         </div>
       </div>
 
-      <!-- REFERÊNCIA OFICIAL (COOPERATIVAS / EMBRAPA / CEPEA) -->
+      <!-- COMPARAÇÃO COM A MÉDIA DO BRASIL -->
       <div class="card">
-        <div class="card-title">📊 Comparativo Oficial (Brasil / Cooperativas)</div>
-        <p class="card-sub">Referência Embrapa Gado de Leite & Cooperativas: média familiar ~7 L/vaca/dia; rebanhos tecnificados atingem 15 a 22+ L/vaca/dia.</p>
+        <div class="card-title">📊 Comparação com a Média do Brasil</div>
+        <p class="card-sub">Segundo a Embrapa e cooperativas de leite: a média familiar no Brasil é de cerca de 7 litros por vaca ao dia; fazendas mais organizadas chegam a 15 litros ou mais.</p>
         <div style="display:flex; justify-content:space-between; font-size:0.85rem; font-weight:700;">
-          <span>Sua média: <strong id="bench-sua">0 L/vaca</strong></span>
-          <span>Meta referência: <strong>15 L/vaca</strong></span>
+          <span>Sua média: <strong id="bench-sua">0 litros/vaca</strong></span>
+          <span>Meta de referência: <strong>15 litros/vaca</strong></span>
         </div>
         <div class="bench-bar-wrap">
           <div id="bench-bar" class="bench-bar" style="width: 50%;"></div>
@@ -1028,46 +1190,47 @@
       <!-- SIMULADOR DE METAS -->
       <div class="card">
         <div class="card-title">🎯 Simulador de Metas</div>
-        <p class="card-sub">Veja quanto a mais você ganha se aumentar a produção por vaca mantendo o rebanho:</p>
+        <p class="card-sub">Veja quanto dinheiro a mais entra na fazenda se cada vaca der um pouco mais de leite por dia:</p>
         <div class="form-group">
-          <label for="c-meta-extra">Aumentar quantos litros por vaca/dia? (<strong id="meta-extra-lbl">+2 L/vaca</strong>)</label>
+          <label for="c-meta-extra">Aumentar quantos litros por vaca ao dia? (<strong id="meta-extra-lbl">+2 litros/vaca</strong>)</label>
           <input type="range" id="c-meta-extra" min="1" max="10" step="1" value="2" style="width:100%;" oninput="calcAll()" />
         </div>
         <div class="kpi-grid" style="margin-bottom:0;">
           <div class="kpi-card" style="background:#F0FDF4; border-color:#86EFAC;">
-            <div class="kpi-label">Ganho Extra / Mês</div>
+            <div class="kpi-label">Ganho Extra no Mês</div>
             <div id="out-meta-mes" class="kpi-val" style="color:#166534;">+ R$ 0,00</div>
           </div>
           <div class="kpi-card" style="background:#F0FDF4; border-color:#86EFAC;">
-            <div class="kpi-label">Ganho Extra / Ano</div>
+            <div class="kpi-label">Ganho Extra no Ano</div>
             <div id="out-meta-ano" class="kpi-val" style="color:#166534;">+ R$ 0,00</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ABA 3: ORGANIZAÇÃO FINANCEIRA E INDICADORES -->
+    <!-- ABA 3: CAIXA DA FAZENDA -->
     <section id="tab-fin" class="tab-section">
+      <button type="button" class="back-home-btn no-print" onclick="goTab('tab-home')">← Voltar ao Início</button>
       <div class="card">
-        <div class="card-title">📒 Caixa da Propriedade (Offline)</div>
-        <p class="card-sub">Anote vendas e despesas do dia a dia. Fica salvo no celular e você pode enviar para o seu WhatsApp como backup.</p>
+        <div class="card-title">📒 Caixa da Fazenda (Funciona sem Internet)</div>
+        <p class="card-sub">Anote o que entrou e o que saiu no dia a dia. Fica guardado no celular e você pode enviar o resumo para o seu WhatsApp.</p>
 
         <div class="grid-2">
           <div class="form-group">
-            <label for="f-tipo">Tipo</label>
+            <label for="f-tipo">Tipo de Anotação</label>
             <select id="f-tipo">
-              <option value="despesa">🔴 Despesa (Custo)</option>
-              <option value="receita">🟢 Receita (Entrada)</option>
+              <option value="despesa">🔴 Gasto (Saída de dinheiro)</option>
+              <option value="receita">🟢 Venda (Entrada de dinheiro)</option>
             </select>
           </div>
           <div class="form-group">
-            <label for="f-cat">Categoria</label>
+            <label for="f-cat">Com o quê?</label>
             <select id="f-cat">
-              <option value="Ração / Volumoso">Ração / Volumoso</option>
-              <option value="Sal Mineral / Suplemento">Sal Mineral / Suplemento</option>
-              <option value="Vacinas / Medicamentos">Vacinas / Medicamentos</option>
-              <option value="Energia / Combustível">Energia / Combustível</option>
-              <option value="Mão de Obra">Mão de Obra</option>
+              <option value="Ração ou Pasto">Ração ou Pasto</option>
+              <option value="Sal Mineral">Sal Mineral</option>
+              <option value="Vacinas e Remédios">Vacinas e Remédios</option>
+              <option value="Energia ou Combustível">Energia ou Combustível</option>
+              <option value="Mão de Obra / Ajudante">Mão de Obra / Ajudante</option>
               <option value="Venda de Leite">Venda de Leite</option>
               <option value="Venda de Queijo / Derivados">Venda de Queijo / Derivados</option>
             </select>
@@ -1083,7 +1246,7 @@
             </div>
           </div>
           <div class="form-group">
-            <label for="f-obs">Observação curta</label>
+            <label for="f-obs">Anotação curta (opcional)</label>
             <div class="input-row">
               <input type="text" id="f-obs" placeholder="Ex.: 5 sacos de farelo" />
               <button type="button" class="btn-voice" onclick="startVoice('f-obs', false)">🎤</button>
@@ -1091,28 +1254,28 @@
           </div>
         </div>
 
-        <button type="button" class="btn btn-primary" onclick="addTransaction()">+ Salvar Lançamento Offline</button>
+        <button type="button" class="btn btn-primary" onclick="addTransaction()">+ Salvar Anotação no Celular</button>
       </div>
 
       <div class="kpi-grid">
         <div class="kpi-card" style="background:#F0FDF4; border-color:#86EFAC;">
-          <div class="kpi-label">Receitas Anotadas</div>
+          <div class="kpi-label">Total de Entradas</div>
           <div id="fin-rec" class="kpi-val" style="color:#166534;">R$ 0,00</div>
         </div>
         <div class="kpi-card" style="background:#FEF2F2; border-color:#FCA5A5;">
-          <div class="kpi-label">Custos Anotados</div>
+          <div class="kpi-label">Total de Gastos</div>
           <div id="fin-desp" class="kpi-val" style="color:#991B1B;">R$ 0,00</div>
         </div>
       </div>
 
       <div class="card">
-        <div class="card-title">📋 Últimos Registros</div>
+        <div class="card-title">📋 Últimas Anotações</div>
         <ul id="tx-list" class="tx-list">
-          <li style="color:var(--gray-mid); font-size:0.9rem; padding:8px 0;">Nenhum lançamento registrado ainda.</li>
+          <li style="color:var(--gray-mid); font-size:0.9rem; padding:8px 0;">Nenhuma anotação registrada ainda.</li>
         </ul>
         <div style="margin-top:14px;">
           <button type="button" class="btn btn-whatsapp" onclick="sendFinWhatsApp()">
-            📲 Enviar Caixa para Meu WhatsApp
+            📲 Enviar Resumo para Meu WhatsApp
           </button>
         </div>
       </div>
@@ -1120,159 +1283,161 @@
 
     <!-- ABA 4: DICAS PRÁTICAS VISUAIS -->
     <section id="tab-dicas" class="tab-section">
+      <button type="button" class="back-home-btn no-print" onclick="goTab('tab-home')">← Voltar ao Início</button>
       <div class="card">
         <div class="card-title">💡 Dicas Rápidas de Manejo</div>
-        <p class="card-sub">Orientações curtas e práticas para melhorar a produção, agir na queda do leite e otimizar o escoamento.</p>
+        <p class="card-sub">Orientações curtas e diretas para aumentar a produção, agir quando o leite cai e melhorar a entrega.</p>
         <div class="chip-row">
           <button type="button" class="chip active" onclick="filterTips('todos', this)">Todas</button>
           <button type="button" class="chip" onclick="filterTips('alim', this)">🌾 Alimentação</button>
           <button type="button" class="chip" onclick="filterTips('queda', this)">📉 Queda do Leite</button>
-          <button type="button" class="chip" onclick="filterTips('escoamento', this)">🚛 Escoamento</button>
-          <button type="button" class="chip" onclick="filterTips('clima', this)">☀️ Clima / Gestão</button>
+          <button type="button" class="chip" onclick="filterTips('escoamento', this)">🚛 Entrega do Leite</button>
+          <button type="button" class="chip" onclick="filterTips('clima', this)">☀️ Clima e Rebanho</button>
         </div>
       </div>
 
       <div id="tips-container">
         <div class="tip-card" data-cat="alim">
-          <h4>💧 Água limpa e à vontade = mais leite</h4>
-          <p>O leite tem cerca de 87% de água. Uma vaca em lactação precisa de 60 a 100 litros de água fresca por dia, perto do cocho e na sombra.</p>
+          <h4>💧 Água limpa e à vontade gera mais leite</h4>
+          <p>O leite é quase todo feito de água. Uma vaca dando leite precisa beber de 60 a 100 litros de água limpa por dia, perto do cocho e na sombra.</p>
         </div>
         <div class="tip-card" data-cat="alim">
-          <h4>🌾 Reserva para a seca (Piauí/Nordeste)</h4>
-          <p>Invista em capiaçu, silagem de milho/sorgo ou palma forrageira adensada no período chuvoso. Evita comprar ração cara na estiagem.</p>
+          <h4>🌾 Guarde comida para o tempo de seca</h4>
+          <p>Aproveite o período de chuvas para plantar capiaçu, fazer silagem de milho ou sorgo, ou cultivar palma. Isso evita gastar caro com ração na seca.</p>
         </div>
         <div class="tip-card" data-cat="alim">
-          <h4>🧂 Ração por produção, não igual para todas</h4>
-          <p>Separe as vacas que dão mais leite das que dão menos. Fornecer concentrado proporcional à produção reduz desperdício e baixa o custo/litro.</p>
+          <h4>🧂 Ração na medida certa para cada vaca</h4>
+          <p>Separe as vacas que dão mais leite das que dão menos. Dar mais ração para quem produz mais evita desperdício e diminui o custo por litro.</p>
         </div>
         <div class="tip-card" data-cat="queda">
-          <h4>🚨 Queda brusca no leite? Faça o Teste da Caneca</h4>
-          <p>Antes de toda ordenha, tire os 3 primeiros jatos na caneca telada escura. Grumos indicam mastite — trate rápido para não contaminar o rebanho.</p>
+          <h4>🚨 O leite caiu de repente? Faça o Teste da Caneca</h4>
+          <p>Antes da ordenha, tire os 3 primeiros jatos na caneca de fundo escuro. Se aparecerem caroços, pode ser inflamação no úbere (mastite) — trate logo.</p>
         </div>
         <div class="tip-card" data-cat="queda">
-          <h4>🌡️ Estresse térmico derruba a ordenha</h4>
-          <p>Calor forte reduz o consumo de alimento. Garanta sombra natural (árvores) ou sombrite no curral e ordenhe nos horários mais frescos.</p>
+          <h4>🌡️ Calor forte derruba a produção</h4>
+          <p>Quando a vaca passa calor, ela come menos e dá menos leite. Garanta sombra de árvores ou tela no curral e faça a ordenha nos horários mais frescos.</p>
         </div>
         <div class="tip-card" data-cat="escoamento">
-          <h4>❄️ Resfriamento rápido garante melhor preço</h4>
-          <p>Resfriar o leite a 4 °C em até 2 horas após a ordenha reduz bactérias (CPP/CBT) e evita descontos ou rejeição pelo laticínio.</p>
+          <h4>❄️ Esfriar o leite rápido evita prejuízo</h4>
+          <p>Resfriar o leite a 4 °C em até 2 horas após a ordenha impede o aumento de bactérias, evita que o leite azede e ajuda a conseguir melhor preço no laticínio.</p>
         </div>
         <div class="tip-card" data-cat="escoamento">
-          <h4>🚛 Rota coletiva reduz o frete rural</h4>
-          <p>Se sua propriedade fica longe do laticínio, organize com vizinhos um tanque comunitário ou rota compartilhada para dividir custos de transporte.</p>
+          <h4>🚛 Transporte em grupo diminui o frete</h4>
+          <p>Se a fazenda fica longe do laticínio, combinar um tanque comunitário ou transporte junto com vizinhos reduz o custo de entrega.</p>
         </div>
         <div class="tip-card" data-cat="clima">
-          <h4>📅 Controle reprodutivo simples</h4>
-          <p>Anotar data de cobertura e parto evita vacas secas improdutivas por muitos meses. O ideal é 1 bezerro por vaca ao ano.</p>
+          <h4>📅 Anote as datas de cria das vacas</h4>
+          <p>Anotar quando a vaca emprenhou e quando vai parir evita ficar muitos meses com vaca sem dar leite. A meta ideal é 1 bezerro por vaca ao ano.</p>
         </div>
       </div>
     </section>
 
     <!-- ABA 5: CHECKLIST INTERATIVO — CPF DO GADO -->
     <section id="tab-cpf" class="tab-section">
+      <button type="button" class="back-home-btn no-print" onclick="goTab('tab-home')">← Voltar ao Início</button>
       <div class="progress-header">
         <div style="display:flex; justify-content:space-between; align-items:center;">
-          <strong style="font-size:1.05rem;">🪪 Checklist: CPF do Gado</strong>
+          <strong style="font-size:1.05rem;">✅ Passo a Passo: CPF do Gado</strong>
           <strong id="cpf-pct-label" style="font-size:1.1rem; color:#4ADE80;">0%</strong>
         </div>
-        <div id="cpf-count-label" style="font-size:0.84rem; opacity:0.9; margin-top:2px;">0 de 10 passos concluídos (salvo offline)</div>
+        <div id="cpf-count-label" style="font-size:0.84rem; opacity:0.9; margin-top:2px;">0 de 10 passos concluídos (salvo no celular)</div>
         <div class="progress-track">
           <div id="cpf-progress-fill" class="progress-fill"></div>
         </div>
       </div>
 
       <div class="card">
-        <div class="card-title">⭐ Por que fazer o CPF do Gado?</div>
+        <div class="card-title">⭐ Vantagens de regularizar o seu rebanho</div>
         <div class="vantagens-grid">
-          <div class="vantagem-pill">💰 Valoriza o rebanho e abre mercados exigentes</div>
-          <div class="vantagem-pill">🏦 Facilita acesso a crédito rural e cooperativas</div>
-          <div class="vantagem-pill">🛡️ Evita multas fiscais (SEFAZ) e bloqueios</div>
-          <div class="vantagem-pill">✅ Garante rastreabilidade sanitária oficial</div>
+          <div class="vantagem-pill">💰 Valoriza o gado e facilita vender melhor</div>
+          <div class="vantagem-pill">🏦 Ajuda a conseguir crédito rural e apoio de cooperativas</div>
+          <div class="vantagem-pill">🛡️ Evita multas fiscais e problemas na estrada</div>
+          <div class="vantagem-pill">✅ Comprova a saúde e a origem dos animais</div>
         </div>
 
-        <div class="check-stage">1. Regularização da Propriedade e Documentação Base</div>
+        <div class="check-stage">1. Documentos da Fazenda e do Produtor</div>
 
         <label class="check-item" id="lbl-cpf-1">
           <input type="checkbox" id="cpf-1" onchange="updateCPF()" />
           <div>
-            <strong>Cadastro Ambiental Rural (CAR) ativo</strong>
-            <span>Garanta recibo ativo sem sobreposição com terras indígenas, UCs ou áreas embargadas pelo IBAMA/órgão estadual.</span>
+            <strong>Cadastro Ambiental Rural (CAR) em dia</strong>
+            <span>Confira se o recibo do CAR está ativo e sem problemas de divisa com áreas protegidas ou embargos ambientais.</span>
           </div>
         </label>
 
         <label class="check-item" id="lbl-cpf-2">
           <input type="checkbox" id="cpf-2" onchange="updateCPF()" />
           <div>
-            <strong>Cadastro Sanitário Estadual atualizado</strong>
-            <span>Mantenha ficha da propriedade e declaração de rebanho em dia na defesa agropecuária (ex.: ADAPI no Piauí, INDEA no MT, Agrodefesa em GO).</span>
+            <strong>Cadastro no órgão de defesa agropecuária</strong>
+            <span>Mantenha a ficha da fazenda e a quantidade de animais atualizadas no órgão do seu estado (como a ADAPI no Piauí).</span>
           </div>
         </label>
 
         <label class="check-item" id="lbl-cpf-3">
           <input type="checkbox" id="cpf-3" onchange="updateCPF()" />
           <div>
-            <strong>Regularidade Fiscal e Fundiária</strong>
-            <span>Tenha em mãos CPF/CNPJ, Inscrição Estadual de produtor rural (para NF-e) e documento de posse, propriedade ou arrendamento.</span>
+            <strong>Documentos pessoais e da terra</strong>
+            <span>Tenha em mãos CPF ou CNPJ, Inscrição Estadual de produtor rural (para emitir nota fiscal) e documento da terra ou contrato de arrendamento.</span>
           </div>
         </label>
 
-        <div class="check-stage">2. Identificação Individual dos Animais</div>
+        <div class="check-stage">2. Identificação de Cada Animal</div>
 
         <label class="check-item" id="lbl-cpf-4">
           <input type="checkbox" id="cpf-4" onchange="updateCPF()" />
           <div>
-            <strong>Exportação / Mercados Exigentes (Sisbov)</strong>
-            <span>Se visar mercados diferenciados, escolha certificadora credenciada pelo MAPA, aplique brinco auricular + botton eletrônico e registre na base oficial.</span>
+            <strong>Para venda a mercados exigentes (Sisbov)</strong>
+            <span>Quem vende para mercados mais exigentes ou exportação contrata certificadora do Ministério da Agricultura e coloca brincos oficiais nos animais.</span>
           </div>
         </label>
 
         <label class="check-item" id="lbl-cpf-5">
           <input type="checkbox" id="cpf-5" onchange="updateCPF()" />
           <div>
-            <strong>Planejamento PNIB (Portaria SDA/MAPA nº 1.331/2025)</strong>
-            <span>Cronograma oficial: 2027–2029 transição voluntária; 2030–2032 implantação progressiva no trânsito; 01/01/2033 obrigatoriedade total.</span>
+            <strong>Prazo nacional do CPF do Gado (PNIB)</strong>
+            <span>Pela regra do Ministério da Agricultura (Portaria 1.331/2025): de 2027 a 2029 é voluntário; de 2030 a 2032 entra aos poucos no transporte; em 2033 passa a ser obrigatório para todos.</span>
           </div>
         </label>
 
         <label class="check-item" id="lbl-cpf-6">
           <input type="checkbox" id="cpf-6" onchange="updateCPF()" />
           <div>
-            <strong>Controle Interno em Dia desde já</strong>
-            <span>Registre nascimentos, mortes, compras, vendas e manejos para que o saldo no pasto bata exatamente com o saldo declarado no órgão estadual.</span>
+            <strong>Controle do rebanho no caderno ou celular</strong>
+            <span>Anote nascimentos, mortes, compras e vendas para que o número de animais no pasto seja igual ao declarado no órgão do estado.</span>
           </div>
         </label>
 
-        <div class="check-stage">3. Emissão da GTA e Nota Fiscal no Trânsito</div>
+        <div class="check-stage">3. Documentos para Transportar o Gado (GTA e Nota)</div>
 
         <label class="check-item" id="lbl-cpf-7">
           <input type="checkbox" id="cpf-7" onchange="updateCPF()" />
           <div>
-            <strong>Conferir pré-requisitos sanitários</strong>
-            <span>Verifique se o saldo do rebanho está atualizado e se as vacinações obrigatórias (como brucelose para fêmeas) e exames estão em dia.</span>
+            <strong>Conferir vacinas e saldo do rebanho</strong>
+            <span>Antes de transportar, confirme se as vacinas obrigatórias (como brucelose nas fêmeas) e o saldo no sistema estadual estão certos.</span>
           </div>
         </label>
 
         <label class="check-item" id="lbl-cpf-8">
           <input type="checkbox" id="cpf-8" onchange="updateCPF()" />
           <div>
-            <strong>Emitir a Guia de Trânsito Animal (GTA)</strong>
-            <span>No portal estadual (ou unidade local), informe origem, destino regular, finalidade, animais (faixa etária/sexo), veículo e pague a taxa (DAE/DAR).</span>
+            <strong>Tirar a Guia de Trânsito Animal (GTA)</strong>
+            <span>Pelo portal do produtor ou no posto local, informe fazenda de saída, destino, motivo, quantidade de animais, dados do caminhão e pague a taxa estadual, se houver.</span>
           </div>
         </label>
 
         <label class="check-item" id="lbl-cpf-9">
           <input type="checkbox" id="cpf-9" onchange="updateCPF()" />
           <div>
-            <strong>Vincular GTA à NF-e (Nota Técnica 2024.003)</strong>
-            <span>Emita a NF-e agropecuária incluindo os dados da GTA nos campos específicos do XML para evitar rejeição na SEFAZ e autuações fiscais.</span>
+            <strong>Colocar a GTA na Nota Fiscal Eletrônica</strong>
+            <span>Ao emitir a nota fiscal da venda ou transporte, inclua o número da GTA nos campos próprios (regra da Nota Técnica 2024.003) para evitar bloqueios ou multas.</span>
           </div>
         </label>
 
         <label class="check-item" id="lbl-cpf-10">
           <input type="checkbox" id="cpf-10" onchange="updateCPF()" />
           <div>
-            <strong>Dar baixa / confirmar ingresso no destino</strong>
-            <span>Quem recebe os animais deve registrar o ingresso da GTA no sistema estadual no prazo legal para fechar o ciclo de rastreabilidade.</span>
+            <strong>Confirmar a chegada no destino</strong>
+            <span>Quem recebe o gado precisa confirmar a entrada da GTA no sistema dentro do prazo legal para fechar o registro da viagem.</span>
           </div>
         </label>
       </div>
@@ -1280,11 +1445,12 @@
 
     <!-- ABA 6: LEITEPASS — CARTA DE APRESENTAÇÃO / CURRÍCULO DO REBANHO -->
     <section id="tab-leitepass" class="tab-section">
+      <button type="button" class="back-home-btn no-print" onclick="goTab('tab-home')">← Voltar ao Início</button>
       <div id="leitepass-sheet">
         <div class="lp-header">
           <div>
             <div class="lp-title">🪪 LEITEPASS</div>
-            <div class="lp-sub">Currículo do Rebanho & Carta de Apresentação</div>
+            <div class="lp-sub">Carta de Apresentação da Fazenda e do Rebanho</div>
           </div>
           <div class="lp-badge-date">
             Emitido em:<br />
@@ -1294,15 +1460,15 @@
 
         <div class="lp-producer-box">
           <div id="lp-fazenda" class="lp-producer-name">Sua Propriedade Leiteira</div>
-          <div id="lp-produtor" class="lp-producer-meta">Produtor: Não informado • Município/UF</div>
-          <div id="lp-territorio" class="lp-producer-meta">Escoamento: -- • Clima: --</div>
+          <div id="lp-produtor" class="lp-producer-meta">Produtor: Não informado • Cidade/UF</div>
+          <div id="lp-territorio" class="lp-producer-meta">Venda: -- • Tempo: --</div>
         </div>
 
         <div class="lp-hero-cost">
           <div class="lp-hero-label">Custo para Produzir Cada Litro de Leite</div>
           <div id="lp-custo-litro" class="lp-hero-number">R$ 0,00</div>
           <div style="font-size:0.98rem; font-weight:800; color:#374151;">
-            Preço de Venda: <span id="lp-preco-venda">R$ 0,00</span>/L &nbsp;|&nbsp; Lucro: <span id="lp-lucro-litro">R$ 0,00</span>/L
+            Preço de Venda: <span id="lp-preco-venda">R$ 0,00</span>/litro &nbsp;|&nbsp; Sobra: <span id="lp-lucro-litro">R$ 0,00</span>/litro
           </div>
           <div id="lp-status-chip" class="lp-status-chip semaforo-verde">🟢 GESTÃO SAUDÁVEL</div>
         </div>
@@ -1310,42 +1476,42 @@
         <div class="lp-stats-grid">
           <div class="lp-stat">
             <div class="lp-stat-label">Rebanho</div>
-            <div id="lp-rebanho" class="lp-stat-val">0 cab. (0 lact.)</div>
+            <div id="lp-rebanho" class="lp-stat-val">0 cab. (0 dando leite)</div>
           </div>
           <div class="lp-stat">
             <div class="lp-stat-label">Produção de Leite</div>
-            <div id="lp-prod" class="lp-stat-val">0 L/dia</div>
+            <div id="lp-prod" class="lp-stat-val">0 litros/dia</div>
           </div>
           <div class="lp-stat">
-            <div class="lp-stat-label">Custo Alimentação</div>
+            <div class="lp-stat-label">Gasto com Alimentação</div>
             <div id="lp-alim" class="lp-stat-val">R$ 0/mês</div>
           </div>
           <div class="lp-stat">
-            <div class="lp-stat-label">Receita Mensal</div>
+            <div class="lp-stat-label">Venda no Mês</div>
             <div id="lp-receita" class="lp-stat-val">R$ 0/mês</div>
           </div>
           <div class="lp-stat">
-            <div class="lp-stat-label">Lucro Mensal</div>
+            <div class="lp-stat-label">Lucro Livre no Mês</div>
             <div id="lp-lucro-mes" class="lp-stat-val">R$ 0/mês</div>
           </div>
           <div class="lp-stat">
-            <div class="lp-stat-label">Projeção Anual</div>
+            <div class="lp-stat-label">Previsão no Ano</div>
             <div id="lp-proj-ano" class="lp-stat-val">R$ 0/ano</div>
           </div>
         </div>
 
         <div class="lp-stat" style="margin-bottom:14px; display:flex; justify-content:space-between; align-items:center;">
           <div>
-            <div class="lp-stat-label">Rastreabilidade — CPF do Gado</div>
+            <div class="lp-stat-label">Regularização — CPF do Gado</div>
             <div id="lp-cpf-status" style="font-weight:800; font-size:1rem;">0 de 10 passos concluídos</div>
           </div>
           <div id="lp-cpf-pct" style="font-size:1.5rem; font-weight:900; color:#4ADE80;">0%</div>
         </div>
 
         <div class="lp-action-box">
-          <h4>📌 Plano Estratégico da Propriedade</h4>
+          <h4>📌 Recomendações para a Fazenda</h4>
           <ul id="lp-tips-list">
-            <li>Carregando recomendações personalizadas...</li>
+            <li>Carregando recomendações...</li>
           </ul>
         </div>
       </div>
@@ -1360,16 +1526,16 @@
           </button>
         </div>
         <p style="font-size:0.8rem; color:var(--gray-mid); text-align:center; margin-top:10px;">
-          Dica: ao clicar em "Gerar PDF", selecione <strong>Salvar como PDF</strong> na tela de impressão do seu celular (funciona 100% offline).
+          Dica: ao tocar em "Gerar PDF", escolha <strong>Salvar como PDF</strong> na tela do seu celular (funciona sem internet).
         </p>
       </div>
     </section>
 
   </main>
 
-  <!-- NAVEGAÇÃO INFERIOR -->
+  <!-- NAVEGAÇÃO INFERIOR (MANTIDA INTEGRALMENTE) -->
   <nav class="bottom-nav no-print" aria-label="Menu principal">
-    <button type="button" class="nav-btn active" data-tab="tab-produtor" onclick="goTab('tab-produtor')">
+    <button type="button" class="nav-btn" data-tab="tab-produtor" onclick="goTab('tab-produtor')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg>
       Produtor
     </button>
@@ -1428,7 +1594,6 @@
     let activeNumpadTarget = null;
     let numpadBuffer = '';
 
-    // Formatação moeda BR
     function fmtBRL(v) {
       return (Number(v) || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
     }
@@ -1441,7 +1606,6 @@
       window._toastTimer = setTimeout(() => { t.style.display = 'none'; }, 2600);
     }
 
-    // Navegação entre abas
     function goTab(tabId) {
       document.querySelectorAll('.tab-section').forEach(s => s.classList.remove('active'));
       document.getElementById(tabId).classList.add('active');
@@ -1452,7 +1616,6 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // Status Online / Offline e Habilitação da Web Speech API
     function updateOnlineStatus() {
       const online = navigator.onLine;
       const badge = document.getElementById('conn-badge');
@@ -1473,7 +1636,6 @@
     window.addEventListener('online', updateOnlineStatus);
     window.addEventListener('offline', updateOnlineStatus);
 
-    // Comando de Voz (Web Speech API)
     function startVoice(inputId, isNumeric) {
       if (!navigator.onLine) {
         showToast('Sem internet: use os botões rápidos ou o teclado grande.');
@@ -1510,12 +1672,11 @@
         showToast('✅ Preenchido por voz!');
       };
 
-      rec.onerror = () => showToast('Erro ao captar voz. Tente novamente.');
+      rec.onerror = () => showToast('Não foi possível captar a voz. Tente novamente.');
       rec.onend = () => btn.classList.remove('listening');
       rec.start();
     }
 
-    // Botões rápidos (+/-)
     function stepVal(inputId, delta) {
       const el = document.getElementById(inputId);
       let val = parseFloat(el.value) || 0;
@@ -1524,7 +1685,6 @@
       el.dispatchEvent(new Event('input'));
     }
 
-    // Teclado Numérico Grande (Offline)
     function openNumpad(inputId, title) {
       activeNumpadTarget = inputId;
       numpadBuffer = document.getElementById(inputId).value || '';
@@ -1555,7 +1715,6 @@
       closeNumpad();
     }
 
-    // Cálculos principais + Regra do Semáforo (<65% verde, 65-80% amarelo, >80% vermelho)
     function getMetrics() {
       const vacas = Math.max(1, parseFloat(document.getElementById('c-vacas').value) || 0);
       const litrosDia = Math.max(0, parseFloat(document.getElementById('c-litros').value) || 0);
@@ -1577,15 +1736,14 @@
       const lucroVacaMes = lucroMes / vacas;
       const pctCusto = preco > 0 ? (custoLitro / preco) * 100 : 100;
 
-      // Regra obrigatória do Semáforo
       let status = 'verde';
-      let statusLabel = '🟢 SAUDÁVEL (Custo abaixo de 65% do preço de venda)';
+      let statusLabel = '🟢 SAUDÁVEL (Custo abaixo de 65% do valor de venda)';
       if (pctCusto > 80) {
         status = 'vermelho';
-        statusLabel = '🔴 CRÍTICO (Custo acima de 80% do preço de venda)';
+        statusLabel = '🔴 CRÍTICO (Custo acima de 80% do valor de venda)';
       } else if (pctCusto >= 65) {
         status = 'amarelo';
-        statusLabel = '🟡 ALERTA (Custo entre 65% e 80% do preço de venda)';
+        statusLabel = '🟡 ALERTA (Custo entre 65% e 80% do valor de venda)';
       }
 
       const ganhoExtraMes = (metaExtra * vacas * 30) * Math.max(0, preco * 0.65);
@@ -1612,32 +1770,29 @@
       document.getElementById('l-vermelho').classList.toggle('on', m.status === 'vermelho');
 
       document.getElementById('out-lucro-litro').textContent = fmtBRL(m.lucroLitro);
-      document.getElementById('out-margem-pct').textContent = `Margem: ${(100 - m.pctCusto).toFixed(0)}%`;
+      document.getElementById('out-margem-pct').textContent = `Sobra: ${(100 - m.pctCusto).toFixed(0)}%`;
       document.getElementById('out-lucro-vaca').textContent = `${fmtBRL(m.lucroVacaMes)}/mês`;
-      document.getElementById('out-media-vaca').textContent = `Média: ${m.mediaVaca.toFixed(1)} L/vaca/dia`;
+      document.getElementById('out-media-vaca').textContent = `Média: ${m.mediaVaca.toFixed(1)} litros/vaca/dia`;
       document.getElementById('out-receita-mes').textContent = fmtBRL(m.receitaMes);
-      document.getElementById('out-lucro-mes').textContent = `Lucro: ${fmtBRL(m.lucroMes)}`;
+      document.getElementById('out-lucro-mes').textContent = `Lucro livre: ${fmtBRL(m.lucroMes)}`;
       document.getElementById('out-proj-ano').textContent = fmtBRL(m.projAnoReceita);
-      document.getElementById('out-litros-ano').textContent = `${Math.round(m.litrosAno).toLocaleString('pt-BR')} L/ano`;
+      document.getElementById('out-litros-ano').textContent = `${Math.round(m.litrosAno).toLocaleString('pt-BR')} litros/ano`;
 
-      // Benchmark
-      document.getElementById('bench-sua').textContent = `${m.mediaVaca.toFixed(1)} L/vaca`;
+      document.getElementById('bench-sua').textContent = `${m.mediaVaca.toFixed(1)} litros/vaca`;
       const barPct = Math.min(100, (m.mediaVaca / 15) * 100);
       document.getElementById('bench-bar').style.width = `${barPct}%`;
-      let bMsg = 'Abaixo da média familiar (7 L/vaca). Foque em água, sal mineral e manejo nutricional.';
-      if (m.mediaVaca >= 15) bMsg = 'Excelente! Seu rebanho está no patamar de cooperativas de referência (15+ L/vaca).';
-      else if (m.mediaVaca >= 7) bMsg = 'Acima da média familiar nacional. Ajustes na dieta podem levá-lo a 15 L/vaca.';
+      let bMsg = 'Abaixo da média familiar do Brasil (7 litros/vaca). Vale reforçar água limpa, sal mineral e alimentação.';
+      if (m.mediaVaca >= 15) bMsg = 'Excelente! Seu rebanho está no nível das melhores cooperativas (15 ou mais litros/vaca).';
+      else if (m.mediaVaca >= 7) bMsg = 'Acima da média familiar do Brasil. Ajustes simples na ração podem levar você a 15 litros/vaca.';
       document.getElementById('bench-msg').textContent = bMsg;
 
-      // Metas
-      document.getElementById('meta-extra-lbl').textContent = `+${m.metaExtra} L/vaca`;
+      document.getElementById('meta-extra-lbl').textContent = `+${m.metaExtra} litros/vaca`;
       document.getElementById('out-meta-mes').textContent = `+ ${fmtBRL(m.ganhoExtraMes)}`;
       document.getElementById('out-meta-ano').textContent = `+ ${fmtBRL(m.ganhoExtraAno)}`;
 
       saveAll();
     }
 
-    // Financeiro
     function addTransaction() {
       const tipo = document.getElementById('f-tipo').value;
       const cat = document.getElementById('f-cat').value;
@@ -1645,7 +1800,7 @@
       const obs = document.getElementById('f-obs').value.trim();
 
       if (!valor || valor <= 0) {
-        showToast('Informe um valor maior que zero.');
+        showToast('Digite um valor maior que zero.');
         return;
       }
 
@@ -1662,7 +1817,7 @@
       document.getElementById('f-obs').value = '';
       renderTransactions();
       saveAll();
-      showToast('✅ Lançamento salvo offline!');
+      showToast('✅ Anotação salva no celular!');
     }
 
     function delTransaction(id) {
@@ -1682,14 +1837,14 @@
       document.getElementById('fin-desp').textContent = fmtBRL(desp);
 
       if (transactions.length === 0) {
-        list.innerHTML = '<li style="color:var(--gray-mid); font-size:0.9rem; padding:8px 0;">Nenhum lançamento registrado ainda.</li>';
+        list.innerHTML = '<li style="color:var(--gray-mid); font-size:0.9rem; padding:8px 0;">Nenhuma anotação registrada ainda.</li>';
         return;
       }
 
       list.innerHTML = transactions.map(t => `
         <li class="tx-item">
           <div>
-            <span class="tx-badge ${t.tipo === 'receita' ? 'tx-rec' : 'tx-desp'}">${t.tipo}</span>
+            <span class="tx-badge ${t.tipo === 'receita' ? 'tx-rec' : 'tx-desp'}">${t.tipo === 'receita' ? 'Venda' : 'Gasto'}</span>
             <strong style="margin-left:6px;">${t.cat}</strong>
             <div style="font-size:0.8rem; color:var(--gray-mid);">${t.data}${t.obs ? ' • ' + t.obs : ''}</div>
           </div>
@@ -1702,24 +1857,23 @@
     }
 
     function sendFinWhatsApp() {
-      const fazenda = document.getElementById('p-fazenda').value || 'Minha Propriedade';
+      const fazenda = document.getElementById('p-fazenda').value || 'Minha Fazenda';
       let rec = 0, desp = 0;
       transactions.forEach(t => t.tipo === 'receita' ? rec += t.valor : desp += t.valor);
       let linhas = transactions.slice(0, 10).map(t =>
         `- [${t.data}] ${t.tipo === 'receita' ? '🟢' : '🔴'} ${t.cat}: ${fmtBRL(t.valor)}${t.obs ? ' (' + t.obs + ')' : ''}`
       ).join('\n');
 
-      const msg = `*📒 CAIXA DA PROPRIEDADE — ${fazenda}*\n` +
-        `🟢 Receitas: ${fmtBRL(rec)}\n` +
-        `🔴 Custos: ${fmtBRL(desp)}\n` +
+      const msg = `*📒 CAIXA DA FAZENDA — ${fazenda}*\n` +
+        `🟢 Entradas: ${fmtBRL(rec)}\n` +
+        `🔴 Gastos: ${fmtBRL(desp)}\n` +
         `💰 Saldo: ${fmtBRL(rec - desp)}\n\n` +
-        `*Últimos lançamentos:*\n${linhas || 'Sem lançamentos'}\n\n` +
-        `_Enviado via LeitePass_`;
+        `*Últimas anotações:*\n${linhas || 'Sem anotações'}\n\n` +
+        `_Enviado pelo aplicativo LeitePass_`;
 
       window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
     }
 
-    // Dicas filtro
     function filterTips(cat, btn) {
       document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
       btn.classList.add('active');
@@ -1728,7 +1882,6 @@
       });
     }
 
-    // Checklist CPF do Gado
     function getCPFProgress() {
       let done = 0;
       for (let i = 1; i <= 10; i++) {
@@ -1747,18 +1900,17 @@
     function updateCPF() {
       const p = getCPFProgress();
       document.getElementById('cpf-pct-label').textContent = `${p.pct}%`;
-      document.getElementById('cpf-count-label').textContent = `${p.done} de ${p.total} passos concluídos (salvo offline)`;
+      document.getElementById('cpf-count-label').textContent = `${p.done} de ${p.total} passos concluídos (salvo no celular)`;
       document.getElementById('cpf-progress-fill').style.width = `${p.pct}%`;
       saveAll();
     }
 
-    // Atualizar Carta LeitePass
     function updateLeitePass() {
       const m = getMetrics();
       const cpf = getCPFProgress();
       const nome = document.getElementById('p-nome').value || 'Produtor(a) não informado(a)';
       const fazenda = document.getElementById('p-fazenda').value || 'Propriedade Leiteira';
-      const cidade = document.getElementById('p-cidade').value || 'Município/UF';
+      const cidade = document.getElementById('p-cidade').value || 'Cidade/UF';
       const rebanhoTotal = document.getElementById('p-rebanho').value || m.vacas;
       const canal = document.getElementById('p-canal').value;
       const clima = document.getElementById('p-clima').value;
@@ -1767,7 +1919,7 @@
       document.getElementById('lp-date').textContent = new Date().toLocaleDateString('pt-BR');
       document.getElementById('lp-fazenda').textContent = fazenda;
       document.getElementById('lp-produtor').textContent = `Produtor: ${nome} • ${cidade}`;
-      document.getElementById('lp-territorio').textContent = `Escoamento: ${canal} (${dist} km) • ${clima}`;
+      document.getElementById('lp-territorio').textContent = `Venda: ${canal} (${dist} km) • ${clima}`;
 
       document.getElementById('lp-custo-litro').textContent = fmtBRL(m.custoLitro);
       document.getElementById('lp-preco-venda').textContent = fmtBRL(m.preco);
@@ -1776,12 +1928,12 @@
       const chip = document.getElementById('lp-status-chip');
       chip.className = `lp-status-chip semaforo-${m.status}`;
       chip.textContent = m.status === 'verde'
-        ? '🟢 CUSTO SAUDÁVEL (<65%)'
+        ? '🟢 CUSTO SAUDÁVEL (abaixo de 65%)'
         : m.status === 'amarelo'
           ? '🟡 CUSTO EM ALERTA (65% a 80%)'
-          : '🔴 CUSTO CRÍTICO (>80%)';
+          : '🔴 CUSTO ALTO (acima de 80%)';
 
-      document.getElementById('lp-rebanho').textContent = `${rebanhoTotal} cab. (${m.vacas} lact.)`;
+      document.getElementById('lp-rebanho').textContent = `${rebanhoTotal} cab. (${m.vacas} dando leite)`;
       document.getElementById('lp-prod').textContent = `${m.litrosDia} L/dia (${m.mediaVaca.toFixed(1)} L/vaca)`;
       document.getElementById('lp-alim').textContent = `${fmtBRL(m.custoAlim)}/mês`;
       document.getElementById('lp-receita').textContent = `${fmtBRL(m.receitaMes)}/mês`;
@@ -1791,27 +1943,26 @@
       document.getElementById('lp-cpf-status').textContent = `${cpf.done} de ${cpf.total} passos concluídos`;
       document.getElementById('lp-cpf-pct').textContent = `${cpf.pct}%`;
 
-      // Dicas personalizadas na Carta
       const tips = [];
       if (m.status === 'vermelho') {
-        tips.push('Prioridade de Custo: revise o gasto com alimentação (divida o lote por produção) para reduzir o custo/litro abaixo de 65%.');
+        tips.push('Atenção aos custos: revise o gasto com alimentação (separe as vacas que dão mais leite) para baixar o custo do litro.');
       } else if (m.status === 'amarelo') {
-        tips.push('Atenção à Margem: negocie compras coletivas de insumos e evite desperdícios no cocho.');
+        tips.push('Cuidado com a margem: procure comprar ração em grupo com vizinhos e evite sobras no cocho.');
       } else {
-        tips.push('Gestão Saudável: mantenha o controle atual e reinvesta parte do lucro em genética ou reserva forrageira.');
+        tips.push('Contas equilibradas: mantenha o controle atual e reserve parte do lucro para melhorar o pasto ou o rebanho.');
       }
-      if (clima.includes('Seco')) {
-        tips.push('Manejo na Estiagem: garanta volumoso estocado (silagem/capiaçu/palma) e água fresca à vontade para evitar queda do leite.');
+      if (clima.includes('Seca')) {
+        tips.push('Tempo de Seca: garanta alimento guardado (silagem, capiaçu ou palma) e água limpa à vontade para evitar queda do leite.');
       } else {
-        tips.push('Período Chuvoso: aproveite o excesso de pasto para produzir e estocar silagem para o próximo período seco.');
+        tips.push('Tempo de Chuva: aproveite o pasto verde para produzir e guardar silagem para a próxima seca.');
       }
       if (parseFloat(dist) >= 15) {
-        tips.push(`Escoamento (${dist} km): avalie resfriamento imediato a 4 °C e rota coletiva com vizinhos para diluir o frete.`);
+        tips.push(`Entrega do leite (${dist} km): resfrie o leite a 4 °C logo após a ordenha e avalie dividir o transporte com vizinhos.`);
       } else {
-        tips.push('Escoamento Próximo: priorize higiene na ordenha e teste da caneca telada para bonificação por qualidade.');
+        tips.push('Entrega próxima: capriche na limpeza da ordenha e faça o teste da caneca para ganhar melhor preço por qualidade.');
       }
       if (cpf.pct < 100) {
-        tips.push(`Rastreabilidade: avance no checklist do CPF do Gado (atual: ${cpf.pct}%) para valorizar o rebanho e acessar novos mercados.`);
+        tips.push(`CPF do Gado: continue marcando o passo a passo (atual: ${cpf.pct}%) para valorizar seu rebanho e facilitar vendas.`);
       }
 
       document.getElementById('lp-tips-list').innerHTML = tips.map(t => `<li>${t}</li>`).join('');
@@ -1823,34 +1974,33 @@
       const cpf = getCPFProgress();
       const nome = document.getElementById('p-nome').value || 'Não informado';
       const fazenda = document.getElementById('p-fazenda').value || 'Propriedade Leiteira';
-      const cidade = document.getElementById('p-cidade').value || 'Município/UF';
+      const cidade = document.getElementById('p-cidade').value || 'Cidade/UF';
       const rebanhoTotal = document.getElementById('p-rebanho').value || m.vacas;
       const canal = document.getElementById('p-canal').value;
 
       const msg =
-        `*🪪 LEITEPASS — CURRÍCULO DO REBANHO*\n` +
+        `*🪪 LEITEPASS — CARTA DE APRESENTAÇÃO DA FAZENDA*\n` +
         `*Propriedade:* ${fazenda}\n` +
         `*Produtor:* ${nome} (${cidade})\n` +
-        `*Escoamento:* ${canal}\n\n` +
-        `*📊 DESTAQUE FINANCEIRO*\n` +
-        `• *Custo por Litro:* ${fmtBRL(m.custoLitro)} (${m.pctCusto.toFixed(0)}% da venda)\n` +
-        `• *Preço de Venda:* ${fmtBRL(m.preco)}/L\n` +
-        `• *Lucro por Litro:* ${fmtBRL(m.lucroLitro)}/L\n` +
-        `• *Status:* ${m.statusLabel}\n\n` +
-        `*🐄 PRODUÇÃO E PROJEÇÃO*\n` +
-        `• Rebanho: ${rebanhoTotal} cabeças (${m.vacas} em lactação)\n` +
-        `• Produção: ${m.litrosDia} L/dia (média ${m.mediaVaca.toFixed(1)} L/vaca)\n` +
-        `• Custo Alimentação: ${fmtBRL(m.custoAlim)}/mês\n` +
-        `• Receita Mensal: ${fmtBRL(m.receitaMes)}\n` +
-        `• Lucro Mensal: ${fmtBRL(m.lucroMes)}\n` +
-        `• Projeção Anual: ${fmtBRL(m.projAnoReceita)} (${Math.round(m.litrosAno).toLocaleString('pt-BR')} L/ano)\n\n` +
-        `*✅ Rastreabilidade (CPF do Gado):* ${cpf.done}/10 passos (${cpf.pct}%)\n\n` +
-        `_Gerado offline pelo aplicativo LeitePass_`;
+        `*Venda do leite:* ${canal}\n\n` +
+        `*📊 CUSTO E LUCRO DO LEITE*\n` +
+        `• *Custo por litro:* ${fmtBRL(m.custoLitro)} (${m.pctCusto.toFixed(0)}% da venda)\n` +
+        `• *Preço de venda:* ${fmtBRL(m.preco)}/litro\n` +
+        `• *Sobra por litro:* ${fmtBRL(m.lucroLitro)}/litro\n` +
+        `• *Situação:* ${m.statusLabel}\n\n` +
+        `*🐄 PRODUÇÃO E PREVISÃO*\n` +
+        `• Rebanho: ${rebanhoTotal} cabeças (${m.vacas} dando leite)\n` +
+        `• Produção: ${m.litrosDia} litros/dia (média ${m.mediaVaca.toFixed(1)} litros/vaca)\n` +
+        `• Gasto com alimentação: ${fmtBRL(m.custoAlim)}/mês\n` +
+        `• Venda no mês: ${fmtBRL(m.receitaMes)}\n` +
+        `• Lucro livre no mês: ${fmtBRL(m.lucroMes)}\n` +
+        `• Previsão no ano: ${fmtBRL(m.projAnoReceita)} (${Math.round(m.litrosAno).toLocaleString('pt-BR')} litros/ano)\n\n` +
+        `*✅ Regularização (CPF do Gado):* ${cpf.done}/10 passos (${cpf.pct}%)\n\n` +
+        `_Gerado sem internet pelo aplicativo LeitePass_`;
 
       window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
     }
 
-    // Persistência Offline (localStorage)
     function saveAll() {
       const cpfChecks = [];
       for (let i = 1; i <= 10; i++) {
@@ -1915,7 +2065,7 @@
       document.getElementById('p-cidade').value = 'Campo Maior - PI';
       document.getElementById('p-rebanho').value = '42';
       document.getElementById('p-canal').value = 'Cooperativa de Leite';
-      document.getElementById('p-clima').value = 'Período Seco (Estiagem)';
+      document.getElementById('p-clima').value = 'Tempo de Seca';
       document.getElementById('p-distancia').value = '22';
 
       document.getElementById('c-vacas').value = '18';
@@ -1930,8 +2080,8 @@
 
       transactions = [
         { id: 1, tipo: 'receita', cat: 'Venda de Leite', valor: 10080, obs: 'Quinzena Cooperativa', data: new Date().toLocaleDateString('pt-BR') },
-        { id: 2, tipo: 'despesa', cat: 'Ração / Volumoso', valor: 3700, obs: 'Farelo + Silagem', data: new Date().toLocaleDateString('pt-BR') },
-        { id: 3, tipo: 'despesa', cat: 'Sal Mineral / Suplemento', valor: 620, obs: 'Reposição mensal', data: new Date().toLocaleDateString('pt-BR') }
+        { id: 2, tipo: 'despesa', cat: 'Ração ou Pasto', valor: 3700, obs: 'Farelo e silagem', data: new Date().toLocaleDateString('pt-BR') },
+        { id: 3, tipo: 'despesa', cat: 'Sal Mineral', valor: 620, obs: 'Reposição do mês', data: new Date().toLocaleDateString('pt-BR') }
       ];
 
       renderTransactions();
@@ -1947,7 +2097,6 @@
     }
     /* FIM FUNÇÕES DEMO */
 
-    // Registrar Service Worker para PWA Offline
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
