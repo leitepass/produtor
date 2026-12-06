@@ -952,6 +952,98 @@
       padding: 8px 1px 10px !important;
     }
 
+
+    /* PAINEL EXCLUSIVO PREMIUM (ABA OCULTA) */
+    .dash-header {
+      background: linear-gradient(135deg, #06182C 0%, #1E3A8A 100%);
+      color: var(--white);
+      border-radius: 16px;
+      padding: 18px 16px;
+      margin-bottom: 14px;
+      border: 2px solid #F59E0B;
+    }
+    .dash-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .dash-kpi {
+      background: var(--white);
+      border: 1px solid #DBEAFE;
+      border-top: 4px solid var(--blue-light);
+      border-radius: 12px;
+      padding: 12px;
+      box-shadow: var(--shadow);
+    }
+    .dash-kpi-lbl { font-size: 0.74rem; font-weight: 800; color: var(--gray-mid); text-transform: uppercase; }
+    .dash-kpi-val { font-size: 1.3rem; font-weight: 900; color: var(--blue-dark); margin-top: 2px; }
+
+    .producer-row {
+      background: var(--white);
+      border: 1px solid #E5E7EB;
+      border-left: 5px solid var(--green);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow);
+    }
+    .producer-row.warn { border-left-color: var(--yellow); }
+    .producer-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .producer-row h4 { font-size: 1rem; color: var(--blue-dark); }
+    .producer-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .ptag {
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--blue-soft);
+      color: var(--blue-dark);
+    }
+    .ptag-green { background: var(--green-bg); color: #166534; }
+    .ptag-yellow { background: var(--yellow-bg); color: #854D0E; }
+
+    .flow-steps {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .flow-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.86rem;
+    }
+    .flow-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--blue-dark);
+      color: var(--white);
+      font-weight: 900;
+      font-size: 0.82rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
     /* ESTILO DE IMPRESSÃO / PDF NATIVO 100% OFFLINE */
     @media print {
       body {
@@ -965,7 +1057,7 @@
       }
       main { max-width: 100% !important; padding: 0 !important; }
       .tab-section { display: none !important; }
-      #tab-leitepass { display: block !important; }
+      .tab-section.active { display: block !important; }
       #leitepass-sheet {
         box-shadow: none !important;
         margin: 0 !important;
@@ -1654,30 +1746,16 @@
       <!-- CHAVE DE ACESSO PREMIUM -->
       <div class="lock-box">
         <h4>🔑 Acesso com Chave Premium</h4>
-        <p>O mapa de produtores, a logística de rotas e os relatórios completos são exclusivos para assinantes do <strong>Passe Premium</strong>. Já possui uma chave?</p>
+        <p>O <strong>Painel Exclusivo de Compradores e Poder Público</strong> (com mapa de produtores, regularização e relatórios) só abre com chave ativa.</p>
         <div class="input-row">
-          <input type="text" id="premium-key" placeholder="Digite sua chave (Ex. Pitch: LEITE2026)" />
-          <button type="button" class="btn btn-primary" style="width:auto; padding:12px 16px;" onclick="unlockPremium()">Acessar</button>
+          <input type="text" id="premium-key" placeholder="Digite sua chave de acesso" />
+          <button type="button" class="btn btn-primary" style="width:auto; padding:12px 16px;" onclick="unlockPremium()">Entrar</button>
         </div>
-
-        <!-- PRÉVIA DESBLOQUEADA NO PITCH -->
-        <div id="premium-report" class="premium-report">
-          <strong style="color:#166534; font-size:0.98rem;">✅ Passe Premium Ativo — Prévia de Produtores Próximos</strong>
-          <p style="font-size:0.82rem; color:#14532D; margin-top:2px;">Ordenados por menor distância, regularização (CPF do Gado) e saúde financeira:</p>
-
-          <div class="match-card">
-            <strong>1. Fazenda Carnaúba Leiteira (Campo Maior - PI)</strong><br />
-            📍 12 km do ponto • 🥛 240 L/dia • 🟢 Custo Saudável (58%) • ✅ CPF do Gado: 70%
-          </div>
-          <div class="match-card">
-            <strong>2. Sítio Riacho Verde (Altos - PI)</strong><br />
-            📍 19 km do ponto • 🥛 190 L/dia • 🟢 Custo Saudável (61%) • ✅ CPF do Gado: 90% (CAF Ativo)
-          </div>
-          <div class="match-card" style="border-left-color: var(--yellow);">
-            <strong>3. Fazenda Boa Vista (José de Freitas - PI)</strong><br />
-            📍 28 km do ponto • 🥛 310 L/dia • 🟡 Alerta (68%) • ✅ CPF do Gado: 60%
-          </div>
+        <!-- INÍCIO BOTÃO DEMO PREMIUM (REMOVER APÓS O PITCH) -->
+        <div class="demo-bar no-print" style="margin-top:10px; padding-top:8px;">
+          <button type="button" class="btn-demo" onclick="openPremiumDemo()">⚡ Entrar no Painel Premium (Demo Pitch)</button>
         </div>
+        <!-- FIM BOTÃO DEMO PREMIUM -->
       </div>
 
       <!-- SELETOR: COMPRADOR OU PODER PÚBLICO -->
@@ -1767,6 +1845,161 @@
 
           <button type="button" class="btn btn-whatsapp" onclick="submitPartner('Poder Público')">
             👑 Solicitar Acesso Institucional (Passe Premium)
+          </button>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ABA OCULTA: PAINEL EXCLUSIVO DO COMPRADOR E PODER PÚBLICO (SÓ ABRE COM CHAVE / BOTÃO PITCH) -->
+    <section id="tab-painel-premium" class="tab-section">
+      <button type="button" class="back-home-btn no-print" onclick="goTab('tab-parceiros')">← Sair do Painel Premium</button>
+
+      <div class="dash-header">
+        <span class="premium-tag">👑 Acesso Liberado • Painel Exclusivo</span>
+        <h2 style="font-size:1.3rem; font-weight:900; margin-bottom:4px;">Painel de Compradores e Poder Público</h2>
+        <p style="font-size:0.86rem; color:#DBEAFE;">
+          Base filtrada de produtores por proximidade, regularização (CPF do Gado / CAR / CAF) e saúde de custos para compras com menor risco e frete otimizado.
+        </p>
+      </div>
+
+      <!-- INDICADORES GERAIS DA BACIA -->
+      <div class="dash-kpi-grid">
+        <div class="dash-kpi">
+          <div class="dash-kpi-lbl">Produtores na Rota</div>
+          <div class="dash-kpi-val">4 Fazendas</div>
+        </div>
+        <div class="dash-kpi">
+          <div class="dash-kpi-lbl">Volume Disponível</div>
+          <div class="dash-kpi-val">920 L/dia</div>
+        </div>
+        <div class="dash-kpi">
+          <div class="dash-kpi-lbl">CPF do Gado ≥ 70%</div>
+          <div class="dash-kpi-val" style="color:var(--green);">75% da base</div>
+        </div>
+        <div class="dash-kpi">
+          <div class="dash-kpi-lbl">Aptos PAA / PNAE</div>
+          <div class="dash-kpi-val">3 de 4 (CAF)</div>
+        </div>
+      </div>
+
+      <!-- FILTROS RÁPIDOS DO COMPRADOR -->
+      <div class="card no-print" style="padding:12px 14px;">
+        <div style="font-weight:800; font-size:0.88rem; color:var(--blue-dark); margin-bottom:8px;">Filtrar Produtores:</div>
+        <div class="chip-row" style="margin-bottom:0;">
+          <button type="button" class="chip active" onclick="filterPremium('todos', this)">Todos (4)</button>
+          <button type="button" class="chip" onclick="filterPremium('saudavel', this)">🟢 Custo Saudável</button>
+          <button type="button" class="chip" onclick="filterPremium('cpf', this)">✅ CPF Gado ≥ 70%</button>
+          <button type="button" class="chip" onclick="filterPremium('gov', this)">🏛️ Aptos PAA/PNAE</button>
+        </div>
+      </div>
+
+      <!-- LISTA DE PRODUTORES MAPEADOS -->
+      <div id="premium-producers-list">
+        <div class="producer-row" data-tags="saudavel cpf gov">
+          <div class="producer-row-top">
+            <div>
+              <h4>1. Fazenda Carnaúba Leiteira</h4>
+              <div style="font-size:0.82rem; color:var(--gray-dark);">Produtor: Antônio Carlos • Campo Maior - PI</div>
+            </div>
+            <strong style="color:var(--blue-dark); font-size:0.95rem;">📍 12 km</strong>
+          </div>
+          <div style="font-size:0.86rem; color:var(--black);">
+            🥛 <strong>240 L/dia</strong> (18 vacas) • Custo: <strong>R$ 1,46/L</strong> (52% da venda)
+          </div>
+          <div class="producer-tags">
+            <span class="ptag ptag-green">🟢 Custo Saudável</span>
+            <span class="ptag ptag-green">✅ CPF Gado: 70%</span>
+            <span class="ptag">🏛️ CAF + CAR Ativos</span>
+          </div>
+        </div>
+
+        <div class="producer-row" data-tags="saudavel cpf gov">
+          <div class="producer-row-top">
+            <div>
+              <h4>2. Sítio Riacho Verde</h4>
+              <div style="font-size:0.82rem; color:var(--gray-dark);">Produtora: Maria de Fátima • Altos - PI</div>
+            </div>
+            <strong style="color:var(--blue-dark); font-size:0.95rem;">📍 19 km</strong>
+          </div>
+          <div style="font-size:0.86rem; color:var(--black);">
+            🥛 <strong>190 L/dia</strong> (14 vacas) • Custo: <strong>R$ 1,62/L</strong> (60% da venda)
+          </div>
+          <div class="producer-tags">
+            <span class="ptag ptag-green">🟢 Custo Saudável</span>
+            <span class="ptag ptag-green">✅ CPF Gado: 90%</span>
+            <span class="ptag">🏛️ Apto PNAE / PAA</span>
+          </div>
+        </div>
+
+        <div class="producer-row warn" data-tags="gov">
+          <div class="producer-row-top">
+            <div>
+              <h4>3. Fazenda Boa Vista</h4>
+              <div style="font-size:0.82rem; color:var(--gray-dark);">Produtor: José Raimundo • José de Freitas - PI</div>
+            </div>
+            <strong style="color:var(--blue-dark); font-size:0.95rem;">📍 28 km</strong>
+          </div>
+          <div style="font-size:0.86rem; color:var(--black);">
+            🥛 <strong>310 L/dia</strong> (24 vacas) • Custo: <strong>R$ 1,90/L</strong> (68% da venda)
+          </div>
+          <div class="producer-tags">
+            <span class="ptag ptag-yellow">🟡 Alerta de Custo</span>
+            <span class="ptag">✅ CPF Gado: 60%</span>
+            <span class="ptag">🏛️ CAF Ativo</span>
+          </div>
+        </div>
+
+        <div class="producer-row" data-tags="saudavel cpf">
+          <div class="producer-row-top">
+            <div>
+              <h4>4. Sítio Olho d'Água</h4>
+              <div style="font-size:0.82rem; color:var(--gray-dark);">Produtor: Francisco das Chagas • União - PI</div>
+            </div>
+            <strong style="color:var(--blue-dark); font-size:0.95rem;">📍 34 km</strong>
+          </div>
+          <div style="font-size:0.86rem; color:var(--black);">
+            🥛 <strong>180 L/dia</strong> (12 vacas) • Custo: <strong>R$ 1,55/L</strong> (57% da venda)
+          </div>
+          <div class="producer-tags">
+            <span class="ptag ptag-green">🟢 Custo Saudável</span>
+            <span class="ptag ptag-green">✅ CPF Gado: 80%</span>
+            <span class="ptag">❄️ Tanque Resfriador</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- COMO O PAINEL É ALIMENTADO (ARQUITETURA DE GESTÃO) -->
+      <div class="card">
+        <div class="card-title">🔄 Como este Painel é Alimentado</div>
+        <p class="card-sub">Fluxo simples e seguro de coleta, validação e entrega dos dados pela equipe gestora do LeitePass:</p>
+        <div class="flow-steps">
+          <div class="flow-step">
+            <div class="flow-num">1</div>
+            <div><strong>Uso Offline no Campo:</strong> O produtor preenche custos, produção e checklist do CPF do Gado gratuitamente no celular, mesmo sem internet.</div>
+          </div>
+          <div class="flow-step">
+            <div class="flow-num">2</div>
+            <div><strong>Envio Autorizado (LGPD):</strong> Quando tem sinal, o produtor compartilha seu <em>LeitePass</em> (ou ativa a sincronização automática) para ficar visível a compradores.</div>
+          </div>
+          <div class="flow-step">
+            <div class="flow-num">3</div>
+            <div><strong>Curadoria da Gestão LeitePass:</strong> Nossa equipe consolida os dados em nuvem (planilha/banco seguro) e verifica o status de CAR, ADAPI e CAF.</div>
+          </div>
+          <div class="flow-step">
+            <div class="flow-num">4</div>
+            <div><strong>Distribuição Premium:</strong> Laticínios, cooperativas e prefeituras acessam o painel web com chave anual e recebem relatórios de rota e volume prontos.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card no-print">
+        <div class="grid-2">
+          <button type="button" class="btn btn-primary" onclick="window.print()">
+            📄 Baixar Relatório em PDF
+          </button>
+          <button type="button" class="btn btn-whatsapp" onclick="sharePremiumReport()">
+            📲 Enviar Relatório no WhatsApp
           </button>
         </div>
       </div>
@@ -2354,11 +2587,37 @@
     function unlockPremium() {
       const key = (document.getElementById('premium-key').value || '').trim().toUpperCase();
       if (key === 'LEITE2026' || key === 'PREMIUM') {
-        document.getElementById('premium-report').classList.add('unlocked');
-        showToast('👑 Passe Premium desbloqueado!');
+        goTab('tab-painel-premium');
+        showToast('👑 Bem-vindo ao Painel Exclusivo Premium!');
       } else {
         showToast('Chave inválida. Para teste no Pitch, use: LEITE2026');
       }
+    }
+
+    function openPremiumDemo() {
+      goTab('tab-painel-premium');
+      showToast('⚡ Painel Premium aberto (Modo Demonstração Pitch)');
+    }
+
+    function filterPremium(tag, btn) {
+      btn.parentElement.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('#premium-producers-list .producer-row').forEach(row => {
+        const tags = row.dataset.tags || '';
+        row.style.display = (tag === 'todos' || tags.includes(tag)) ? 'block' : 'none';
+      });
+    }
+
+    function sharePremiumReport() {
+      const msg = `*👑 RELATÓRIO LEITEPASS PREMIUM — BACIA LEITEIRA*\n` +
+        `• Produtores na rota: 4 fazendas (920 L/dia)\n` +
+        `• CPF do Gado ≥ 70%: 75% da base\n` +
+        `• Aptos PAA / PNAE (CAF): 3 propriedades\n\n` +
+        `*Top 2 mais próximos:*\n` +
+        `1. Faz. Carnaúba Leiteira (Campo Maior - 12 km) — 240 L/dia | 🟢 Saudável\n` +
+        `2. Sítio Riacho Verde (Altos - 19 km) — 190 L/dia | 🟢 Saudável | CPF 90%\n\n` +
+        `_Relatório gerado via Painel Exclusivo LeitePass_`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
     }
 
     function submitPartner(tipo) {
