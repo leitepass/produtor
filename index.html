@@ -1,0 +1,1961 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0A2540" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>LeitePass — Passaporte da Propriedade Leiteira</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="icon-192.png" />
+  <style>
+    :root {
+      --blue-dark: #0A2540;
+      --blue-mid: #104E8B;
+      --blue-light: #1E88E5;
+      --blue-soft: #EBF5FF;
+      --black: #111827;
+      --gray-dark: #374151;
+      --gray-mid: #6B7280;
+      --gray-border: #D1D5DB;
+      --bg: #F3F6FA;
+      --white: #FFFFFF;
+      --green: #16A34A;
+      --green-bg: #DCFCE7;
+      --yellow: #CA8A04;
+      --yellow-bg: #FEF9C3;
+      --red: #DC2626;
+      --red-bg: #FEE2E2;
+      --radius: 14px;
+      --shadow: 0 4px 14px rgba(10, 37, 64, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--black);
+      line-height: 1.45;
+      padding-bottom: 92px;
+      font-size: 16px;
+    }
+
+    /* CABEÇALHO FIXO */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue-mid) 100%);
+      color: var(--white);
+      padding: 12px 16px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      line-height: 1.1;
+    }
+
+    .brand small {
+      display: block;
+      font-size: 0.72rem;
+      opacity: 0.88;
+      font-weight: 500;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
+      border: 1px solid rgba(255,255,255,0.25);
+    }
+
+    .status-online {
+      background: rgba(22, 163, 74, 0.25);
+      color: #DCFCE7;
+    }
+
+    .status-offline {
+      background: rgba(202, 138, 4, 0.35);
+      color: #FEF9C3;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .status-online .dot { background: #4ADE80; }
+    .status-offline .dot { background: #FACC15; }
+
+    /* CONTAINER PRINCIPAL */
+    main {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    .tab-section { display: none; animation: fadeIn 0.2s ease; }
+    .tab-section.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* CARDS */
+    .card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      border: 1px solid #E5E7EB;
+    }
+
+    .card-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--blue-dark);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-sub {
+      font-size: 0.88rem;
+      color: var(--gray-dark);
+      margin-bottom: 14px;
+    }
+
+    /* FORMULÁRIOS E ENTRADA HÍBRIDA */
+    .form-group { margin-bottom: 14px; }
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--black);
+      margin-bottom: 6px;
+    }
+
+    .input-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      border: 2px solid var(--gray-border);
+      border-radius: 10px;
+      background: var(--white);
+      color: var(--black);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--blue-light);
+      background: #F8FBFF;
+    }
+
+    .btn-voice {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      border: 2px solid var(--blue-light);
+      background: var(--blue-soft);
+      color: var(--blue-dark);
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .btn-voice.listening {
+      background: var(--red);
+      border-color: var(--red);
+      color: var(--white);
+      animation: pulse 1s infinite;
+    }
+
+    .btn-voice:disabled {
+      opacity: 0.4;
+      border-color: var(--gray-border);
+      background: #F3F4F6;
+      color: var(--gray-mid);
+      cursor: not-allowed;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+      100% { transform: scale(1); }
+    }
+
+    /* BOTÕES RÁPIDOS (MODO OFFLINE / MENOS DIGITAÇÃO) */
+    .quick-btns {
+      display: flex;
+      gap: 6px;
+      margin-top: 6px;
+      flex-wrap: wrap;
+    }
+
+    .qbtn {
+      flex: 1;
+      min-width: 54px;
+      padding: 8px 6px;
+      border-radius: 8px;
+      border: 1px solid #BFDBFE;
+      background: var(--blue-soft);
+      color: var(--blue-dark);
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .qbtn:active { background: var(--blue-light); color: var(--white); }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 480px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    /* BOTÕES PRINCIPAIS */
+    .btn {
+      width: 100%;
+      padding: 14px 16px;
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: transform 0.1s;
+    }
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary { background: var(--blue-dark); color: var(--white); }
+    .btn-blue { background: var(--blue-light); color: var(--white); }
+    .btn-whatsapp { background: #16A34A; color: var(--white); }
+    .btn-outline {
+      background: var(--white);
+      color: var(--blue-dark);
+      border: 2px solid var(--blue-dark);
+    }
+
+    /* BOTÃO DISCRETO DEMO (FÁCIL DE REMOVER APÓS PITCH) */
+    .demo-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--gray-border);
+    }
+    .btn-demo {
+      background: transparent;
+      border: 1px solid var(--gray-border);
+      color: var(--gray-mid);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .btn-demo:hover { border-color: var(--blue-light); color: var(--blue-dark); }
+
+    /* SEMÁFORO DE CUSTOS */
+    .semaforo-box {
+      border-radius: var(--radius);
+      padding: 18px 16px;
+      text-align: center;
+      margin-bottom: 14px;
+      border: 3px solid transparent;
+    }
+    .semaforo-verde { background: var(--green-bg); border-color: var(--green); color: #14532D; }
+    .semaforo-amarelo { background: var(--yellow-bg); border-color: var(--yellow); color: #713F12; }
+    .semaforo-vermelho { background: var(--red-bg); border-color: var(--red); color: #7F1D1D; }
+
+    .semaforo-lights {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .light {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      opacity: 0.22;
+      border: 2px solid rgba(0,0,0,0.2);
+    }
+    .light.on { opacity: 1; transform: scale(1.15); box-shadow: 0 0 10px currentColor; }
+    .light-g { background: var(--green); color: var(--green); }
+    .light-y { background: var(--yellow); color: var(--yellow); }
+    .light-r { background: var(--red); color: var(--red); }
+
+    .big-value {
+      font-size: 2.2rem;
+      font-weight: 900;
+      line-height: 1.1;
+      margin: 4px 0;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .kpi-card {
+      background: var(--blue-soft);
+      border: 1px solid #BFDBFE;
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .kpi-label { font-size: 0.78rem; font-weight: 700; color: var(--gray-dark); text-transform: uppercase; }
+    .kpi-val { font-size: 1.25rem; font-weight: 900; color: var(--blue-dark); margin-top: 2px; }
+    .kpi-sub { font-size: 0.76rem; color: var(--gray-dark); margin-top: 2px; }
+
+    /* BENCHMARK */
+    .bench-bar-wrap {
+      background: #E5E7EB;
+      border-radius: 999px;
+      height: 14px;
+      overflow: hidden;
+      margin: 8px 0;
+    }
+    .bench-bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--blue-mid), var(--blue-light));
+      border-radius: 999px;
+      transition: width 0.3s;
+    }
+
+    /* FINANCEIRO */
+    .tx-list { list-style: none; margin-top: 10px; }
+    .tx-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      border-bottom: 1px solid #E5E7EB;
+      gap: 8px;
+    }
+    .tx-item:last-child { border-bottom: none; }
+    .tx-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+    .tx-rec { background: var(--green-bg); color: #166534; }
+    .tx-desp { background: var(--red-bg); color: #991B1B; }
+    .tx-del {
+      background: none;
+      border: none;
+      color: var(--gray-mid);
+      font-size: 1.1rem;
+      cursor: pointer;
+      padding: 4px 8px;
+    }
+
+    /* DICAS VISUAIS */
+    .chip-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+    }
+    .chip {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 2px solid var(--blue-dark);
+      background: var(--white);
+      color: var(--blue-dark);
+      font-weight: 800;
+      font-size: 0.85rem;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .chip.active { background: var(--blue-dark); color: var(--white); }
+
+    .tip-card {
+      border-left: 5px solid var(--blue-light);
+      background: var(--white);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow);
+    }
+    .tip-card h4 { font-size: 1rem; color: var(--blue-dark); margin-bottom: 4px; }
+    .tip-card p { font-size: 0.9rem; color: var(--gray-dark); }
+
+    /* CHECKLIST CPF DO GADO */
+    .progress-header {
+      background: var(--blue-dark);
+      color: var(--white);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .progress-track {
+      background: rgba(255,255,255,0.2);
+      height: 14px;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: #4ADE80;
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .vantagens-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .vantagem-pill {
+      background: var(--blue-soft);
+      border: 1px solid #BFDBFE;
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--blue-dark);
+    }
+
+    .check-stage {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--white);
+      background: var(--blue-mid);
+      padding: 8px 12px;
+      border-radius: 8px;
+      margin: 14px 0 8px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px;
+      border: 2px solid #E5E7EB;
+      border-radius: 12px;
+      margin-bottom: 8px;
+      background: var(--white);
+      cursor: pointer;
+    }
+    .check-item.done {
+      border-color: var(--green);
+      background: #F0FDF4;
+    }
+    .check-item input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin-top: 2px;
+      accent-color: var(--green);
+      flex-shrink: 0;
+    }
+    .check-item strong { display: block; font-size: 0.95rem; color: var(--black); }
+    .check-item span { display: block; font-size: 0.84rem; color: var(--gray-dark); margin-top: 2px; }
+
+    /* LEITEPASS — CARTA DE APRESENTAÇÃO / CURRÍCULO DO REBANHO */
+    #leitepass-sheet {
+      background: linear-gradient(155deg, #06182C 0%, #0D3B66 48%, #1E88E5 100%);
+      color: var(--white);
+      border-radius: 18px;
+      padding: 22px 18px;
+      box-shadow: 0 12px 30px rgba(10, 37, 64, 0.35);
+      border: 2px solid #93C5FD;
+      margin-bottom: 16px;
+    }
+
+    .lp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 2px solid rgba(255,255,255,0.22);
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      gap: 10px;
+    }
+
+    .lp-title {
+      font-size: 1.65rem;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      line-height: 1.1;
+    }
+
+    .lp-sub {
+      font-size: 0.85rem;
+      color: #DBEAFE;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    .lp-badge-date {
+      background: rgba(0,0,0,0.35);
+      border: 1px solid rgba(255,255,255,0.3);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-align: right;
+    }
+
+    .lp-producer-box {
+      background: rgba(0, 0, 0, 0.28);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      border: 1px solid rgba(255,255,255,0.18);
+    }
+
+    .lp-producer-name { font-size: 1.25rem; font-weight: 900; color: var(--white); }
+    .lp-producer-meta { font-size: 0.9rem; color: #E0F2FE; margin-top: 4px; }
+
+    .lp-hero-cost {
+      background: var(--white);
+      color: var(--black);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+      text-align: center;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+    }
+
+    .lp-hero-label {
+      font-size: 0.85rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--gray-dark);
+      letter-spacing: 0.5px;
+    }
+
+    .lp-hero-number {
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: var(--blue-dark);
+      line-height: 1.1;
+      margin: 4px 0;
+    }
+
+    .lp-status-chip {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 0.9rem;
+      margin-top: 4px;
+    }
+
+    .lp-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .lp-stat {
+      background: rgba(255,255,255,0.13);
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .lp-stat-label { font-size: 0.76rem; color: #DBEAFE; font-weight: 700; text-transform: uppercase; }
+    .lp-stat-val { font-size: 1.25rem; font-weight: 900; color: var(--white); margin-top: 3px; }
+
+    .lp-action-box {
+      background: rgba(6, 24, 44, 0.75);
+      border-radius: 12px;
+      padding: 14px;
+      border: 1px solid rgba(147, 197, 253, 0.4);
+    }
+
+    .lp-action-box h4 {
+      font-size: 0.95rem;
+      color: #93C5FD;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .lp-action-box ul {
+      padding-left: 18px;
+      font-size: 0.88rem;
+      color: #F8FAFC;
+    }
+
+    .lp-action-box li { margin-bottom: 5px; }
+
+    /* BARRA DE NAVEGAÇÃO INFERIOR (ESTILO APP) */
+    nav.bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--white);
+      border-top: 2px solid #E5E7EB;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      z-index: 120;
+      box-shadow: 0 -4px 12px rgba(0,0,0,0.08);
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      padding: 8px 2px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      color: var(--gray-mid);
+      font-size: 0.68rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .nav-btn svg { width: 22px; height: 22px; }
+
+    .nav-btn.active {
+      color: var(--blue-dark);
+      background: var(--blue-soft);
+      border-top: 3px solid var(--blue-light);
+    }
+
+    /* TECLADO NUMÉRICO GRANDE (MODAL OFFLINE) */
+    .numpad-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 37, 64, 0.65);
+      z-index: 200;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .numpad-modal.open { display: flex; }
+    .numpad-box {
+      background: var(--white);
+      width: 100%;
+      max-width: 480px;
+      border-radius: 18px 18px 0 0;
+      padding: 16px;
+    }
+    .numpad-display {
+      background: var(--blue-soft);
+      border: 2px solid var(--blue-light);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 1.8rem;
+      font-weight: 900;
+      text-align: right;
+      color: var(--blue-dark);
+      margin-bottom: 12px;
+    }
+    .numpad-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .nkey {
+      padding: 16px;
+      font-size: 1.4rem;
+      font-weight: 800;
+      border-radius: 10px;
+      border: 1px solid #D1D5DB;
+      background: #F9FAFB;
+      color: var(--black);
+      cursor: pointer;
+    }
+    .nkey:active { background: var(--blue-light); color: var(--white); }
+    .nkey-ok { background: var(--blue-dark); color: var(--white); grid-column: span 2; }
+
+    /* TOAST */
+    #toast {
+      position: fixed;
+      top: 72px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--black);
+      color: var(--white);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      z-index: 300;
+      display: none;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.3);
+    }
+
+    /* ESTILO DE IMPRESSÃO / PDF NATIVO 100% OFFLINE */
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        padding: 0 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      header, nav.bottom-nav, .no-print, #toast, .numpad-modal {
+        display: none !important;
+      }
+      main { max-width: 100% !important; padding: 0 !important; }
+      .tab-section { display: none !important; }
+      #tab-leitepass { display: block !important; }
+      #leitepass-sheet {
+        box-shadow: none !important;
+        margin: 0 !important;
+        border-radius: 12px !important;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CABEÇALHO FIXO COM SELO DE CONEXÃO -->
+  <header>
+    <div class="header-top">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2.5C12 2.5 6 9.5 6 14.5C6 17.8137 8.68629 20.5 12 20.5C15.3137 20.5 18 17.8137 18 14.5C18 9.5 12 2.5 12 2.5Z" fill="#0A2540"/>
+            <circle cx="16.5" cy="17.5" r="4.5" fill="#16A34A" stroke="#FFFFFF" stroke-width="1.5"/>
+            <path d="M14.7 17.5L16 18.8L18.4 16.2" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <h1>LeitePass</h1>
+          <small>Passaporte da Propriedade e do Rebanho</small>
+        </div>
+      </div>
+      <div id="conn-badge" class="status-pill status-online">
+        <span class="dot"></span>
+        <span id="conn-text">Online (Voz ativada)</span>
+      </div>
+    </div>
+  </header>
+
+  <div id="toast"></div>
+
+  <main>
+
+    <!-- ABA 1: PERFIL DO PRODUTOR -->
+    <section id="tab-produtor" class="tab-section active">
+      <div class="card">
+        <div class="card-title">👨‍🌾 Quem é o Produtor</div>
+        <p class="card-sub">Preencha os dados da propriedade. Tudo fica salvo offline no seu celular e vai direto para o seu <strong>LeitePass</strong>.</p>
+
+        <div class="form-group">
+          <label for="p-nome">Nome do Produtor</label>
+          <div class="input-row">
+            <input type="text" id="p-nome" placeholder="Ex.: João da Silva" oninput="saveAll()" />
+            <button type="button" class="btn-voice" onclick="startVoice('p-nome', false)" title="Falar nome">🎤</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="p-fazenda">Nome da Fazenda / Sítio</label>
+          <div class="input-row">
+            <input type="text" id="p-fazenda" placeholder="Ex.: Sítio Boa Esperança" oninput="saveAll()" />
+            <button type="button" class="btn-voice" onclick="startVoice('p-fazenda', false)" title="Falar fazenda">🎤</button>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="p-cidade">Município / Estado</label>
+            <div class="input-row">
+              <input type="text" id="p-cidade" placeholder="Ex.: Campo Maior - PI" oninput="saveAll()" />
+              <button type="button" class="btn-voice" onclick="startVoice('p-cidade', false)" title="Falar cidade">🎤</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="p-rebanho">Rebanho Total (cabeças)</label>
+            <div class="input-row">
+              <input type="number" id="p-rebanho" inputmode="numeric" placeholder="Ex.: 35" oninput="saveAll()" />
+              <button type="button" class="btn-voice" onclick="startVoice('p-rebanho', true)" title="Falar número">🎤</button>
+            </div>
+            <div class="quick-btns">
+              <button type="button" class="qbtn" onclick="stepVal('p-rebanho', -5)">-5</button>
+              <button type="button" class="qbtn" onclick="stepVal('p-rebanho', 5)">+5</button>
+              <button type="button" class="qbtn" onclick="stepVal('p-rebanho', 10)">+10</button>
+              <button type="button" class="qbtn" onclick="openNumpad('p-rebanho', 'Rebanho Total')">🔢</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="p-canal">Principal Canal de Venda</label>
+            <select id="p-canal" onchange="saveAll()">
+              <option value="Laticínio Regional">Laticínio Regional</option>
+              <option value="Cooperativa de Leite">Cooperativa de Leite</option>
+              <option value="Venda Direta / Queijaria">Venda Direta / Queijaria</option>
+              <option value="Programas Públicos (PAA / PNAE)">Programas Públicos (PAA / PNAE)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="p-clima">Período Climático (Território)</label>
+            <select id="p-clima" onchange="saveAll()">
+              <option value="Período Seco (Estiagem)">Período Seco (Estiagem)</option>
+              <option value="Período Chuvoso (Pasto Verde)">Período Chuvoso (Pasto Verde)</option>
+              <option value="Transição Climática">Transição Climática</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="p-distancia">Distância até Laticínio / Ponto de Escoamento (km)</label>
+          <div class="input-row">
+            <input type="number" id="p-distancia" inputmode="decimal" placeholder="Ex.: 18" oninput="saveAll()" />
+            <button type="button" class="btn-voice" onclick="startVoice('p-distancia', true)" title="Falar distância">🎤</button>
+          </div>
+          <div class="quick-btns">
+            <button type="button" class="qbtn" onclick="stepVal('p-distancia', -5)">-5 km</button>
+            <button type="button" class="qbtn" onclick="stepVal('p-distancia', 5)">+5 km</button>
+            <button type="button" class="qbtn" onclick="stepVal('p-distancia', 15)">+15 km</button>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-primary" onclick="goTab('tab-calc')">
+          Ir para a Calculadora de Leite →
+        </button>
+
+        <!-- INÍCIO BOTÃO DEMO (REMOVER ESTE BLOCO APÓS O PITCH, SE DESEJAR) -->
+        <div class="demo-bar no-print">
+          <button type="button" class="btn-demo" onclick="loadDemoData()">⚡ Carregar Dados de Exemplo (Pitch)</button>
+          <button type="button" class="btn-demo" onclick="clearAllData()">🗑️ Limpar tudo</button>
+        </div>
+        <!-- FIM BOTÃO DEMO -->
+      </div>
+    </section>
+
+    <!-- ABA 2: CALCULADORA DE PRODUÇÃO, CUSTOS, RENTABILIDADE E METAS -->
+    <section id="tab-calc" class="tab-section">
+      <div class="card">
+        <div class="card-title">🧮 Calculadora do Leite</div>
+        <p class="card-sub">Use o microfone (online) ou os botões rápidos / teclado grande (offline) para calcular seus números.</p>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="c-vacas">Vacas em Lactação</label>
+            <div class="input-row">
+              <input type="number" id="c-vacas" inputmode="numeric" value="15" oninput="calcAll()" />
+              <button type="button" class="btn-voice" onclick="startVoice('c-vacas', true)">🎤</button>
+            </div>
+            <div class="quick-btns">
+              <button type="button" class="qbtn" onclick="stepVal('c-vacas', -1)">-1</button>
+              <button type="button" class="qbtn" onclick="stepVal('c-vacas', 1)">+1</button>
+              <button type="button" class="qbtn" onclick="stepVal('c-vacas', 5)">+5</button>
+              <button type="button" class="qbtn" onclick="openNumpad('c-vacas', 'Vacas em Lactação')">🔢</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="c-litros">Produção Diária Total (L/dia)</label>
+            <div class="input-row">
+              <input type="number" id="c-litros" inputmode="decimal" value="180" oninput="calcAll()" />
+              <button type="button" class="btn-voice" onclick="startVoice('c-litros', true)">🎤</button>
+            </div>
+            <div class="quick-btns">
+              <button type="button" class="qbtn" onclick="stepVal('c-litros', -10)">-10</button>
+              <button type="button" class="qbtn" onclick="stepVal('c-litros', 10)">+10</button>
+              <button type="button" class="qbtn" onclick="stepVal('c-litros', 50)">+50</button>
+              <button type="button" class="qbtn" onclick="openNumpad('c-litros', 'Litros por Dia')">🔢</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="c-preco">Preço de Venda (R$/Litro)</label>
+            <div class="input-row">
+              <input type="number" step="0.05" id="c-preco" inputmode="decimal" value="2.70" oninput="calcAll()" />
+              <button type="button" class="btn-voice" onclick="startVoice('c-preco', true)">🎤</button>
+            </div>
+            <div class="quick-btns">
+              <button type="button" class="qbtn" onclick="stepVal('c-preco', -0.10)">-0,10</button>
+              <button type="button" class="qbtn" onclick="stepVal('c-preco', 0.10)">+0,10</button>
+              <button type="button" class="qbtn" onclick="openNumpad('c-preco', 'Preço por Litro (R$)')">🔢</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="c-alim">Custo Alimentação (R$/mês)</label>
+            <div class="input-row">
+              <input type="number" id="c-alim" inputmode="decimal" value="5800" oninput="calcAll()" />
+              <button type="button" class="btn-voice" onclick="startVoice('c-alim', true)">🎤</button>
+            </div>
+            <div class="quick-btns">
+              <button type="button" class="qbtn" onclick="stepVal('c-alim', -200)">-200</button>
+              <button type="button" class="qbtn" onclick="stepVal('c-alim', 200)">+200</button>
+              <button type="button" class="qbtn" onclick="openNumpad('c-alim', 'Custo Alimentação/mês')">🔢</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="c-outros">Outros Custos: Sanidade, Energia, Mão de Obra (R$/mês)</label>
+          <div class="input-row">
+            <input type="number" id="c-outros" inputmode="decimal" value="2600" oninput="calcAll()" />
+            <button type="button" class="btn-voice" onclick="startVoice('c-outros', true)">🎤</button>
+          </div>
+          <div class="quick-btns">
+            <button type="button" class="qbtn" onclick="stepVal('c-outros', -200)">-200</button>
+            <button type="button" class="qbtn" onclick="stepVal('c-outros', 200)">+200</button>
+            <button type="button" class="qbtn" onclick="openNumpad('c-outros', 'Outros Custos/mês')">🔢</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SEMÁFORO DE CUSTOS -->
+      <div id="semaforo-box" class="semaforo-box semaforo-verde">
+        <div class="semaforo-lights">
+          <span id="l-verde" class="light light-g on"></span>
+          <span id="l-amarelo" class="light light-y"></span>
+          <span id="l-vermelho" class="light light-r"></span>
+        </div>
+        <div style="font-weight: 800; font-size: 0.9rem; text-transform: uppercase;">Custo para Produzir 1 Litro</div>
+        <div id="out-custo-litro" class="big-value">R$ 0,00</div>
+        <div id="out-semaforo-msg" style="font-weight: 800; font-size: 0.95rem;">Saudável (abaixo de 65% do preço de venda)</div>
+      </div>
+
+      <!-- KPIS PRINCIPAIS -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Lucro por Litro</div>
+          <div id="out-lucro-litro" class="kpi-val">R$ 0,00</div>
+          <div id="out-margem-pct" class="kpi-sub">Margem: 0%</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Rentabilidade / Vaca</div>
+          <div id="out-lucro-vaca" class="kpi-val">R$ 0,00/mês</div>
+          <div id="out-media-vaca" class="kpi-sub">Média: 0 L/vaca/dia</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Receita Mensal</div>
+          <div id="out-receita-mes" class="kpi-val">R$ 0,00</div>
+          <div id="out-lucro-mes" class="kpi-sub">Lucro: R$ 0,00</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Projeção Anual</div>
+          <div id="out-proj-ano" class="kpi-val">R$ 0,00</div>
+          <div id="out-litros-ano" class="kpi-sub">0 L/ano</div>
+        </div>
+      </div>
+
+      <!-- REFERÊNCIA OFICIAL (COOPERATIVAS / EMBRAPA / CEPEA) -->
+      <div class="card">
+        <div class="card-title">📊 Comparativo Oficial (Brasil / Cooperativas)</div>
+        <p class="card-sub">Referência Embrapa Gado de Leite & Cooperativas: média familiar ~7 L/vaca/dia; rebanhos tecnificados atingem 15 a 22+ L/vaca/dia.</p>
+        <div style="display:flex; justify-content:space-between; font-size:0.85rem; font-weight:700;">
+          <span>Sua média: <strong id="bench-sua">0 L/vaca</strong></span>
+          <span>Meta referência: <strong>15 L/vaca</strong></span>
+        </div>
+        <div class="bench-bar-wrap">
+          <div id="bench-bar" class="bench-bar" style="width: 50%;"></div>
+        </div>
+        <p id="bench-msg" style="font-size:0.86rem; color: var(--gray-dark); font-weight:600;"></p>
+      </div>
+
+      <!-- SIMULADOR DE METAS -->
+      <div class="card">
+        <div class="card-title">🎯 Simulador de Metas</div>
+        <p class="card-sub">Veja quanto a mais você ganha se aumentar a produção por vaca mantendo o rebanho:</p>
+        <div class="form-group">
+          <label for="c-meta-extra">Aumentar quantos litros por vaca/dia? (<strong id="meta-extra-lbl">+2 L/vaca</strong>)</label>
+          <input type="range" id="c-meta-extra" min="1" max="10" step="1" value="2" style="width:100%;" oninput="calcAll()" />
+        </div>
+        <div class="kpi-grid" style="margin-bottom:0;">
+          <div class="kpi-card" style="background:#F0FDF4; border-color:#86EFAC;">
+            <div class="kpi-label">Ganho Extra / Mês</div>
+            <div id="out-meta-mes" class="kpi-val" style="color:#166534;">+ R$ 0,00</div>
+          </div>
+          <div class="kpi-card" style="background:#F0FDF4; border-color:#86EFAC;">
+            <div class="kpi-label">Ganho Extra / Ano</div>
+            <div id="out-meta-ano" class="kpi-val" style="color:#166534;">+ R$ 0,00</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 3: ORGANIZAÇÃO FINANCEIRA E INDICADORES -->
+    <section id="tab-fin" class="tab-section">
+      <div class="card">
+        <div class="card-title">📒 Caixa da Propriedade (Offline)</div>
+        <p class="card-sub">Anote vendas e despesas do dia a dia. Fica salvo no celular e você pode enviar para o seu WhatsApp como backup.</p>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="f-tipo">Tipo</label>
+            <select id="f-tipo">
+              <option value="despesa">🔴 Despesa (Custo)</option>
+              <option value="receita">🟢 Receita (Entrada)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="f-cat">Categoria</label>
+            <select id="f-cat">
+              <option value="Ração / Volumoso">Ração / Volumoso</option>
+              <option value="Sal Mineral / Suplemento">Sal Mineral / Suplemento</option>
+              <option value="Vacinas / Medicamentos">Vacinas / Medicamentos</option>
+              <option value="Energia / Combustível">Energia / Combustível</option>
+              <option value="Mão de Obra">Mão de Obra</option>
+              <option value="Venda de Leite">Venda de Leite</option>
+              <option value="Venda de Queijo / Derivados">Venda de Queijo / Derivados</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="f-valor">Valor (R$)</label>
+            <div class="input-row">
+              <input type="number" id="f-valor" inputmode="decimal" placeholder="Ex.: 350" />
+              <button type="button" class="btn-voice" onclick="startVoice('f-valor', true)">🎤</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="f-obs">Observação curta</label>
+            <div class="input-row">
+              <input type="text" id="f-obs" placeholder="Ex.: 5 sacos de farelo" />
+              <button type="button" class="btn-voice" onclick="startVoice('f-obs', false)">🎤</button>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-primary" onclick="addTransaction()">+ Salvar Lançamento Offline</button>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card" style="background:#F0FDF4; border-color:#86EFAC;">
+          <div class="kpi-label">Receitas Anotadas</div>
+          <div id="fin-rec" class="kpi-val" style="color:#166534;">R$ 0,00</div>
+        </div>
+        <div class="kpi-card" style="background:#FEF2F2; border-color:#FCA5A5;">
+          <div class="kpi-label">Custos Anotados</div>
+          <div id="fin-desp" class="kpi-val" style="color:#991B1B;">R$ 0,00</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">📋 Últimos Registros</div>
+        <ul id="tx-list" class="tx-list">
+          <li style="color:var(--gray-mid); font-size:0.9rem; padding:8px 0;">Nenhum lançamento registrado ainda.</li>
+        </ul>
+        <div style="margin-top:14px;">
+          <button type="button" class="btn btn-whatsapp" onclick="sendFinWhatsApp()">
+            📲 Enviar Caixa para Meu WhatsApp
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 4: DICAS PRÁTICAS VISUAIS -->
+    <section id="tab-dicas" class="tab-section">
+      <div class="card">
+        <div class="card-title">💡 Dicas Rápidas de Manejo</div>
+        <p class="card-sub">Orientações curtas e práticas para melhorar a produção, agir na queda do leite e otimizar o escoamento.</p>
+        <div class="chip-row">
+          <button type="button" class="chip active" onclick="filterTips('todos', this)">Todas</button>
+          <button type="button" class="chip" onclick="filterTips('alim', this)">🌾 Alimentação</button>
+          <button type="button" class="chip" onclick="filterTips('queda', this)">📉 Queda do Leite</button>
+          <button type="button" class="chip" onclick="filterTips('escoamento', this)">🚛 Escoamento</button>
+          <button type="button" class="chip" onclick="filterTips('clima', this)">☀️ Clima / Gestão</button>
+        </div>
+      </div>
+
+      <div id="tips-container">
+        <div class="tip-card" data-cat="alim">
+          <h4>💧 Água limpa e à vontade = mais leite</h4>
+          <p>O leite tem cerca de 87% de água. Uma vaca em lactação precisa de 60 a 100 litros de água fresca por dia, perto do cocho e na sombra.</p>
+        </div>
+        <div class="tip-card" data-cat="alim">
+          <h4>🌾 Reserva para a seca (Piauí/Nordeste)</h4>
+          <p>Invista em capiaçu, silagem de milho/sorgo ou palma forrageira adensada no período chuvoso. Evita comprar ração cara na estiagem.</p>
+        </div>
+        <div class="tip-card" data-cat="alim">
+          <h4>🧂 Ração por produção, não igual para todas</h4>
+          <p>Separe as vacas que dão mais leite das que dão menos. Fornecer concentrado proporcional à produção reduz desperdício e baixa o custo/litro.</p>
+        </div>
+        <div class="tip-card" data-cat="queda">
+          <h4>🚨 Queda brusca no leite? Faça o Teste da Caneca</h4>
+          <p>Antes de toda ordenha, tire os 3 primeiros jatos na caneca telada escura. Grumos indicam mastite — trate rápido para não contaminar o rebanho.</p>
+        </div>
+        <div class="tip-card" data-cat="queda">
+          <h4>🌡️ Estresse térmico derruba a ordenha</h4>
+          <p>Calor forte reduz o consumo de alimento. Garanta sombra natural (árvores) ou sombrite no curral e ordenhe nos horários mais frescos.</p>
+        </div>
+        <div class="tip-card" data-cat="escoamento">
+          <h4>❄️ Resfriamento rápido garante melhor preço</h4>
+          <p>Resfriar o leite a 4 °C em até 2 horas após a ordenha reduz bactérias (CPP/CBT) e evita descontos ou rejeição pelo laticínio.</p>
+        </div>
+        <div class="tip-card" data-cat="escoamento">
+          <h4>🚛 Rota coletiva reduz o frete rural</h4>
+          <p>Se sua propriedade fica longe do laticínio, organize com vizinhos um tanque comunitário ou rota compartilhada para dividir custos de transporte.</p>
+        </div>
+        <div class="tip-card" data-cat="clima">
+          <h4>📅 Controle reprodutivo simples</h4>
+          <p>Anotar data de cobertura e parto evita vacas secas improdutivas por muitos meses. O ideal é 1 bezerro por vaca ao ano.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 5: CHECKLIST INTERATIVO — CPF DO GADO -->
+    <section id="tab-cpf" class="tab-section">
+      <div class="progress-header">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <strong style="font-size:1.05rem;">🪪 Checklist: CPF do Gado</strong>
+          <strong id="cpf-pct-label" style="font-size:1.1rem; color:#4ADE80;">0%</strong>
+        </div>
+        <div id="cpf-count-label" style="font-size:0.84rem; opacity:0.9; margin-top:2px;">0 de 10 passos concluídos (salvo offline)</div>
+        <div class="progress-track">
+          <div id="cpf-progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">⭐ Por que fazer o CPF do Gado?</div>
+        <div class="vantagens-grid">
+          <div class="vantagem-pill">💰 Valoriza o rebanho e abre mercados exigentes</div>
+          <div class="vantagem-pill">🏦 Facilita acesso a crédito rural e cooperativas</div>
+          <div class="vantagem-pill">🛡️ Evita multas fiscais (SEFAZ) e bloqueios</div>
+          <div class="vantagem-pill">✅ Garante rastreabilidade sanitária oficial</div>
+        </div>
+
+        <div class="check-stage">1. Regularização da Propriedade e Documentação Base</div>
+
+        <label class="check-item" id="lbl-cpf-1">
+          <input type="checkbox" id="cpf-1" onchange="updateCPF()" />
+          <div>
+            <strong>Cadastro Ambiental Rural (CAR) ativo</strong>
+            <span>Garanta recibo ativo sem sobreposição com terras indígenas, UCs ou áreas embargadas pelo IBAMA/órgão estadual.</span>
+          </div>
+        </label>
+
+        <label class="check-item" id="lbl-cpf-2">
+          <input type="checkbox" id="cpf-2" onchange="updateCPF()" />
+          <div>
+            <strong>Cadastro Sanitário Estadual atualizado</strong>
+            <span>Mantenha ficha da propriedade e declaração de rebanho em dia na defesa agropecuária (ex.: ADAPI no Piauí, INDEA no MT, Agrodefesa em GO).</span>
+          </div>
+        </label>
+
+        <label class="check-item" id="lbl-cpf-3">
+          <input type="checkbox" id="cpf-3" onchange="updateCPF()" />
+          <div>
+            <strong>Regularidade Fiscal e Fundiária</strong>
+            <span>Tenha em mãos CPF/CNPJ, Inscrição Estadual de produtor rural (para NF-e) e documento de posse, propriedade ou arrendamento.</span>
+          </div>
+        </label>
+
+        <div class="check-stage">2. Identificação Individual dos Animais</div>
+
+        <label class="check-item" id="lbl-cpf-4">
+          <input type="checkbox" id="cpf-4" onchange="updateCPF()" />
+          <div>
+            <strong>Exportação / Mercados Exigentes (Sisbov)</strong>
+            <span>Se visar mercados diferenciados, escolha certificadora credenciada pelo MAPA, aplique brinco auricular + botton eletrônico e registre na base oficial.</span>
+          </div>
+        </label>
+
+        <label class="check-item" id="lbl-cpf-5">
+          <input type="checkbox" id="cpf-5" onchange="updateCPF()" />
+          <div>
+            <strong>Planejamento PNIB (Portaria SDA/MAPA nº 1.331/2025)</strong>
+            <span>Cronograma oficial: 2027–2029 transição voluntária; 2030–2032 implantação progressiva no trânsito; 01/01/2033 obrigatoriedade total.</span>
+          </div>
+        </label>
+
+        <label class="check-item" id="lbl-cpf-6">
+          <input type="checkbox" id="cpf-6" onchange="updateCPF()" />
+          <div>
+            <strong>Controle Interno em Dia desde já</strong>
+            <span>Registre nascimentos, mortes, compras, vendas e manejos para que o saldo no pasto bata exatamente com o saldo declarado no órgão estadual.</span>
+          </div>
+        </label>
+
+        <div class="check-stage">3. Emissão da GTA e Nota Fiscal no Trânsito</div>
+
+        <label class="check-item" id="lbl-cpf-7">
+          <input type="checkbox" id="cpf-7" onchange="updateCPF()" />
+          <div>
+            <strong>Conferir pré-requisitos sanitários</strong>
+            <span>Verifique se o saldo do rebanho está atualizado e se as vacinações obrigatórias (como brucelose para fêmeas) e exames estão em dia.</span>
+          </div>
+        </label>
+
+        <label class="check-item" id="lbl-cpf-8">
+          <input type="checkbox" id="cpf-8" onchange="updateCPF()" />
+          <div>
+            <strong>Emitir a Guia de Trânsito Animal (GTA)</strong>
+            <span>No portal estadual (ou unidade local), informe origem, destino regular, finalidade, animais (faixa etária/sexo), veículo e pague a taxa (DAE/DAR).</span>
+          </div>
+        </label>
+
+        <label class="check-item" id="lbl-cpf-9">
+          <input type="checkbox" id="cpf-9" onchange="updateCPF()" />
+          <div>
+            <strong>Vincular GTA à NF-e (Nota Técnica 2024.003)</strong>
+            <span>Emita a NF-e agropecuária incluindo os dados da GTA nos campos específicos do XML para evitar rejeição na SEFAZ e autuações fiscais.</span>
+          </div>
+        </label>
+
+        <label class="check-item" id="lbl-cpf-10">
+          <input type="checkbox" id="cpf-10" onchange="updateCPF()" />
+          <div>
+            <strong>Dar baixa / confirmar ingresso no destino</strong>
+            <span>Quem recebe os animais deve registrar o ingresso da GTA no sistema estadual no prazo legal para fechar o ciclo de rastreabilidade.</span>
+          </div>
+        </label>
+      </div>
+    </section>
+
+    <!-- ABA 6: LEITEPASS — CARTA DE APRESENTAÇÃO / CURRÍCULO DO REBANHO -->
+    <section id="tab-leitepass" class="tab-section">
+      <div id="leitepass-sheet">
+        <div class="lp-header">
+          <div>
+            <div class="lp-title">🪪 LEITEPASS</div>
+            <div class="lp-sub">Currículo do Rebanho & Carta de Apresentação</div>
+          </div>
+          <div class="lp-badge-date">
+            Emitido em:<br />
+            <span id="lp-date">--/--/----</span>
+          </div>
+        </div>
+
+        <div class="lp-producer-box">
+          <div id="lp-fazenda" class="lp-producer-name">Sua Propriedade Leiteira</div>
+          <div id="lp-produtor" class="lp-producer-meta">Produtor: Não informado • Município/UF</div>
+          <div id="lp-territorio" class="lp-producer-meta">Escoamento: -- • Clima: --</div>
+        </div>
+
+        <div class="lp-hero-cost">
+          <div class="lp-hero-label">Custo para Produzir Cada Litro de Leite</div>
+          <div id="lp-custo-litro" class="lp-hero-number">R$ 0,00</div>
+          <div style="font-size:0.98rem; font-weight:800; color:#374151;">
+            Preço de Venda: <span id="lp-preco-venda">R$ 0,00</span>/L &nbsp;|&nbsp; Lucro: <span id="lp-lucro-litro">R$ 0,00</span>/L
+          </div>
+          <div id="lp-status-chip" class="lp-status-chip semaforo-verde">🟢 GESTÃO SAUDÁVEL</div>
+        </div>
+
+        <div class="lp-stats-grid">
+          <div class="lp-stat">
+            <div class="lp-stat-label">Rebanho</div>
+            <div id="lp-rebanho" class="lp-stat-val">0 cab. (0 lact.)</div>
+          </div>
+          <div class="lp-stat">
+            <div class="lp-stat-label">Produção de Leite</div>
+            <div id="lp-prod" class="lp-stat-val">0 L/dia</div>
+          </div>
+          <div class="lp-stat">
+            <div class="lp-stat-label">Custo Alimentação</div>
+            <div id="lp-alim" class="lp-stat-val">R$ 0/mês</div>
+          </div>
+          <div class="lp-stat">
+            <div class="lp-stat-label">Receita Mensal</div>
+            <div id="lp-receita" class="lp-stat-val">R$ 0/mês</div>
+          </div>
+          <div class="lp-stat">
+            <div class="lp-stat-label">Lucro Mensal</div>
+            <div id="lp-lucro-mes" class="lp-stat-val">R$ 0/mês</div>
+          </div>
+          <div class="lp-stat">
+            <div class="lp-stat-label">Projeção Anual</div>
+            <div id="lp-proj-ano" class="lp-stat-val">R$ 0/ano</div>
+          </div>
+        </div>
+
+        <div class="lp-stat" style="margin-bottom:14px; display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <div class="lp-stat-label">Rastreabilidade — CPF do Gado</div>
+            <div id="lp-cpf-status" style="font-weight:800; font-size:1rem;">0 de 10 passos concluídos</div>
+          </div>
+          <div id="lp-cpf-pct" style="font-size:1.5rem; font-weight:900; color:#4ADE80;">0%</div>
+        </div>
+
+        <div class="lp-action-box">
+          <h4>📌 Plano Estratégico da Propriedade</h4>
+          <ul id="lp-tips-list">
+            <li>Carregando recomendações personalizadas...</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card no-print">
+        <div class="grid-2">
+          <button type="button" class="btn btn-primary" onclick="window.print()">
+            📄 Gerar PDF do LeitePass
+          </button>
+          <button type="button" class="btn btn-whatsapp" onclick="sendLeitePassWhatsApp()">
+            📲 Enviar LeitePass no WhatsApp
+          </button>
+        </div>
+        <p style="font-size:0.8rem; color:var(--gray-mid); text-align:center; margin-top:10px;">
+          Dica: ao clicar em "Gerar PDF", selecione <strong>Salvar como PDF</strong> na tela de impressão do seu celular (funciona 100% offline).
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- NAVEGAÇÃO INFERIOR -->
+  <nav class="bottom-nav no-print" aria-label="Menu principal">
+    <button type="button" class="nav-btn active" data-tab="tab-produtor" onclick="goTab('tab-produtor')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg>
+      Produtor
+    </button>
+    <button type="button" class="nav-btn" data-tab="tab-calc" onclick="goTab('tab-calc')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h2M14 10h2M8 14h2M14 14h2M8 18h8"/></svg>
+      Calcular
+    </button>
+    <button type="button" class="nav-btn" data-tab="tab-fin" onclick="goTab('tab-fin')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      Caixa
+    </button>
+    <button type="button" class="nav-btn" data-tab="tab-dicas" onclick="goTab('tab-dicas')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>
+      Dicas
+    </button>
+    <button type="button" class="nav-btn" data-tab="tab-cpf" onclick="goTab('tab-cpf')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      CPF Gado
+    </button>
+    <button type="button" class="nav-btn" data-tab="tab-leitepass" onclick="goTab('tab-leitepass')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h6M7 16h8"/></svg>
+      LeitePass
+    </button>
+  </nav>
+
+  <!-- MODAL TECLADO NUMÉRICO GRANDE (PARA USO RÁPIDO OFFLINE) -->
+  <div id="numpad-modal" class="numpad-modal no-print">
+    <div class="numpad-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <strong id="numpad-title" style="color:var(--blue-dark);">Digitar valor</strong>
+        <button type="button" onclick="closeNumpad()" style="border:none; background:none; font-size:1.3rem; font-weight:800;">✕</button>
+      </div>
+      <div id="numpad-display" class="numpad-display">0</div>
+      <div class="numpad-grid">
+        <button type="button" class="nkey" onclick="numKey('7')">7</button>
+        <button type="button" class="nkey" onclick="numKey('8')">8</button>
+        <button type="button" class="nkey" onclick="numKey('9')">9</button>
+        <button type="button" class="nkey" onclick="numKey('4')">4</button>
+        <button type="button" class="nkey" onclick="numKey('5')">5</button>
+        <button type="button" class="nkey" onclick="numKey('6')">6</button>
+        <button type="button" class="nkey" onclick="numKey('1')">1</button>
+        <button type="button" class="nkey" onclick="numKey('2')">2</button>
+        <button type="button" class="nkey" onclick="numKey('3')">3</button>
+        <button type="button" class="nkey" onclick="numKey('.')">,</button>
+        <button type="button" class="nkey" onclick="numKey('0')">0</button>
+        <button type="button" class="nkey" onclick="numBack()">⌫</button>
+        <button type="button" class="nkey" onclick="numClear()">C</button>
+        <button type="button" class="nkey nkey-ok" onclick="numConfirm()">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'leitepass_data_v1';
+    let transactions = [];
+    let activeNumpadTarget = null;
+    let numpadBuffer = '';
+
+    // Formatação moeda BR
+    function fmtBRL(v) {
+      return (Number(v) || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { t.style.display = 'none'; }, 2600);
+    }
+
+    // Navegação entre abas
+    function goTab(tabId) {
+      document.querySelectorAll('.tab-section').forEach(s => s.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.tab === tabId);
+      });
+      if (tabId === 'tab-leitepass') updateLeitePass();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Status Online / Offline e Habilitação da Web Speech API
+    function updateOnlineStatus() {
+      const online = navigator.onLine;
+      const badge = document.getElementById('conn-badge');
+      const text = document.getElementById('conn-text');
+      const voiceBtns = document.querySelectorAll('.btn-voice');
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+      if (online) {
+        badge.className = 'status-pill status-online';
+        text.textContent = SpeechRecognition ? 'Online (Voz ativada)' : 'Online';
+        voiceBtns.forEach(b => b.disabled = !SpeechRecognition);
+      } else {
+        badge.className = 'status-pill status-offline';
+        text.textContent = 'Offline (Teclado rápido)';
+        voiceBtns.forEach(b => b.disabled = true);
+      }
+    }
+    window.addEventListener('online', updateOnlineStatus);
+    window.addEventListener('offline', updateOnlineStatus);
+
+    // Comando de Voz (Web Speech API)
+    function startVoice(inputId, isNumeric) {
+      if (!navigator.onLine) {
+        showToast('Sem internet: use os botões rápidos ou o teclado grande.');
+        return;
+      }
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        showToast('Navegador sem suporte a voz. Use o teclado rápido.');
+        return;
+      }
+      const rec = new SpeechRecognition();
+      rec.lang = 'pt-BR';
+      rec.interimResults = false;
+      rec.maxAlternatives = 1;
+
+      const btn = event.currentTarget;
+      btn.classList.add('listening');
+      showToast('🎤 Pode falar agora...');
+
+      rec.onresult = (e) => {
+        let spoken = e.results[0][0].transcript.trim();
+        const el = document.getElementById(inputId);
+        if (isNumeric) {
+          const numStr = spoken.replace(',', '.').replace(/[^0-9.]/g, '');
+          if (numStr) {
+            el.value = numStr;
+          } else {
+            showToast('Não entendi o número. Tente novamente.');
+          }
+        } else {
+          el.value = spoken;
+        }
+        el.dispatchEvent(new Event('input'));
+        showToast('✅ Preenchido por voz!');
+      };
+
+      rec.onerror = () => showToast('Erro ao captar voz. Tente novamente.');
+      rec.onend = () => btn.classList.remove('listening');
+      rec.start();
+    }
+
+    // Botões rápidos (+/-)
+    function stepVal(inputId, delta) {
+      const el = document.getElementById(inputId);
+      let val = parseFloat(el.value) || 0;
+      val = Math.max(0, +(val + delta).toFixed(2));
+      el.value = val;
+      el.dispatchEvent(new Event('input'));
+    }
+
+    // Teclado Numérico Grande (Offline)
+    function openNumpad(inputId, title) {
+      activeNumpadTarget = inputId;
+      numpadBuffer = document.getElementById(inputId).value || '';
+      document.getElementById('numpad-title').textContent = title;
+      document.getElementById('numpad-display').textContent = numpadBuffer || '0';
+      document.getElementById('numpad-modal').classList.add('open');
+    }
+    function closeNumpad() { document.getElementById('numpad-modal').classList.remove('open'); }
+    function numKey(k) {
+      if (k === '.' && numpadBuffer.includes('.')) return;
+      numpadBuffer += k;
+      document.getElementById('numpad-display').textContent = numpadBuffer.replace('.', ',');
+    }
+    function numBack() {
+      numpadBuffer = numpadBuffer.slice(0, -1);
+      document.getElementById('numpad-display').textContent = (numpadBuffer || '0').replace('.', ',');
+    }
+    function numClear() {
+      numpadBuffer = '';
+      document.getElementById('numpad-display').textContent = '0';
+    }
+    function numConfirm() {
+      if (activeNumpadTarget) {
+        const el = document.getElementById(activeNumpadTarget);
+        el.value = parseFloat(numpadBuffer) || 0;
+        el.dispatchEvent(new Event('input'));
+      }
+      closeNumpad();
+    }
+
+    // Cálculos principais + Regra do Semáforo (<65% verde, 65-80% amarelo, >80% vermelho)
+    function getMetrics() {
+      const vacas = Math.max(1, parseFloat(document.getElementById('c-vacas').value) || 0);
+      const litrosDia = Math.max(0, parseFloat(document.getElementById('c-litros').value) || 0);
+      const preco = Math.max(0, parseFloat(document.getElementById('c-preco').value) || 0);
+      const custoAlim = Math.max(0, parseFloat(document.getElementById('c-alim').value) || 0);
+      const custoOutros = Math.max(0, parseFloat(document.getElementById('c-outros').value) || 0);
+      const metaExtra = parseFloat(document.getElementById('c-meta-extra').value) || 2;
+
+      const litrosMes = litrosDia * 30;
+      const litrosAno = litrosDia * 365;
+      const custoTotalMes = custoAlim + custoOutros;
+      const custoLitro = litrosMes > 0 ? custoTotalMes / litrosMes : 0;
+      const lucroLitro = preco - custoLitro;
+      const receitaMes = litrosMes * preco;
+      const lucroMes = receitaMes - custoTotalMes;
+      const projAnoReceita = litrosAno * preco;
+      const projAnoLucro = lucroLitro * litrosAno;
+      const mediaVaca = litrosDia / vacas;
+      const lucroVacaMes = lucroMes / vacas;
+      const pctCusto = preco > 0 ? (custoLitro / preco) * 100 : 100;
+
+      // Regra obrigatória do Semáforo
+      let status = 'verde';
+      let statusLabel = '🟢 SAUDÁVEL (Custo abaixo de 65% do preço de venda)';
+      if (pctCusto > 80) {
+        status = 'vermelho';
+        statusLabel = '🔴 CRÍTICO (Custo acima de 80% do preço de venda)';
+      } else if (pctCusto >= 65) {
+        status = 'amarelo';
+        statusLabel = '🟡 ALERTA (Custo entre 65% e 80% do preço de venda)';
+      }
+
+      const ganhoExtraMes = (metaExtra * vacas * 30) * Math.max(0, preco * 0.65);
+      const ganhoExtraAno = ganhoExtraMes * 12;
+
+      return {
+        vacas, litrosDia, litrosMes, litrosAno, preco, custoAlim, custoOutros,
+        custoTotalMes, custoLitro, lucroLitro, receitaMes, lucroMes,
+        projAnoReceita, projAnoLucro, mediaVaca, lucroVacaMes, pctCusto,
+        status, statusLabel, metaExtra, ganhoExtraMes, ganhoExtraAno
+      };
+    }
+
+    function calcAll() {
+      const m = getMetrics();
+
+      document.getElementById('out-custo-litro').textContent = fmtBRL(m.custoLitro);
+      document.getElementById('out-semaforo-msg').textContent = `${m.statusLabel} — ${m.pctCusto.toFixed(0)}% da venda`;
+
+      const box = document.getElementById('semaforo-box');
+      box.className = `semaforo-box semaforo-${m.status}`;
+      document.getElementById('l-verde').classList.toggle('on', m.status === 'verde');
+      document.getElementById('l-amarelo').classList.toggle('on', m.status === 'amarelo');
+      document.getElementById('l-vermelho').classList.toggle('on', m.status === 'vermelho');
+
+      document.getElementById('out-lucro-litro').textContent = fmtBRL(m.lucroLitro);
+      document.getElementById('out-margem-pct').textContent = `Margem: ${(100 - m.pctCusto).toFixed(0)}%`;
+      document.getElementById('out-lucro-vaca').textContent = `${fmtBRL(m.lucroVacaMes)}/mês`;
+      document.getElementById('out-media-vaca').textContent = `Média: ${m.mediaVaca.toFixed(1)} L/vaca/dia`;
+      document.getElementById('out-receita-mes').textContent = fmtBRL(m.receitaMes);
+      document.getElementById('out-lucro-mes').textContent = `Lucro: ${fmtBRL(m.lucroMes)}`;
+      document.getElementById('out-proj-ano').textContent = fmtBRL(m.projAnoReceita);
+      document.getElementById('out-litros-ano').textContent = `${Math.round(m.litrosAno).toLocaleString('pt-BR')} L/ano`;
+
+      // Benchmark
+      document.getElementById('bench-sua').textContent = `${m.mediaVaca.toFixed(1)} L/vaca`;
+      const barPct = Math.min(100, (m.mediaVaca / 15) * 100);
+      document.getElementById('bench-bar').style.width = `${barPct}%`;
+      let bMsg = 'Abaixo da média familiar (7 L/vaca). Foque em água, sal mineral e manejo nutricional.';
+      if (m.mediaVaca >= 15) bMsg = 'Excelente! Seu rebanho está no patamar de cooperativas de referência (15+ L/vaca).';
+      else if (m.mediaVaca >= 7) bMsg = 'Acima da média familiar nacional. Ajustes na dieta podem levá-lo a 15 L/vaca.';
+      document.getElementById('bench-msg').textContent = bMsg;
+
+      // Metas
+      document.getElementById('meta-extra-lbl').textContent = `+${m.metaExtra} L/vaca`;
+      document.getElementById('out-meta-mes').textContent = `+ ${fmtBRL(m.ganhoExtraMes)}`;
+      document.getElementById('out-meta-ano').textContent = `+ ${fmtBRL(m.ganhoExtraAno)}`;
+
+      saveAll();
+    }
+
+    // Financeiro
+    function addTransaction() {
+      const tipo = document.getElementById('f-tipo').value;
+      const cat = document.getElementById('f-cat').value;
+      const valor = parseFloat(document.getElementById('f-valor').value);
+      const obs = document.getElementById('f-obs').value.trim();
+
+      if (!valor || valor <= 0) {
+        showToast('Informe um valor maior que zero.');
+        return;
+      }
+
+      transactions.unshift({
+        id: Date.now(),
+        tipo,
+        cat,
+        valor,
+        obs,
+        data: new Date().toLocaleDateString('pt-BR')
+      });
+
+      document.getElementById('f-valor').value = '';
+      document.getElementById('f-obs').value = '';
+      renderTransactions();
+      saveAll();
+      showToast('✅ Lançamento salvo offline!');
+    }
+
+    function delTransaction(id) {
+      transactions = transactions.filter(t => t.id !== id);
+      renderTransactions();
+      saveAll();
+    }
+
+    function renderTransactions() {
+      const list = document.getElementById('tx-list');
+      let rec = 0, desp = 0;
+      transactions.forEach(t => {
+        if (t.tipo === 'receita') rec += t.valor;
+        else desp += t.valor;
+      });
+      document.getElementById('fin-rec').textContent = fmtBRL(rec);
+      document.getElementById('fin-desp').textContent = fmtBRL(desp);
+
+      if (transactions.length === 0) {
+        list.innerHTML = '<li style="color:var(--gray-mid); font-size:0.9rem; padding:8px 0;">Nenhum lançamento registrado ainda.</li>';
+        return;
+      }
+
+      list.innerHTML = transactions.map(t => `
+        <li class="tx-item">
+          <div>
+            <span class="tx-badge ${t.tipo === 'receita' ? 'tx-rec' : 'tx-desp'}">${t.tipo}</span>
+            <strong style="margin-left:6px;">${t.cat}</strong>
+            <div style="font-size:0.8rem; color:var(--gray-mid);">${t.data}${t.obs ? ' • ' + t.obs : ''}</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:6px;">
+            <strong style="color:${t.tipo === 'receita' ? '#166534' : '#991B1B'};">${fmtBRL(t.valor)}</strong>
+            <button type="button" class="tx-del" onclick="delTransaction(${t.id})" title="Apagar">✕</button>
+          </div>
+        </li>
+      `).join('');
+    }
+
+    function sendFinWhatsApp() {
+      const fazenda = document.getElementById('p-fazenda').value || 'Minha Propriedade';
+      let rec = 0, desp = 0;
+      transactions.forEach(t => t.tipo === 'receita' ? rec += t.valor : desp += t.valor);
+      let linhas = transactions.slice(0, 10).map(t =>
+        `- [${t.data}] ${t.tipo === 'receita' ? '🟢' : '🔴'} ${t.cat}: ${fmtBRL(t.valor)}${t.obs ? ' (' + t.obs + ')' : ''}`
+      ).join('\n');
+
+      const msg = `*📒 CAIXA DA PROPRIEDADE — ${fazenda}*\n` +
+        `🟢 Receitas: ${fmtBRL(rec)}\n` +
+        `🔴 Custos: ${fmtBRL(desp)}\n` +
+        `💰 Saldo: ${fmtBRL(rec - desp)}\n\n` +
+        `*Últimos lançamentos:*\n${linhas || 'Sem lançamentos'}\n\n` +
+        `_Enviado via LeitePass_`;
+
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    // Dicas filtro
+    function filterTips(cat, btn) {
+      document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.tip-card').forEach(card => {
+        card.style.display = (cat === 'todos' || card.dataset.cat === cat) ? 'block' : 'none';
+      });
+    }
+
+    // Checklist CPF do Gado
+    function getCPFProgress() {
+      let done = 0;
+      for (let i = 1; i <= 10; i++) {
+        const cb = document.getElementById(`cpf-${i}`);
+        const lbl = document.getElementById(`lbl-cpf-${i}`);
+        if (cb && cb.checked) {
+          done++;
+          lbl.classList.add('done');
+        } else if (lbl) {
+          lbl.classList.remove('done');
+        }
+      }
+      return { done, total: 10, pct: Math.round((done / 10) * 100) };
+    }
+
+    function updateCPF() {
+      const p = getCPFProgress();
+      document.getElementById('cpf-pct-label').textContent = `${p.pct}%`;
+      document.getElementById('cpf-count-label').textContent = `${p.done} de ${p.total} passos concluídos (salvo offline)`;
+      document.getElementById('cpf-progress-fill').style.width = `${p.pct}%`;
+      saveAll();
+    }
+
+    // Atualizar Carta LeitePass
+    function updateLeitePass() {
+      const m = getMetrics();
+      const cpf = getCPFProgress();
+      const nome = document.getElementById('p-nome').value || 'Produtor(a) não informado(a)';
+      const fazenda = document.getElementById('p-fazenda').value || 'Propriedade Leiteira';
+      const cidade = document.getElementById('p-cidade').value || 'Município/UF';
+      const rebanhoTotal = document.getElementById('p-rebanho').value || m.vacas;
+      const canal = document.getElementById('p-canal').value;
+      const clima = document.getElementById('p-clima').value;
+      const dist = document.getElementById('p-distancia').value || '0';
+
+      document.getElementById('lp-date').textContent = new Date().toLocaleDateString('pt-BR');
+      document.getElementById('lp-fazenda').textContent = fazenda;
+      document.getElementById('lp-produtor').textContent = `Produtor: ${nome} • ${cidade}`;
+      document.getElementById('lp-territorio').textContent = `Escoamento: ${canal} (${dist} km) • ${clima}`;
+
+      document.getElementById('lp-custo-litro').textContent = fmtBRL(m.custoLitro);
+      document.getElementById('lp-preco-venda').textContent = fmtBRL(m.preco);
+      document.getElementById('lp-lucro-litro').textContent = fmtBRL(m.lucroLitro);
+
+      const chip = document.getElementById('lp-status-chip');
+      chip.className = `lp-status-chip semaforo-${m.status}`;
+      chip.textContent = m.status === 'verde'
+        ? '🟢 CUSTO SAUDÁVEL (<65%)'
+        : m.status === 'amarelo'
+          ? '🟡 CUSTO EM ALERTA (65% a 80%)'
+          : '🔴 CUSTO CRÍTICO (>80%)';
+
+      document.getElementById('lp-rebanho').textContent = `${rebanhoTotal} cab. (${m.vacas} lact.)`;
+      document.getElementById('lp-prod').textContent = `${m.litrosDia} L/dia (${m.mediaVaca.toFixed(1)} L/vaca)`;
+      document.getElementById('lp-alim').textContent = `${fmtBRL(m.custoAlim)}/mês`;
+      document.getElementById('lp-receita').textContent = `${fmtBRL(m.receitaMes)}/mês`;
+      document.getElementById('lp-lucro-mes').textContent = `${fmtBRL(m.lucroMes)}/mês`;
+      document.getElementById('lp-proj-ano').textContent = `${fmtBRL(m.projAnoReceita)}/ano`;
+
+      document.getElementById('lp-cpf-status').textContent = `${cpf.done} de ${cpf.total} passos concluídos`;
+      document.getElementById('lp-cpf-pct').textContent = `${cpf.pct}%`;
+
+      // Dicas personalizadas na Carta
+      const tips = [];
+      if (m.status === 'vermelho') {
+        tips.push('Prioridade de Custo: revise o gasto com alimentação (divida o lote por produção) para reduzir o custo/litro abaixo de 65%.');
+      } else if (m.status === 'amarelo') {
+        tips.push('Atenção à Margem: negocie compras coletivas de insumos e evite desperdícios no cocho.');
+      } else {
+        tips.push('Gestão Saudável: mantenha o controle atual e reinvesta parte do lucro em genética ou reserva forrageira.');
+      }
+      if (clima.includes('Seco')) {
+        tips.push('Manejo na Estiagem: garanta volumoso estocado (silagem/capiaçu/palma) e água fresca à vontade para evitar queda do leite.');
+      } else {
+        tips.push('Período Chuvoso: aproveite o excesso de pasto para produzir e estocar silagem para o próximo período seco.');
+      }
+      if (parseFloat(dist) >= 15) {
+        tips.push(`Escoamento (${dist} km): avalie resfriamento imediato a 4 °C e rota coletiva com vizinhos para diluir o frete.`);
+      } else {
+        tips.push('Escoamento Próximo: priorize higiene na ordenha e teste da caneca telada para bonificação por qualidade.');
+      }
+      if (cpf.pct < 100) {
+        tips.push(`Rastreabilidade: avance no checklist do CPF do Gado (atual: ${cpf.pct}%) para valorizar o rebanho e acessar novos mercados.`);
+      }
+
+      document.getElementById('lp-tips-list').innerHTML = tips.map(t => `<li>${t}</li>`).join('');
+    }
+
+    function sendLeitePassWhatsApp() {
+      updateLeitePass();
+      const m = getMetrics();
+      const cpf = getCPFProgress();
+      const nome = document.getElementById('p-nome').value || 'Não informado';
+      const fazenda = document.getElementById('p-fazenda').value || 'Propriedade Leiteira';
+      const cidade = document.getElementById('p-cidade').value || 'Município/UF';
+      const rebanhoTotal = document.getElementById('p-rebanho').value || m.vacas;
+      const canal = document.getElementById('p-canal').value;
+
+      const msg =
+        `*🪪 LEITEPASS — CURRÍCULO DO REBANHO*\n` +
+        `*Propriedade:* ${fazenda}\n` +
+        `*Produtor:* ${nome} (${cidade})\n` +
+        `*Escoamento:* ${canal}\n\n` +
+        `*📊 DESTAQUE FINANCEIRO*\n` +
+        `• *Custo por Litro:* ${fmtBRL(m.custoLitro)} (${m.pctCusto.toFixed(0)}% da venda)\n` +
+        `• *Preço de Venda:* ${fmtBRL(m.preco)}/L\n` +
+        `• *Lucro por Litro:* ${fmtBRL(m.lucroLitro)}/L\n` +
+        `• *Status:* ${m.statusLabel}\n\n` +
+        `*🐄 PRODUÇÃO E PROJEÇÃO*\n` +
+        `• Rebanho: ${rebanhoTotal} cabeças (${m.vacas} em lactação)\n` +
+        `• Produção: ${m.litrosDia} L/dia (média ${m.mediaVaca.toFixed(1)} L/vaca)\n` +
+        `• Custo Alimentação: ${fmtBRL(m.custoAlim)}/mês\n` +
+        `• Receita Mensal: ${fmtBRL(m.receitaMes)}\n` +
+        `• Lucro Mensal: ${fmtBRL(m.lucroMes)}\n` +
+        `• Projeção Anual: ${fmtBRL(m.projAnoReceita)} (${Math.round(m.litrosAno).toLocaleString('pt-BR')} L/ano)\n\n` +
+        `*✅ Rastreabilidade (CPF do Gado):* ${cpf.done}/10 passos (${cpf.pct}%)\n\n` +
+        `_Gerado offline pelo aplicativo LeitePass_`;
+
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    // Persistência Offline (localStorage)
+    function saveAll() {
+      const cpfChecks = [];
+      for (let i = 1; i <= 10; i++) {
+        cpfChecks.push(document.getElementById(`cpf-${i}`).checked);
+      }
+      const data = {
+        pNome: document.getElementById('p-nome').value,
+        pFazenda: document.getElementById('p-fazenda').value,
+        pCidade: document.getElementById('p-cidade').value,
+        pRebanho: document.getElementById('p-rebanho').value,
+        pCanal: document.getElementById('p-canal').value,
+        pClima: document.getElementById('p-clima').value,
+        pDistancia: document.getElementById('p-distancia').value,
+        cVacas: document.getElementById('c-vacas').value,
+        cLitros: document.getElementById('c-litros').value,
+        cPreco: document.getElementById('c-preco').value,
+        cAlim: document.getElementById('c-alim').value,
+        cOutros: document.getElementById('c-outros').value,
+        cMetaExtra: document.getElementById('c-meta-extra').value,
+        cpfChecks,
+        transactions
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }
+
+    function loadAll() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        try {
+          const d = JSON.parse(raw);
+          document.getElementById('p-nome').value = d.pNome || '';
+          document.getElementById('p-fazenda').value = d.pFazenda || '';
+          document.getElementById('p-cidade').value = d.pCidade || '';
+          document.getElementById('p-rebanho').value = d.pRebanho || '';
+          if (d.pCanal) document.getElementById('p-canal').value = d.pCanal;
+          if (d.pClima) document.getElementById('p-clima').value = d.pClima;
+          document.getElementById('p-distancia').value = d.pDistancia || '';
+          if (d.cVacas !== undefined) document.getElementById('c-vacas').value = d.cVacas;
+          if (d.cLitros !== undefined) document.getElementById('c-litros').value = d.cLitros;
+          if (d.cPreco !== undefined) document.getElementById('c-preco').value = d.cPreco;
+          if (d.cAlim !== undefined) document.getElementById('c-alim').value = d.cAlim;
+          if (d.cOutros !== undefined) document.getElementById('c-outros').value = d.cOutros;
+          if (d.cMetaExtra !== undefined) document.getElementById('c-meta-extra').value = d.cMetaExtra;
+          if (Array.isArray(d.cpfChecks)) {
+            d.cpfChecks.forEach((checked, idx) => {
+              const cb = document.getElementById(`cpf-${idx + 1}`);
+              if (cb) cb.checked = checked;
+            });
+          }
+          if (Array.isArray(d.transactions)) transactions = d.transactions;
+        } catch (e) {}
+      }
+      renderTransactions();
+      updateCPF();
+      calcAll();
+    }
+
+    /* INÍCIO FUNÇÕES DEMO (PODEM SER REMOVIDAS APÓS O PITCH) */
+    function loadDemoData() {
+      document.getElementById('p-nome').value = 'Antônio Carlos Ferreira';
+      document.getElementById('p-fazenda').value = 'Fazenda Carnaúba Leiteira';
+      document.getElementById('p-cidade').value = 'Campo Maior - PI';
+      document.getElementById('p-rebanho').value = '42';
+      document.getElementById('p-canal').value = 'Cooperativa de Leite';
+      document.getElementById('p-clima').value = 'Período Seco (Estiagem)';
+      document.getElementById('p-distancia').value = '22';
+
+      document.getElementById('c-vacas').value = '18';
+      document.getElementById('c-litros').value = '240';
+      document.getElementById('c-preco').value = '2.80';
+      document.getElementById('c-alim').value = '7400';
+      document.getElementById('c-outros').value = '3100';
+      document.getElementById('c-meta-extra').value = '3';
+
+      [1,2,3,5,6,7,8].forEach(i => document.getElementById(`cpf-${i}`).checked = true);
+      [4,9,10].forEach(i => document.getElementById(`cpf-${i}`).checked = false);
+
+      transactions = [
+        { id: 1, tipo: 'receita', cat: 'Venda de Leite', valor: 10080, obs: 'Quinzena Cooperativa', data: new Date().toLocaleDateString('pt-BR') },
+        { id: 2, tipo: 'despesa', cat: 'Ração / Volumoso', valor: 3700, obs: 'Farelo + Silagem', data: new Date().toLocaleDateString('pt-BR') },
+        { id: 3, tipo: 'despesa', cat: 'Sal Mineral / Suplemento', valor: 620, obs: 'Reposição mensal', data: new Date().toLocaleDateString('pt-BR') }
+      ];
+
+      renderTransactions();
+      updateCPF();
+      calcAll();
+      updateLeitePass();
+      showToast('⚡ Dados de exemplo carregados para o Pitch!');
+    }
+
+    function clearAllData() {
+      localStorage.removeItem(STORAGE_KEY);
+      location.reload();
+    }
+    /* FIM FUNÇÕES DEMO */
+
+    // Registrar Service Worker para PWA Offline
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    updateOnlineStatus();
+    loadAll();
+  </script>
+</body>
+</html>
