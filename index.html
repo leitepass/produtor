@@ -1142,6 +1142,39 @@
     }
     .btn-map-sm:active { background: var(--blue-light); color: var(--white); }
 
+
+    /* SELETOR DE ROTA POR FAZENDAS (PAINEL PREMIUM) */
+    .route-builder-box {
+      background: #F8FBFF;
+      border: 2px solid var(--blue-light);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .route-check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--blue-dark);
+      background: var(--blue-soft);
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      border: 1px solid #93C5FD;
+    }
+    .route-check-label input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--blue-dark);
+      cursor: pointer;
+    }
+    .producer-row.route-selected {
+      background: #F0F9FF;
+      border-color: var(--blue-light);
+    }
+
     /* ESTILO DE IMPRESSÃO / PDF NATIVO 100% OFFLINE */
     @media print {
       body {
@@ -2035,14 +2068,32 @@
             src="https://maps.google.com/maps?q=64280-000%20Campo%20Maior%20PI&t=&z=12&ie=UTF8&iwloc=&output=embed">
           </iframe>
         </div>
-        <div class="grid-2">
+        <div style="margin-bottom:10px;">
           <a id="btn-open-gmaps" class="btn btn-primary" style="padding:10px 12px; font-size:0.88rem;"
              href="https://www.google.com/maps/search/?api=1&query=64280-000+Campo+Maior+PI" target="_blank" rel="noopener">
-            📍 Abrir no Google Maps / Street View
+            📍 Abrir Fazenda Atual no Google Maps / Street View
           </a>
-          <button type="button" class="btn btn-whatsapp" style="padding:10px 12px; font-size:0.88rem;" onclick="openMultiRouteMaps()">
-            🚛 Traçar Rota da Bacia
-          </button>
+        </div>
+
+        <div class="route-builder-box">
+          <div style="font-weight:900; font-size:0.94rem; color:var(--blue-dark); margin-bottom:6px;">
+            🚛 Montar Rota no Google Maps (Celular ou Notebook)
+          </div>
+          <div class="form-group" style="margin-bottom:10px;">
+            <label for="route-origin" style="font-size:0.82rem; margin-bottom:4px;">Seu ponto de origem (Laticínio, Prefeitura ou CEP):</label>
+            <input type="text" id="route-origin" value="Teresina - PI" placeholder="Ex.: Teresina - PI ou 64000-000" style="padding:9px 12px; font-size:0.94rem;" />
+          </div>
+          <div id="route-count-info" style="font-size:0.82rem; font-weight:700; color:var(--blue-mid); margin-bottom:8px;">
+            Marque as caixinhas nas fazendas abaixo para incluir na rota (2 selecionadas).
+          </div>
+          <div class="grid-2">
+            <button type="button" class="btn btn-primary" style="padding:11px 10px; font-size:0.86rem;" onclick="openSelectedRouteMaps()">
+              🗺️ Abrir Rota no Google Maps
+            </button>
+            <button type="button" class="btn btn-whatsapp" style="padding:11px 10px; font-size:0.86rem;" onclick="shareSelectedRouteWhatsApp()">
+              📲 Enviar Rota no WhatsApp
+            </button>
+          </div>
         </div>
       </div>
 
@@ -2067,6 +2118,10 @@
             <span class="ptag">📮 CEP: 64280-000</span>
           </div>
           <div class="map-actions-row no-print">
+            <label class="route-check-label">
+              <input type="checkbox" class="route-farm-cb" value="64280-000 Campo Maior PI" data-name="Fazenda Carnaúba Leiteira" checked onchange="updateRouteSelection()" />
+              Incluir na Rota
+            </label>
             <button type="button" class="btn-map-sm" onclick="focusMap('Fazenda Carnaúba Leiteira', '64280-000', 'Campo Maior - PI')">🗺️ Ver no Mapa</button>
             <a class="btn-map-sm" href="https://www.google.com/maps/search/?api=1&query=64280-000+Campo+Maior+PI" target="_blank" rel="noopener">📍 Google Maps</a>
           </div>
@@ -2090,6 +2145,10 @@
             <span class="ptag">📮 CEP: 64290-000</span>
           </div>
           <div class="map-actions-row no-print">
+            <label class="route-check-label">
+              <input type="checkbox" class="route-farm-cb" value="64290-000 Altos PI" data-name="Sítio Riacho Verde" checked onchange="updateRouteSelection()" />
+              Incluir na Rota
+            </label>
             <button type="button" class="btn-map-sm" onclick="focusMap('Sítio Riacho Verde', '64290-000', 'Altos - PI')">🗺️ Ver no Mapa</button>
             <a class="btn-map-sm" href="https://www.google.com/maps/search/?api=1&query=64290-000+Altos+PI" target="_blank" rel="noopener">📍 Google Maps</a>
           </div>
@@ -2113,6 +2172,10 @@
             <span class="ptag">📮 CEP: 64110-000</span>
           </div>
           <div class="map-actions-row no-print">
+            <label class="route-check-label">
+              <input type="checkbox" class="route-farm-cb" value="64110-000 Jose de Freitas PI" data-name="Fazenda Boa Vista" onchange="updateRouteSelection()" />
+              Incluir na Rota
+            </label>
             <button type="button" class="btn-map-sm" onclick="focusMap('Fazenda Boa Vista', '64110-000', 'José de Freitas - PI')">🗺️ Ver no Mapa</button>
             <a class="btn-map-sm" href="https://www.google.com/maps/search/?api=1&query=64110-000+Jose+de+Freitas+PI" target="_blank" rel="noopener">📍 Google Maps</a>
           </div>
@@ -2136,6 +2199,10 @@
             <span class="ptag">📮 CEP: 64120-000</span>
           </div>
           <div class="map-actions-row no-print">
+            <label class="route-check-label">
+              <input type="checkbox" class="route-farm-cb" value="64120-000 Uniao PI" data-name="Sítio Olho d'Água" onchange="updateRouteSelection()" />
+              Incluir na Rota
+            </label>
             <button type="button" class="btn-map-sm" onclick="focusMap('Sítio Olho d\'Água', '64120-000', 'União - PI')">🗺️ Ver no Mapa</button>
             <a class="btn-map-sm" href="https://www.google.com/maps/search/?api=1&query=64120-000+Uniao+PI" target="_blank" rel="noopener">📍 Google Maps</a>
           </div>
@@ -2264,7 +2331,7 @@
         b.classList.toggle('active', b.dataset.tab === tabId);
       });
       if (tabId === 'tab-leitepass') updateLeitePass();
-      if (tabId === 'tab-painel-premium') renderMyFarmInPremium();
+      if (tabId === 'tab-painel-premium') { renderMyFarmInPremium(); updateRouteSelection(); }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -2841,6 +2908,10 @@
             <span class="ptag">📮 CEP: ${cep}</span>
           </div>
           <div class="map-actions-row no-print">
+            <label class="route-check-label">
+              <input type="checkbox" class="route-farm-cb" value="${cep} ${cidade.replace(/'/g, '')}" data-name="${fazenda.replace(/'/g, '')}" checked onchange="updateRouteSelection()" />
+              Incluir na Rota
+            </label>
             <button type="button" class="btn-map-sm" onclick="focusMap('${fazenda.replace(/'/g, '')}', '${cep}', '${cidade.replace(/'/g, '')}')">🗺️ Ver no Mapa</button>
             <a class="btn-map-sm" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(cep + ' ' + cidade)}" target="_blank" rel="noopener">📍 Google Maps</a>
           </div>
@@ -2894,10 +2965,60 @@
       showToast(`🗺️ Mapa centralizado em ${nomeFazenda}`);
     }
 
-    function openMultiRouteMaps() {
-      const myCep = document.getElementById('p-cep').value || '64280-000';
-      const url = `https://www.google.com/maps/dir/Teresina+PI/${encodeURIComponent(myCep)}/64290-000+Altos+PI/64110-000+Jose+de+Freitas+PI`;
-      window.open(url, '_blank');
+    function updateRouteSelection() {
+      const cbs = document.querySelectorAll('.route-farm-cb');
+      let count = 0;
+      cbs.forEach(cb => {
+        const row = cb.closest('.producer-row');
+        if (cb.checked) {
+          count++;
+          if (row) row.classList.add('route-selected');
+        } else {
+          if (row) row.classList.remove('route-selected');
+        }
+      });
+      const info = document.getElementById('route-count-info');
+      if (info) {
+        info.textContent = count === 0
+          ? 'Marque pelo menos 1 fazenda abaixo para traçar a rota.'
+          : `${count} fazenda${count > 1 ? 's' : ''} selecionada${count > 1 ? 's' : ''} para a rota no Google Maps.`;
+      }
+    }
+
+    function buildSelectedRouteUrl() {
+      const origin = (document.getElementById('route-origin').value || 'Teresina - PI').trim();
+      const selected = Array.from(document.querySelectorAll('.route-farm-cb:checked')).map(cb => ({
+        addr: cb.value,
+        name: cb.dataset.name
+      }));
+      if (selected.length === 0) {
+        showToast('Marque pelo menos 1 fazenda na caixinha "Incluir na Rota".');
+        return null;
+      }
+      const destination = selected[selected.length - 1].addr;
+      const waypoints = selected.slice(0, -1).map(s => s.addr).join('|');
+      let url = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(origin)}&destination=${encodeURIComponent(destination)}&travelmode=driving`;
+      if (waypoints) {
+        url += `&waypoints=${encodeURIComponent(waypoints)}`;
+      }
+      return { url, origin, selected };
+    }
+
+    function openSelectedRouteMaps() {
+      const res = buildSelectedRouteUrl();
+      if (!res) return;
+      window.open(res.url, '_blank');
+    }
+
+    function shareSelectedRouteWhatsApp() {
+      const res = buildSelectedRouteUrl();
+      if (!res) return;
+      const lista = res.selected.map((s, idx) => `${idx + 1}. ${s.name} (${s.addr})`).join('\n');
+      const msg = `*🚛 ROTA DE COLETA LEITEPASS*\n` +
+        `*Origem:* ${res.origin}\n\n` +
+        `*Fazendas na rota (${res.selected.length}):*\n${lista}\n\n` +
+        `*Abrir direto no Google Maps:*\n${res.url}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
     }
 
     function sharePremiumReport() {
