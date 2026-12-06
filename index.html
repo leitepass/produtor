@@ -852,6 +852,106 @@
       box-shadow: 0 4px 14px rgba(0,0,0,0.3);
     }
 
+
+    /* ÁREA COMPRADOR / PODER PÚBLICO (PASSE PREMIUM) */
+    .home-tile.premium-tile {
+      background: linear-gradient(135deg, #111827 0%, #1E3A8A 100%);
+      border-color: #F59E0B;
+      color: var(--white);
+      grid-column: 1 / -1;
+    }
+    .home-tile.premium-tile .home-tile-icon {
+      background: rgba(245, 158, 11, 0.22);
+      color: #FDE68A;
+    }
+    .home-tile.premium-tile .home-tile-title { color: #FDE68A; }
+    .home-tile.premium-tile .home-tile-desc { color: #E5E7EB; }
+
+    .premium-banner {
+      background: linear-gradient(135deg, #111827 0%, #0A2540 60%, #1E3A8A 100%);
+      color: var(--white);
+      border-radius: 16px;
+      padding: 18px 16px;
+      margin-bottom: 14px;
+      border: 2px solid #F59E0B;
+      box-shadow: var(--shadow);
+    }
+    .premium-tag {
+      display: inline-block;
+      background: #F59E0B;
+      color: #111827;
+      font-size: 0.74rem;
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .role-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .role-btn {
+      padding: 12px 10px;
+      border-radius: 12px;
+      border: 2px solid var(--blue-dark);
+      background: var(--white);
+      color: var(--blue-dark);
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-align: center;
+    }
+    .role-btn.active {
+      background: var(--blue-dark);
+      color: var(--white);
+    }
+
+    .role-panel { display: none; }
+    .role-panel.active { display: block; }
+
+    .lock-box {
+      background: #FFFBEB;
+      border: 2px dashed #D97706;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .lock-box h4 { color: #92400E; font-size: 0.98rem; margin-bottom: 4px; }
+    .lock-box p { font-size: 0.85rem; color: #78350F; margin-bottom: 10px; }
+
+    .premium-report {
+      display: none;
+      background: #F0FDF4;
+      border: 2px solid var(--green);
+      border-radius: 14px;
+      padding: 14px;
+      margin-top: 12px;
+    }
+    .premium-report.unlocked { display: block; }
+
+    .match-card {
+      background: var(--white);
+      border: 1px solid #D1D5DB;
+      border-left: 5px solid var(--green);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-top: 8px;
+      font-size: 0.86rem;
+    }
+    .match-card strong { color: var(--blue-dark); font-size: 0.94rem; }
+
+    nav.bottom-nav {
+      grid-template-columns: repeat(7, 1fr) !important;
+    }
+    .nav-btn {
+      font-size: 0.62rem !important;
+      padding: 8px 1px 10px !important;
+    }
+
     /* ESTILO DE IMPRESSÃO / PDF NATIVO 100% OFFLINE */
     @media print {
       body {
@@ -957,6 +1057,13 @@
           <div>
             <div class="home-tile-title">Meu LeitePass</div>
             <div class="home-tile-desc">Carta de apresentação da fazenda em PDF ou WhatsApp.</div>
+          </div>
+        </button>
+        <button type="button" class="home-tile premium-tile" onclick="goTab('tab-parceiros')">
+          <div class="home-tile-icon">👑</div>
+          <div>
+            <div class="home-tile-title">Sou Comprador ou Poder Público (Passe Premium)</div>
+            <div class="home-tile-desc">Laticínios, cooperativas, prefeituras e Estado: acesse produtores próximos, regularizados (CPF do Gado) e relatórios de rota.</div>
           </div>
         </button>
       </div>
@@ -1531,6 +1638,140 @@
       </div>
     </section>
 
+
+    <!-- ABA 7: COMPRADORES E PODER PÚBLICO (PASSE PREMIUM) -->
+    <section id="tab-parceiros" class="tab-section">
+      <button type="button" class="back-home-btn no-print" onclick="goTab('tab-home')">← Voltar ao Início</button>
+
+      <div class="premium-banner">
+        <span class="premium-tag">👑 Passe Premium • B2B & Governo</span>
+        <h2 style="font-size:1.3rem; font-weight:900; margin-bottom:6px;">Inteligência de Compra e Escoamento</h2>
+        <p style="font-size:0.88rem; color:#E0F2FE;">
+          Encontre produtores de leite mais próximos, com custos saudáveis e documentação em dia (CAR, CAF e CPF do Gado) para comprar com menos risco e menor frete.
+        </p>
+      </div>
+
+      <!-- CHAVE DE ACESSO PREMIUM -->
+      <div class="lock-box">
+        <h4>🔑 Acesso com Chave Premium</h4>
+        <p>O mapa de produtores, a logística de rotas e os relatórios completos são exclusivos para assinantes do <strong>Passe Premium</strong>. Já possui uma chave?</p>
+        <div class="input-row">
+          <input type="text" id="premium-key" placeholder="Digite sua chave (Ex. Pitch: LEITE2026)" />
+          <button type="button" class="btn btn-primary" style="width:auto; padding:12px 16px;" onclick="unlockPremium()">Acessar</button>
+        </div>
+
+        <!-- PRÉVIA DESBLOQUEADA NO PITCH -->
+        <div id="premium-report" class="premium-report">
+          <strong style="color:#166534; font-size:0.98rem;">✅ Passe Premium Ativo — Prévia de Produtores Próximos</strong>
+          <p style="font-size:0.82rem; color:#14532D; margin-top:2px;">Ordenados por menor distância, regularização (CPF do Gado) e saúde financeira:</p>
+
+          <div class="match-card">
+            <strong>1. Fazenda Carnaúba Leiteira (Campo Maior - PI)</strong><br />
+            📍 12 km do ponto • 🥛 240 L/dia • 🟢 Custo Saudável (58%) • ✅ CPF do Gado: 70%
+          </div>
+          <div class="match-card">
+            <strong>2. Sítio Riacho Verde (Altos - PI)</strong><br />
+            📍 19 km do ponto • 🥛 190 L/dia • 🟢 Custo Saudável (61%) • ✅ CPF do Gado: 90% (CAF Ativo)
+          </div>
+          <div class="match-card" style="border-left-color: var(--yellow);">
+            <strong>3. Fazenda Boa Vista (José de Freitas - PI)</strong><br />
+            📍 28 km do ponto • 🥛 310 L/dia • 🟡 Alerta (68%) • ✅ CPF do Gado: 60%
+          </div>
+        </div>
+      </div>
+
+      <!-- SELETOR: COMPRADOR OU PODER PÚBLICO -->
+      <div class="role-switch">
+        <button type="button" class="role-btn active" id="btn-role-comp" onclick="switchRole('comp')">🏭 Sou Comprador</button>
+        <button type="button" class="role-btn" id="btn-role-gov" onclick="switchRole('gov')">🏛️ Sou Poder Público</button>
+      </div>
+
+      <!-- PAINEL 1: SOU COMPRADOR -->
+      <div id="panel-comp" class="role-panel active">
+        <div class="card">
+          <div class="card-title">🏭 Solicitar Passe Premium — Comprador</div>
+          <p class="card-sub">Para laticínios, cooperativas, queijarias e indústrias que buscam fornecedores próximos, regulares e com melhor rendimento no beneficiamento.</p>
+
+          <div class="form-group">
+            <label for="comp-nome">Nome do Laticínio, Cooperativa ou Empresa</label>
+            <input type="text" id="comp-nome" placeholder="Ex.: Laticínio Vale do Piauí" />
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="comp-vol">Volume desejado (litros/dia)</label>
+              <input type="number" id="comp-vol" placeholder="Ex.: 2000" />
+            </div>
+            <div class="form-group">
+              <label for="comp-raio">Raio máximo de coleta (km)</label>
+              <input type="number" id="comp-raio" placeholder="Ex.: 50" />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="comp-invest">Investimento mensal estimado (R$)</label>
+              <input type="number" id="comp-invest" placeholder="Ex.: 120000" />
+            </div>
+            <div class="form-group">
+              <label for="comp-doc">Exigência de regularização</label>
+              <select id="comp-doc">
+                <option value="CPF do Gado + CAR + ADAPI">CPF do Gado + CAR + ADAPI</option>
+                <option value="Apenas cadastro sanitário básico">Apenas cadastro sanitário básico</option>
+                <option value="Todos os produtores da rota">Todos os produtores da rota</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-whatsapp" onclick="submitPartner('Comprador')">
+            👑 Solicitar Passe Premium e Relatórios
+          </button>
+        </div>
+      </div>
+
+      <!-- PAINEL 2: SOU PODER PÚBLICO -->
+      <div id="panel-gov" class="role-panel">
+        <div class="card">
+          <div class="card-title">🏛️ Solicitar Passe Premium — Poder Público</div>
+          <p class="card-sub">Para Prefeituras, Secretarias Estaduais (SAF/SEDUC) e gestores do <strong>PAA Leite</strong> e <strong>PNAE</strong> (merenda escolar) que precisam mapear produtores familiares regularizados.</p>
+
+          <div class="form-group">
+            <label for="gov-orgao">Prefeitura ou Órgão Estadual</label>
+            <input type="text" id="gov-orgao" placeholder="Ex.: Secretaria de Agricultura de Campo Maior - PI" />
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="gov-prog">Programa / Finalidade</label>
+              <select id="gov-prog">
+                <option value="PAA Leite (Compra e Distribuição)">PAA Leite (Compra e Distribuição)</option>
+                <option value="PNAE (Merenda Escolar - Meta 45%)">PNAE (Merenda Escolar - Meta 45%)</option>
+                <option value="Fomento e Assistência Técnica Rural">Fomento e Assistência Técnica Rural</option>
+                <option value="Mapeamento da Bacia Leiteira">Mapeamento da Bacia Leiteira</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="gov-orc">Orçamento mensal / anual (R$)</label>
+              <input type="number" id="gov-orc" placeholder="Ex.: 80000" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="gov-nec">Principais relatórios necessários no Passe Premium</label>
+            <select id="gov-nec">
+              <option value="Produtores com CAF ativo + CPF do Gado + Rota de coleta">Produtores com CAF ativo + CPF do Gado + Rota de coleta</option>
+              <option value="Diagnóstico de custos e queda de leite na seca">Diagnóstico de custos e queda de leite na seca</option>
+              <option value="Indicadores completos para Chamada Pública">Indicadores completos para Chamada Pública</option>
+            </select>
+          </div>
+
+          <button type="button" class="btn btn-whatsapp" onclick="submitPartner('Poder Público')">
+            👑 Solicitar Acesso Institucional (Passe Premium)
+          </button>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- NAVEGAÇÃO INFERIOR (MANTIDA INTEGRALMENTE) -->
@@ -1558,6 +1799,10 @@
     <button type="button" class="nav-btn" data-tab="tab-leitepass" onclick="goTab('tab-leitepass')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h6M7 16h8"/></svg>
       LeitePass
+    </button>
+    <button type="button" class="nav-btn" data-tab="tab-parceiros" onclick="goTab('tab-parceiros')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/><path d="M9 9v.01M9 12v.01M9 15v.01M9 18v.01"/></svg>
+      Parceiros
     </button>
   </nav>
 
@@ -2096,6 +2341,55 @@
       location.reload();
     }
     /* FIM FUNÇÕES DEMO */
+
+
+    // Aba Parceiros (Comprador / Poder Público + Chave Premium)
+    function switchRole(role) {
+      document.getElementById('btn-role-comp').classList.toggle('active', role === 'comp');
+      document.getElementById('btn-role-gov').classList.toggle('active', role === 'gov');
+      document.getElementById('panel-comp').classList.toggle('active', role === 'comp');
+      document.getElementById('panel-gov').classList.toggle('active', role === 'gov');
+    }
+
+    function unlockPremium() {
+      const key = (document.getElementById('premium-key').value || '').trim().toUpperCase();
+      if (key === 'LEITE2026' || key === 'PREMIUM') {
+        document.getElementById('premium-report').classList.add('unlocked');
+        showToast('👑 Passe Premium desbloqueado!');
+      } else {
+        showToast('Chave inválida. Para teste no Pitch, use: LEITE2026');
+      }
+    }
+
+    function submitPartner(tipo) {
+      let msg = '';
+      if (tipo === 'Comprador') {
+        const nome = document.getElementById('comp-nome').value || 'Não informado';
+        const vol = document.getElementById('comp-vol').value || 'Não informado';
+        const raio = document.getElementById('comp-raio').value || 'Não informado';
+        const inv = document.getElementById('comp-invest').value || 'Não informado';
+        const doc = document.getElementById('comp-doc').value;
+        msg = `*👑 SOLICITAÇÃO PASSE PREMIUM — COMPRADOR*\n` +
+          `• Empresa/Cooperativa: ${nome}\n` +
+          `• Volume desejado: ${vol} L/dia\n` +
+          `• Raio de coleta: ${raio} km\n` +
+          `• Investimento estimado: R$ ${inv}/mês\n` +
+          `• Exigência documental: ${doc}\n\n` +
+          `_Desejo receber a chave de acesso aos produtores regularizados e relatórios do LeitePass._`;
+      } else {
+        const orgao = document.getElementById('gov-orgao').value || 'Não informado';
+        const prog = document.getElementById('gov-prog').value;
+        const orc = document.getElementById('gov-orc').value || 'Não informado';
+        const nec = document.getElementById('gov-nec').value;
+        msg = `*👑 SOLICITAÇÃO PASSE PREMIUM — PODER PÚBLICO*\n` +
+          `• Órgão/Prefeitura: ${orgao}\n` +
+          `• Programa: ${prog}\n` +
+          `• Orçamento previsto: R$ ${orc}\n` +
+          `• Relatórios desejados: ${nec}\n\n` +
+          `_Desejo receber a chave de acesso institucional do LeitePass._`;
+      }
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+    }
 
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
