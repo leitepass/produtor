@@ -998,47 +998,156 @@
     .match-card strong { color: var(--blue-dark); font-size: 0.94rem; }
 
     body {
-      padding-bottom: 126px;
+      padding-bottom: 78px;
     }
+    /* BACKDROP E BOTÃO FLUTUANTE DE MENU NO CELULAR */
+    .mobile-menu-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 37, 64, 0.45);
+      z-index: 115;
+    }
+    .mobile-menu-backdrop.open {
+      display: block;
+    }
+    .mobile-menu-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 130;
+      background: var(--white);
+      border-top: 2px solid #E5E7EB;
+      padding: 8px 14px 10px;
+      box-shadow: 0 -4px 14px rgba(10, 37, 64, 0.12);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .mobile-menu-toggle {
+      width: 100%;
+      max-width: 340px;
+      background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue-mid) 100%);
+      color: var(--white);
+      border: none;
+      border-radius: 999px;
+      padding: 11px 20px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(10, 37, 64, 0.22);
+      transition: transform 0.12s ease, background 0.2s ease;
+    }
+    .mobile-menu-toggle:active {
+      transform: scale(0.98);
+    }
+    .mobile-menu-toggle .menu-arrow {
+      font-size: 0.78rem;
+      transition: transform 0.25s ease;
+    }
+    .mobile-menu-toggle.open .menu-arrow {
+      transform: rotate(180deg);
+    }
+
+    /* GAVETA DE OPÇÕES QUE SOBE E DESCE NO CELULAR */
     nav.bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 62px;
+      background: var(--white);
+      border-top: 2px solid #BFDBFE;
+      border-radius: 18px 18px 0 0;
+      padding: 12px 10px 10px;
       display: grid !important;
-      grid-template-columns: repeat(5, 1fr) !important;
-      overflow-x: visible !important;
+      grid-template-columns: repeat(2, 1fr) !important;
+      gap: 8px;
+      z-index: 125;
+      box-shadow: 0 -8px 24px rgba(10, 37, 64, 0.18);
+      transform: translateY(120%);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+      max-height: 70vh;
+      overflow-y: auto;
+    }
+    nav.bottom-nav.open {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
     }
     .nav-btn {
       min-width: 0;
       width: 100%;
-      font-size: 0.64rem !important;
-      padding: 6px 2px 7px !important;
-      gap: 2px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      border-top: 2px solid transparent;
-      border-bottom: 1px solid #F3F4F6;
+      flex-direction: row;
+      justify-content: flex-start;
+      padding: 10px 12px !important;
+      gap: 8px;
+      font-size: 0.84rem !important;
+      border-radius: 12px;
+      border: 1.5px solid #E5E7EB;
+      background: #F9FAFB;
+      color: var(--gray-dark);
     }
     .nav-btn svg {
-      width: 19px;
-      height: 19px;
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
     }
     .nav-btn.active {
-      border-top: 2px solid var(--blue-light);
+      background: var(--blue-soft);
+      color: var(--blue-dark);
+      border: 1.5px solid var(--blue-light);
+      border-top: 1.5px solid var(--blue-light);
     }
+
+    /* NO COMPUTADOR / TABLET: BARRA ÚNICA DE 10 ÍCONES */
     @media (min-width: 720px) {
       body {
         padding-bottom: 84px;
       }
+      .mobile-menu-bar,
+      .mobile-menu-backdrop {
+        display: none !important;
+      }
       nav.bottom-nav {
+        bottom: 0;
+        border-radius: 0;
+        border-top: 2px solid #E5E7EB;
+        padding: 0;
+        gap: 0;
         grid-template-columns: repeat(10, 1fr) !important;
+        transform: none !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+        overflow-y: visible;
+        box-shadow: 0 -4px 12px rgba(0,0,0,0.08);
       }
       .nav-btn {
+        flex-direction: column;
+        justify-content: center;
         font-size: 0.68rem !important;
         padding: 8px 4px 10px !important;
-        border-bottom: none;
+        gap: 3px;
+        border-radius: 0;
+        border: none;
+        background: none;
+        color: var(--gray-mid);
       }
       .nav-btn svg {
         width: 21px;
         height: 21px;
+      }
+      .nav-btn.active {
+        border: none;
+        border-top: 3px solid var(--blue-light);
+        background: var(--blue-soft);
+        color: var(--blue-dark);
       }
     }
     .dicas-quick-links {
@@ -3891,8 +4000,11 @@
 
   </main>
 
-  <!-- NAVEGAÇÃO INFERIOR (GRADE UNIFORME 5x2 NO CELULAR E 10x1 NO COMPUTADOR) -->
-  <nav class="bottom-nav no-print" aria-label="Menu principal">
+  <!-- BACKDROP DO MENU RETRÁTIL (CELULAR) -->
+  <div id="mobile-menu-backdrop" class="mobile-menu-backdrop no-print" onclick="closeMobileMenu()"></div>
+
+  <!-- NAVEGAÇÃO INFERIOR (GAVETA RETRÁTIL NO CELULAR E BARRA 10x1 NO COMPUTADOR) -->
+  <nav id="bottom-nav" class="bottom-nav no-print" aria-label="Menu principal">
     <button type="button" class="nav-btn" data-tab="tab-produtor" onclick="goTab('tab-produtor')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg>
       Produtor
@@ -3934,6 +4046,14 @@
       Parceiros
     </button>
   </nav>
+
+  <!-- BOTÃO FIXO DE MENU NO CELULAR (CLICA PARA SUBIR/DESCER A BARRA) -->
+  <div class="mobile-menu-bar no-print">
+    <button type="button" id="mobile-menu-toggle" class="mobile-menu-toggle" onclick="toggleMobileMenu()" aria-expanded="false" aria-controls="bottom-nav">
+      <span id="mobile-menu-label">☰ Menu</span>
+      <span class="menu-arrow">▲</span>
+    </button>
+  </div>
 
   <!-- MODAL TECLADO NUMÉRICO GRANDE (PARA USO RÁPIDO OFFLINE) -->
   <div id="numpad-modal" class="numpad-modal no-print">
@@ -3981,7 +4101,34 @@
       window._toastTimer = setTimeout(() => { t.style.display = 'none'; }, 2600);
     }
 
+    function toggleMobileMenu() {
+      const nav = document.getElementById('bottom-nav');
+      const btn = document.getElementById('mobile-menu-toggle');
+      const lbl = document.getElementById('mobile-menu-label');
+      const bd = document.getElementById('mobile-menu-backdrop');
+      if (!nav || !btn) return;
+      const isOpen = nav.classList.toggle('open');
+      btn.classList.toggle('open', isOpen);
+      btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      if (lbl) lbl.textContent = isOpen ? '✕ Fechar Menu' : '☰ Menu';
+      if (bd) bd.classList.toggle('open', isOpen);
+    }
+
+    function closeMobileMenu() {
+      const nav = document.getElementById('bottom-nav');
+      const btn = document.getElementById('mobile-menu-toggle');
+      const lbl = document.getElementById('mobile-menu-label');
+      const bd = document.getElementById('mobile-menu-backdrop');
+      if (!nav || !btn) return;
+      nav.classList.remove('open');
+      btn.classList.remove('open');
+      btn.setAttribute('aria-expanded', 'false');
+      if (lbl) lbl.textContent = '☰ Menu';
+      if (bd) bd.classList.remove('open');
+    }
+
     function goTab(tabId) {
+      closeMobileMenu();
       document.querySelectorAll('.tab-section').forEach(s => s.classList.remove('active'));
       document.getElementById(tabId).classList.add('active');
       document.body.classList.toggle('instaleite-theme', tabId === 'tab-instaleite');
