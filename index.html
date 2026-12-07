@@ -1175,6 +1175,116 @@
       border-color: var(--blue-light);
     }
 
+
+    /* BOTÃO INSTALAR PWA (SÓ APARECE QUANDO INSTALÁVEL E SOME APÓS INSTALAR) */
+    #install-pwa-card {
+      display: none;
+      background: linear-gradient(135deg, #16A34A 0%, #15803D 100%);
+      color: var(--white);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 16px rgba(22, 163, 74, 0.25);
+      border: 2px solid #86EFAC;
+    }
+    #install-pwa-card .btn-install-now {
+      background: var(--white);
+      color: #14532D;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.96rem;
+      font-weight: 900;
+      width: 100%;
+      margin-top: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    /* BOTÃO SOBRE & PESQUISADOR NA TELA INICIAL */
+    .home-tile.about-tile {
+      background: #F8FAFC;
+      border: 2px solid #94A3B8;
+      grid-column: 1 / -1;
+    }
+
+    /* ROLE SWITCH 3 COLUNAS (COMPRADOR / GOVERNO / VETERINÁRIO) */
+    .role-switch {
+      grid-template-columns: repeat(3, 1fr) !important;
+    }
+    .role-btn {
+      font-size: 0.78rem !important;
+      padding: 10px 6px !important;
+    }
+
+    /* SELO VETERINÁRIO */
+    .ptag-vet {
+      background: #E0F2FE;
+      color: #075985;
+      border: 1px solid #7DD3FC;
+    }
+
+    /* ÁREA SOBRE & PESQUISADOR */
+    .legal-box {
+      background: #F8FAFC;
+      border: 2px solid #CBD5E1;
+      border-left: 5px solid var(--blue-dark);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 0.86rem;
+      color: var(--gray-dark);
+      margin-bottom: 14px;
+    }
+    .team-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin: 10px 0;
+    }
+    .team-member {
+      background: var(--blue-soft);
+      border: 1px solid #BFDBFE;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+    }
+    .q-item {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .q-item label {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--blue-dark);
+      margin-bottom: 6px;
+      display: block;
+    }
+    .stat-block {
+      background: var(--white);
+      border: 1px solid #E5E7EB;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+    }
+    .stat-bar-bg {
+      background: #E5E7EB;
+      height: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 3px 0 6px;
+    }
+    .stat-bar-fill {
+      background: linear-gradient(90deg, var(--blue-mid), var(--blue-light));
+      height: 100%;
+      border-radius: 999px;
+    }
+
     /* ESTILO DE IMPRESSÃO / PDF NATIVO 100% OFFLINE */
     @media print {
       body {
@@ -1234,6 +1344,15 @@
         <p>Escolha o que você deseja fazer hoje. Tudo funciona sem internet e fica salvo direto no seu celular.</p>
       </div>
 
+      <!-- BOTÃO INSTALAR APP (SÓ APARECE NO CHROME ANTES DE INSTALAR E SOME APÓS INSTALADO) -->
+      <div id="install-pwa-card" class="no-print">
+        <div style="font-weight:900; font-size:1.02rem;">📲 Instale o LeitePass no seu Celular</div>
+        <div style="font-size:0.84rem; opacity:0.95; margin-top:2px;">Toque no botão abaixo para salvar o aplicativo na sua tela inicial e usar sem internet.</div>
+        <button type="button" id="btn-install-pwa" class="btn-install-now" onclick="installPWA()">
+          ⬇️ Instalar Aplicativo Agora
+        </button>
+      </div>
+
       <div class="home-grid">
         <button type="button" class="home-tile" onclick="goTab('tab-produtor')">
           <div class="home-tile-icon">👨‍🌾</div>
@@ -1285,8 +1404,16 @@
         <button type="button" class="home-tile premium-tile" onclick="goTab('tab-parceiros')">
           <div class="home-tile-icon">👑</div>
           <div>
-            <div class="home-tile-title">Sou Comprador ou Poder Público (Passe Premium)</div>
-            <div class="home-tile-desc">Laticínios, cooperativas, prefeituras e Estado: acesse produtores próximos, regularizados (CPF do Gado) e relatórios de rota.</div>
+            <div class="home-tile-title">Comprador, Governo ou Veterinário (Passe Premium)</div>
+            <div class="home-tile-desc">Laticínios, prefeituras, Estado e médicos veterinários (passe vitalício): acesse produtores, rotas e aval sanitário.</div>
+          </div>
+        </button>
+
+        <button type="button" class="home-tile about-tile" onclick="goTab('tab-sobre')">
+          <div class="home-tile-icon" style="background:#E2E8F0; color:#0A2540;">ℹ️</div>
+          <div>
+            <div class="home-tile-title">Sobre o LeitePass & Área do Pesquisador</div>
+            <div class="home-tile-desc">Equipe responsável, registro de propriedade privada e pesquisa estatística com produtores (acesso por código).</div>
           </div>
         </button>
       </div>
@@ -1375,6 +1502,11 @@
               <option value="Mudança de Estação">Mudança de Estação</option>
             </select>
           </div>
+        </div>
+
+        <div class="form-group">
+          <label for="p-vet">Acompanhamento Veterinário (Opcional — aparece no LeitePass)</label>
+          <input type="text" id="p-vet" placeholder="Ex.: Dra. Ana Paula — CRMV-PI 1234 (Aval Saudável)" oninput="saveAll()" />
         </div>
 
         <div class="form-group">
@@ -1846,6 +1978,11 @@
           <div id="lp-cpf-pct" style="font-size:1.5rem; font-weight:900; color:#4ADE80;">0%</div>
         </div>
 
+        <div id="lp-vet-box" class="lp-stat" style="margin-bottom:14px; display:none; border-color:#7DD3FC; background:rgba(14,165,233,0.22);">
+          <div class="lp-stat-label">🩺 Aval Veterinário (Registro Saudável)</div>
+          <div id="lp-vet-text" style="font-weight:800; font-size:0.98rem; margin-top:2px;">Acompanhamento ativo</div>
+        </div>
+
         <div class="lp-action-box">
           <h4>📌 Recomendações para a Fazenda</h4>
           <ul id="lp-tips-list">
@@ -1923,8 +2060,9 @@
 
       <!-- SELETOR: COMPRADOR OU PODER PÚBLICO -->
       <div class="role-switch">
-        <button type="button" class="role-btn active" id="btn-role-comp" onclick="switchRole('comp')">🏭 Sou Comprador</button>
-        <button type="button" class="role-btn" id="btn-role-gov" onclick="switchRole('gov')">🏛️ Sou Poder Público</button>
+        <button type="button" class="role-btn active" id="btn-role-comp" onclick="switchRole('comp')">🏭 Comprador</button>
+        <button type="button" class="role-btn" id="btn-role-gov" onclick="switchRole('gov')">🏛️ Governo</button>
+        <button type="button" class="role-btn" id="btn-role-vet" onclick="switchRole('vet')">🩺 Veterinário</button>
       </div>
 
       <!-- PAINEL 1: SOU COMPRADOR -->
@@ -2011,6 +2149,63 @@
           </button>
         </div>
       </div>
+
+      <!-- PAINEL 3: SOU VETERINÁRIO (PASSE PREMIUM VITALÍCIO) -->
+      <div id="panel-vet" class="role-panel">
+        <div class="card">
+          <div class="card-title">🩺 Conexão Veterinário — Passe Vitalício</div>
+          <p class="card-sub">
+            <strong>Pagamento único (Vitalício):</strong> cadastre seu CRMV, escolha o raio de atendimento para ser recomendado aos produtores e emita o <strong>Selo de Aval Saudável</strong> nas fazendas que você acompanha.
+          </p>
+
+          <div class="form-group">
+            <label for="vet-nome">Nome do Médico Veterinário</label>
+            <input type="text" id="vet-nome" placeholder="Ex.: Dr. Marcos Vinícius" />
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="vet-crmv">Registro Profissional (CRMV)</label>
+              <input type="text" id="vet-crmv" placeholder="Ex.: CRMV-PI 2451" />
+            </div>
+            <div class="form-group">
+              <label for="vet-raio">Raio de Recomendação (km)</label>
+              <input type="number" id="vet-raio" placeholder="Ex.: 60" />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="vet-cidade">Cidade Base / Estado</label>
+              <input type="text" id="vet-cidade" placeholder="Ex.: Campo Maior - PI" />
+            </div>
+            <div class="form-group">
+              <label for="vet-esp">Atuação Principal</label>
+              <select id="vet-esp">
+                <option value="Clínica e Sanidade Bovina (Leite)">Clínica e Sanidade Bovina (Leite)</option>
+                <option value="Reprodução e Nutrição Leiteira">Reprodução e Nutrição Leiteira</option>
+                <option value="Controle de Mastite e Qualidade do Leite">Controle de Mastite e Qualidade do Leite</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-whatsapp" onclick="submitPartner('Veterinário')">
+            🩺 Solicitar Passe Vitalício de Veterinário
+          </button>
+        </div>
+
+        <div class="card" style="border-left:5px solid #0284C7;">
+          <div class="card-title">✅ Emitir Aval de Visita (Registro Saudável)</div>
+          <p class="card-sub">Visitou uma fazenda e acompanha o rebanho? Com a permissão do produtor, registre seu aval para destacar a propriedade no Painel de Compradores e Governo.</p>
+          <div class="form-group">
+            <label for="vet-fazenda-aval">Nome da Fazenda Acompanhada</label>
+            <input type="text" id="vet-fazenda-aval" placeholder="Ex.: Fazenda Carnaúba Leiteira" />
+          </div>
+          <button type="button" class="btn btn-primary" onclick="emitVetAval()">
+            🩺 Registrar Aval Saudável na Fazenda
+          </button>
+        </div>
+      </div>
     </section>
 
 
@@ -2054,6 +2249,7 @@
           <button type="button" class="chip" onclick="filterPremium('saudavel', this)">🟢 Custo Saudável</button>
           <button type="button" class="chip" onclick="filterPremium('cpf', this)">✅ CPF Gado ≥ 70%</button>
           <button type="button" class="chip" onclick="filterPremium('gov', this)">🏛️ Aptos PAA/PNAE</button>
+          <button type="button" class="chip" onclick="filterPremium('vet', this)">🩺 Com Aval Veterinário</button>
         </div>
       </div>
 
@@ -2100,7 +2296,7 @@
       <!-- LISTA DE PRODUTORES MAPEADOS -->
       <div id="premium-producers-list">
         <div id="my-farm-premium-slot"></div>
-        <div class="producer-row" data-tags="saudavel cpf gov">
+        <div class="producer-row" data-tags="saudavel cpf gov vet">
           <div class="producer-row-top">
             <div>
               <h4>1. Fazenda Carnaúba Leiteira</h4>
@@ -2116,6 +2312,7 @@
             <span class="ptag ptag-green">✅ CPF Gado: 70%</span>
             <span class="ptag">🏛️ CAF + CAR Ativos</span>
             <span class="ptag">📮 CEP: 64280-000</span>
+            <span class="ptag ptag-vet">🩺 Aval Vet: CRMV-PI 2451</span>
           </div>
           <div class="map-actions-row no-print">
             <label class="route-check-label">
@@ -2127,7 +2324,7 @@
           </div>
         </div>
 
-        <div class="producer-row" data-tags="saudavel cpf gov">
+        <div class="producer-row" data-tags="saudavel cpf gov vet">
           <div class="producer-row-top">
             <div>
               <h4>2. Sítio Riacho Verde</h4>
@@ -2143,6 +2340,7 @@
             <span class="ptag ptag-green">✅ CPF Gado: 90%</span>
             <span class="ptag">🏛️ Apto PNAE / PAA</span>
             <span class="ptag">📮 CEP: 64290-000</span>
+            <span class="ptag ptag-vet">🩺 Aval Vet: CRMV-PI 1890</span>
           </div>
           <div class="map-actions-row no-print">
             <label class="route-check-label">
@@ -2241,6 +2439,100 @@
           <button type="button" class="btn btn-whatsapp" onclick="sharePremiumReport()">
             📲 Enviar Relatório no WhatsApp
           </button>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ABA OCULTA: SOBRE O LEITEPASS & ÁREA DO PESQUISADOR -->
+    <section id="tab-sobre" class="tab-section">
+      <button type="button" class="back-home-btn no-print" onclick="goTab('tab-home')">← Voltar ao Início</button>
+
+      <!-- BLOCO 1: SOBRE E PROPRIEDADE PRIVADA -->
+      <div class="card no-print">
+        <div class="card-title">ℹ️ Sobre o Aplicativo LeitePass</div>
+        <p class="card-sub">Solução tecnológica desenvolvida para gestão estratégica de custos, rastreabilidade (CPF do Gado) e tomada de decisão na pecuária leiteira.</p>
+
+        <div class="team-grid">
+          <div class="team-member">
+            <strong>Programação, Desenvolvimento e Responsáveis:</strong><br />
+            Daniel César Menêses de Carvalho<br />
+            Lyanna Camila César Menêses de Carvalho
+          </div>
+        </div>
+
+        <div class="legal-box">
+          <strong>⚖️ Aviso de Propriedade Privada e Direitos Autorais</strong><br /><br />
+          O aplicativo <strong>LeitePass</strong> é um software de <strong>propriedade privada</strong>, protegido pela <strong>Lei nº 9.609/1998 (Lei do Software)</strong> e pela <strong>Lei nº 9.610/1998 (Lei de Direitos Autorais)</strong>.<br /><br />
+          • <strong>Uso pelo Produtor Rural:</strong> Gratuito para uso pessoal e gestão da própria fazenda.<br />
+          • <strong>Proibições:</strong> É expressamente proibida a cópia, modificação, engenharia reversa, comercialização ou redistribuição total ou parcial deste código e marca sem autorização prévia e por escrito de seus titulares.<br /><br />
+          © 2026 Equipe LeitePass — Todos os direitos reservados.
+        </div>
+      </div>
+
+      <!-- BLOCO 2: ÁREA DO PESQUISADOR (ACESSO POR CÓDIGO ESPECIAL) -->
+      <div class="card no-print" id="pesq-lock-card">
+        <div class="card-title">🔬 Área do Pesquisador (Sondagem de Produtores)</div>
+        <p class="card-sub">Acesso exclusivo por código especial para aplicar o questionário objetivo (15 perguntas) com vários produtores e gerar análise estatística automática.</p>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="pesq-nome-op">Nome / ID do Pesquisador</label>
+            <input type="text" id="pesq-nome-op" placeholder="Ex.: Prof. Daniel" />
+          </div>
+          <div class="form-group">
+            <label for="pesq-code">Código de Acesso Especial</label>
+            <input type="text" id="pesq-code" placeholder="Digite o código" />
+          </div>
+        </div>
+        <button type="button" class="btn btn-primary" onclick="unlockResearch()">🔓 Acessar Área do Pesquisador</button>
+        <!-- INÍCIO BOTÃO DEMO PESQUISADOR (REMOVER APÓS O PITCH) -->
+        <div class="demo-bar">
+          <button type="button" class="btn-demo" onclick="unlockResearchDemo()">⚡ Abrir Área do Pesquisador (Demo Pitch)</button>
+        </div>
+        <!-- FIM BOTÃO DEMO PESQUISADOR -->
+      </div>
+
+      <!-- PAINEL DESBLOQUEADO DO PESQUISADOR -->
+      <div id="pesq-unlocked-area" style="display:none;">
+        <div class="card no-print">
+          <div class="card-title">📝 Nova Entrevista com Produtor (15 Perguntas Objetivas)</div>
+          <p class="card-sub">Pesquisador ativo: <strong id="pesq-active-name">Equipe LeitePass</strong> • Entrevistas salvas offline: <strong id="pesq-count-badge">0</strong></p>
+
+          <div class="form-group">
+            <label for="q-prod-id">Identificação do Produtor / Município (opcional)</label>
+            <input type="text" id="q-prod-id" placeholder="Ex.: Produtor 01 - Campo Maior/PI" />
+          </div>
+
+          <div id="survey-questions-container"></div>
+
+          <button type="button" class="btn btn-primary" onclick="saveSurveyResponse()">
+            💾 Salvar Entrevista e Atualizar Estatísticas
+          </button>
+        </div>
+
+        <!-- RELATÓRIO ESTATÍSTICO (IMPRIMÍVEL EM PDF) -->
+        <div class="card" id="pesq-stats-sheet">
+          <div class="card-title">📊 Análise Estatística da Pesquisa — LeitePass</div>
+          <p class="card-sub" id="pesq-stats-meta">Total de produtores entrevistados: 0</p>
+          <div id="pesq-stats-container">
+            <p style="font-size:0.9rem; color:var(--gray-mid);">Salve pelo menos 1 entrevista acima para gerar a análise estatística automática.</p>
+          </div>
+        </div>
+
+        <div class="card no-print">
+          <div class="grid-2">
+            <button type="button" class="btn btn-primary" onclick="window.print()">
+              📄 Gerar PDF da Pesquisa
+            </button>
+            <button type="button" class="btn btn-whatsapp" onclick="shareSurveyWhatsApp()">
+              📲 Enviar Estatística no WhatsApp
+            </button>
+          </div>
+          <div class="demo-bar" style="margin-top:10px;">
+            <button type="button" class="btn-demo" onclick="loadSampleSurveys()">⚡ Carregar 3 Entrevistas de Exemplo</button>
+            <button type="button" class="btn-demo" onclick="clearSurveys()">🗑️ Limpar entrevistas</button>
+          </div>
         </div>
       </div>
     </section>
@@ -2661,6 +2953,14 @@
 
       document.getElementById('lp-cpf-status').textContent = `${cpf.done} de ${cpf.total} passos concluídos`;
       document.getElementById('lp-cpf-pct').textContent = `${cpf.pct}%`;
+      const vetInfo = (document.getElementById('p-vet').value || '').trim();
+      const vetBox = document.getElementById('lp-vet-box');
+      if (vetInfo) {
+        vetBox.style.display = 'block';
+        document.getElementById('lp-vet-text').textContent = vetInfo;
+      } else {
+        vetBox.style.display = 'none';
+      }
 
       const tips = [];
       if (m.status === 'vermelho') {
@@ -2734,6 +3034,7 @@
         pCanal: document.getElementById('p-canal').value,
         pClima: document.getElementById('p-clima').value,
         pDistancia: document.getElementById('p-distancia').value,
+        pVet: document.getElementById('p-vet').value,
         cVacas: document.getElementById('c-vacas').value,
         cLitros: document.getElementById('c-litros').value,
         cPreco: document.getElementById('c-preco').value,
@@ -2760,6 +3061,7 @@
           if (d.pCanal) document.getElementById('p-canal').value = d.pCanal;
           if (d.pClima) document.getElementById('p-clima').value = d.pClima;
           document.getElementById('p-distancia').value = d.pDistancia || '';
+          document.getElementById('p-vet').value = d.pVet || '';
           if (d.cVacas !== undefined) document.getElementById('c-vacas').value = d.cVacas;
           if (d.cLitros !== undefined) document.getElementById('c-litros').value = d.cLitros;
           if (d.cPreco !== undefined) document.getElementById('c-preco').value = d.cPreco;
@@ -2792,6 +3094,7 @@
       document.getElementById('p-canal').value = 'Cooperativa de Leite';
       document.getElementById('p-clima').value = 'Tempo de Seca';
       document.getElementById('p-distancia').value = '22';
+      document.getElementById('p-vet').value = 'Dr. Marcos Vinícius — CRMV-PI 2451 (Aval Saudável)';
 
       document.getElementById('c-vacas').value = '18';
       document.getElementById('c-litros').value = '240';
@@ -2883,7 +3186,9 @@
       const cidade = document.getElementById('p-cidade').value || 'Piauí';
       const dist = document.getElementById('p-distancia').value || '10';
       const cep = document.getElementById('p-cep').value || '64280-000';
-      const tags = [m.status === 'verde' ? 'saudavel' : '', cpf.pct >= 70 ? 'cpf' : '', 'gov'].join(' ');
+      const vetVal = (document.getElementById('p-vet').value || '').trim();
+      const tags = [m.status === 'verde' ? 'saudavel' : '', cpf.pct >= 70 ? 'cpf' : '', 'gov', vetVal ? 'vet' : ''].join(' ');
+      const vetBadge = vetVal ? `<span class="ptag ptag-vet">🩺 ${vetVal}</span>` : '';
       const statusTag = m.status === 'verde'
         ? '<span class="ptag ptag-green">🟢 Custo Saudável</span>'
         : m.status === 'amarelo'
@@ -2906,6 +3211,7 @@
             ${statusTag}
             <span class="ptag ${cpf.pct >= 70 ? 'ptag-green' : ''}">✅ CPF Gado: ${cpf.pct}%</span>
             <span class="ptag">📮 CEP: ${cep}</span>
+            ${vetBadge}
           </div>
           <div class="map-actions-row no-print">
             <label class="route-check-label">
@@ -2921,10 +3227,21 @@
 
     // Aba Parceiros (Comprador / Poder Público + Chave Premium)
     function switchRole(role) {
-      document.getElementById('btn-role-comp').classList.toggle('active', role === 'comp');
-      document.getElementById('btn-role-gov').classList.toggle('active', role === 'gov');
-      document.getElementById('panel-comp').classList.toggle('active', role === 'comp');
-      document.getElementById('panel-gov').classList.toggle('active', role === 'gov');
+      ['comp', 'gov', 'vet'].forEach(r => {
+        document.getElementById(`btn-role-${r}`).classList.toggle('active', role === r);
+        document.getElementById(`panel-${r}`).classList.toggle('active', role === r);
+      });
+    }
+
+    function emitVetAval() {
+      const vetNome = document.getElementById('vet-nome').value.trim() || 'Médico Veterinário';
+      const crmv = document.getElementById('vet-crmv').value.trim() || 'CRMV Ativo';
+      const faz = document.getElementById('vet-fazenda-aval').value.trim() || document.getElementById('p-fazenda').value || 'Fazenda Acompanhada';
+      document.getElementById('p-vet').value = `${vetNome} — ${crmv} (Aval Saudável)`;
+      saveAll();
+      updateLeitePass();
+      renderMyFarmInPremium();
+      showToast(`🩺 Aval Saudável registrado para ${faz}!`);
     }
 
     function unlockPremium() {
@@ -3048,6 +3365,19 @@
           `• Investimento estimado: R$ ${inv}/mês\n` +
           `• Exigência documental: ${doc}\n\n` +
           `_Desejo receber a chave de acesso aos produtores regularizados e relatórios do LeitePass._`;
+      } else if (tipo === 'Veterinário') {
+        const nome = document.getElementById('vet-nome').value || 'Não informado';
+        const crmv = document.getElementById('vet-crmv').value || 'Não informado';
+        const raio = document.getElementById('vet-raio').value || 'Não informado';
+        const cid = document.getElementById('vet-cidade').value || 'Não informado';
+        const esp = document.getElementById('vet-esp').value;
+        msg = `*🩺 SOLICITAÇÃO PASSE VITALÍCIO — VETERINÁRIO*\n` +
+          `• Profissional: ${nome}\n` +
+          `• Registro (CRMV): ${crmv}\n` +
+          `• Cidade Base: ${cid}\n` +
+          `• Raio de Recomendação: ${raio} km\n` +
+          `• Especialidade: ${esp}\n\n` +
+          `_Desejo ativar meu Passe Vitalício no LeitePass para ser recomendado e emitir Aval Saudável às fazendas._`;
       } else {
         const orgao = document.getElementById('gov-orgao').value || 'Não informado';
         const prog = document.getElementById('gov-prog').value;
@@ -3063,6 +3393,194 @@
       window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
     }
 
+
+    // BOTÃO INSTALAR PWA NO GOOGLE CHROME (DESAPARECE AUTOMATICAMENTE APÓS INSTALADO)
+    let deferredInstallPrompt = null;
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      if (isStandalone) return;
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      const card = document.getElementById('install-pwa-card');
+      if (card) card.style.display = 'block';
+    });
+
+    async function installPWA() {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      const { outcome } = await deferredInstallPrompt.userChoice;
+      if (outcome === 'accepted') {
+        document.getElementById('install-pwa-card').style.display = 'none';
+        showToast('✅ LeitePass instalado na sua tela inicial!');
+      }
+      deferredInstallPrompt = null;
+    }
+
+    window.addEventListener('appinstalled', () => {
+      const card = document.getElementById('install-pwa-card');
+      if (card) card.style.display = 'none';
+      deferredInstallPrompt = null;
+    });
+
+    // ÁREA DO PESQUISADOR — 15 PERGUNTAS OBJETIVAS + ANÁLISE ESTATÍSTICA
+    const SURVEY_STORAGE_KEY = 'leitepass_surveys_v1';
+    const SURVEY_QUESTIONS = [
+      { id: 'q1', text: '1. Tamanho do rebanho em lactação:', opts: ['Até 10 vacas', '11 a 25 vacas', '26 a 50 vacas', 'Acima de 50 vacas'] },
+      { id: 'q2', text: '2. Produção média diária da fazenda:', opts: ['Até 50 L/dia', '51 a 150 L/dia', '151 a 300 L/dia', 'Acima de 300 L/dia'] },
+      { id: 'q3', text: '3. Você sabe hoje quanto custa produzir 1 litro de leite?', opts: ['Sim, com precisão', 'Tenho apenas uma noção', 'Não sei calcular'] },
+      { id: 'q4', text: '4. Como controla os gastos e vendas atualmente?', opts: ['De cabeça (não anota)', 'Caderno de papel', 'Planilha ou aplicativo'] },
+      { id: 'q5', text: '5. Principal destino da venda do leite:', opts: ['Laticínio regional', 'Cooperativa / Associação', 'Venda direta / Queijaria', 'PAA / PNAE (Governo)'] },
+      { id: 'q6', text: '6. Maior dificuldade na alimentação na seca:', opts: ['Preço alto da ração', 'Falta de reserva (silagem/palma)', 'Falta de água', 'Não tem dificuldade'] },
+      { id: 'q7', text: '7. Faz o Teste da Caneca contra mastite antes da ordenha?', opts: ['Sim, sempre', 'Às vezes', 'Não faz'] },
+      { id: 'q8', text: '8. Possui acompanhamento de Médico Veterinário?', opts: ['Sim, fixo/regular', 'Apenas em emergências', 'Não possui'] },
+      { id: 'q9', text: '9. Possui tanque de resfriamento ou acesso a tanque comunitário?', opts: ['Tanque próprio', 'Tanque comunitário', 'Não possui resfriador'] },
+      { id: 'q10', text: '10. Qualidade da internet na propriedade rural:', opts: ['Sem sinal / Muito fraca', 'Sinal instável (só 3G/4G)', 'Boa (Wi-Fi / Fibra)'] },
+      { id: 'q11', text: '11. Usa WhatsApp no dia a dia para negócios?', opts: ['Sim, todos os dias', 'Às vezes', 'Não usa'] },
+      { id: 'q12', text: '12. Situação da documentação (CAR / ADAPI / CAF):', opts: ['Tudo em dia', 'Parcialmente regularizado', 'Pendente / Não possui'] },
+      { id: 'q13', text: '13. Conhece o cronograma do CPF do Gado (PNIB até 2033)?', opts: ['Sim, já está se preparando', 'Ouviu falar, mas tem dúvidas', 'Não conhece'] },
+      { id: 'q14', text: '14. Tem interesse em vender para Laticínios ou PAA/PNAE?', opts: ['Sim, muito interesse', 'Talvez no futuro', 'Não tem interesse'] },
+      { id: 'q15', text: '15. Usaria um app gratuito e offline como o LeitePass?', opts: ['Sim, com certeza', 'Sim, com ajuda inicial', 'Não usaria'] }
+    ];
+
+    let surveyData = [];
+
+    function initSurveyForm() {
+      const container = document.getElementById('survey-questions-container');
+      if (!container) return;
+      container.innerHTML = SURVEY_QUESTIONS.map(q => `
+        <div class="q-item">
+          <label for="${q.id}">${q.text}</label>
+          <select id="${q.id}">
+            ${q.opts.map(o => `<option value="${o}">${o}</option>`).join('')}
+          </select>
+        </div>
+      `).join('');
+
+      const raw = localStorage.getItem(SURVEY_STORAGE_KEY);
+      if (raw) {
+        try { surveyData = JSON.parse(raw); } catch (e) { surveyData = []; }
+      }
+      renderSurveyStats();
+    }
+
+    function unlockResearch() {
+      const code = (document.getElementById('pesq-code').value || '').trim().toUpperCase();
+      const op = (document.getElementById('pesq-nome-op').value || 'Pesquisador LeitePass').trim();
+      if (code === 'PESQ2026' || code === 'LEITE2026') {
+        document.getElementById('pesq-active-name').textContent = op;
+        document.getElementById('pesq-lock-card').style.display = 'none';
+        document.getElementById('pesq-unlocked-area').style.display = 'block';
+        renderSurveyStats();
+        showToast('🔬 Área do Pesquisador liberada!');
+      } else {
+        showToast('Código inválido. Para teste no Pitch, use: PESQ2026');
+      }
+    }
+
+    function unlockResearchDemo() {
+      document.getElementById('pesq-nome-op').value = 'Prof. Daniel Carvalho';
+      document.getElementById('pesq-code').value = 'PESQ2026';
+      unlockResearch();
+    }
+
+    function saveSurveyResponse() {
+      const prodId = (document.getElementById('q-prod-id').value || `Produtor #${surveyData.length + 1}`).trim();
+      const answers = {};
+      SURVEY_QUESTIONS.forEach(q => {
+        answers[q.id] = document.getElementById(q.id).value;
+      });
+      surveyData.push({
+        id: Date.now(),
+        prodId,
+        researcher: document.getElementById('pesq-active-name').textContent,
+        date: new Date().toLocaleDateString('pt-BR'),
+        answers
+      });
+      localStorage.setItem(SURVEY_STORAGE_KEY, JSON.stringify(surveyData));
+      document.getElementById('q-prod-id').value = '';
+      renderSurveyStats();
+      showToast(`✅ Entrevista (${prodId}) salva! Estatística atualizada.`);
+    }
+
+    function renderSurveyStats() {
+      const total = surveyData.length;
+      const badge = document.getElementById('pesq-count-badge');
+      const meta = document.getElementById('pesq-stats-meta');
+      const box = document.getElementById('pesq-stats-container');
+      if (badge) badge.textContent = total;
+      if (meta) meta.textContent = `Total de produtores entrevistados: ${total} • Atualizado em ${new Date().toLocaleDateString('pt-BR')}`;
+      if (!box) return;
+
+      if (total === 0) {
+        box.innerHTML = '<p style="font-size:0.9rem; color:var(--gray-mid);">Salve pelo menos 1 entrevista acima para gerar a análise estatística automática.</p>';
+        return;
+      }
+
+      box.innerHTML = SURVEY_QUESTIONS.map(q => {
+        const counts = {};
+        q.opts.forEach(o => counts[o] = 0);
+        surveyData.forEach(item => {
+          const ans = item.answers[q.id];
+          if (counts[ans] !== undefined) counts[ans]++;
+        });
+        const bars = q.opts.map(o => {
+          const c = counts[o];
+          const pct = Math.round((c / total) * 100);
+          return `
+            <div style="display:flex; justify-content:space-between; font-size:0.8rem;">
+              <span>${o}</span>
+              <strong>${c} (${pct}%)</strong>
+            </div>
+            <div class="stat-bar-bg"><div class="stat-bar-fill" style="width:${pct}%;"></div></div>
+          `;
+        }).join('');
+        return `<div class="stat-block"><strong style="font-size:0.86rem; color:var(--blue-dark); display:block; margin-bottom:6px;">${q.text}</strong>${bars}</div>`;
+      }).join('');
+    }
+
+    function shareSurveyWhatsApp() {
+      const total = surveyData.length;
+      if (total === 0) {
+        showToast('Nenhuma entrevista salva para enviar.');
+        return;
+      }
+      let resumo = `*🔬 RELATÓRIO ESTATÍSTICO — PESQUISA LEITEPASS*\n` +
+        `Total de produtores entrevistados: *${total}*\n\n`;
+      SURVEY_QUESTIONS.forEach(q => {
+        const counts = {};
+        q.opts.forEach(o => counts[o] = 0);
+        surveyData.forEach(item => {
+          const ans = item.answers[q.id];
+          if (counts[ans] !== undefined) counts[ans]++;
+        });
+        let topOpt = q.opts[0], topVal = -1;
+        q.opts.forEach(o => { if (counts[o] > topVal) { topVal = counts[o]; topOpt = o; } });
+        const pct = Math.round((topVal / total) * 100);
+        resumo += `• ${q.text} *${topOpt} (${pct}%)*\n`;
+      });
+      resumo += `\n_Gerado pela Área do Pesquisador — LeitePass_`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(resumo)}`, '_blank');
+    }
+
+    function loadSampleSurveys() {
+      surveyData = [
+        { id: 1, prodId: 'Produtor 01 - Campo Maior', researcher: 'Prof. Daniel', date: new Date().toLocaleDateString('pt-BR'), answers: { q1:'11 a 25 vacas', q2:'51 a 150 L/dia', q3:'Não sei calcular', q4:'Caderno de papel', q5:'Laticínio regional', q6:'Preço alto da ração', q7:'Às vezes', q8:'Apenas em emergências', q9:'Não possui resfriador', q10:'Sem sinal / Muito fraca', q11:'Sim, todos os dias', q12:'Parcialmente regularizado', q13:'Ouviu falar, mas tem dúvidas', q14:'Sim, muito interesse', q15:'Sim, com certeza' } },
+        { id: 2, prodId: 'Produtor 02 - Altos', researcher: 'Prof. Daniel', date: new Date().toLocaleDateString('pt-BR'), answers: { q1:'Até 10 vacas', q2:'Até 50 L/dia', q3:'Tenho apenas uma noção', q4:'De cabeça (não anota)', q5:'Cooperativa / Associação', q6:'Falta de reserva (silagem/palma)', q7:'Não faz', q8:'Não possui', q9:'Tanque comunitário', q10:'Sinal instável (só 3G/4G)', q11:'Sim, todos os dias', q12:'Pendente / Não possui', q13:'Não conhece', q14:'Sim, muito interesse', q15:'Sim, com ajuda inicial' } },
+        { id: 3, prodId: 'Produtor 03 - José de Freitas', researcher: 'Prof. Daniel', date: new Date().toLocaleDateString('pt-BR'), answers: { q1:'11 a 25 vacas', q2:'151 a 300 L/dia', q3:'Não sei calcular', q4:'Caderno de papel', q5:'Laticínio regional', q6:'Preço alto da ração', q7:'Sim, sempre', q8:'Sim, fixo/regular', q9:'Tanque próprio', q10:'Sem sinal / Muito fraca', q11:'Sim, todos os dias', q12:'Tudo em dia', q13:'Ouviu falar, mas tem dúvidas', q14:'Sim, muito interesse', q15:'Sim, com certeza' } }
+      ];
+      localStorage.setItem(SURVEY_STORAGE_KEY, JSON.stringify(surveyData));
+      renderSurveyStats();
+      showToast('⚡ 3 entrevistas de exemplo carregadas!');
+    }
+
+    function clearSurveys() {
+      surveyData = [];
+      localStorage.removeItem(SURVEY_STORAGE_KEY);
+      renderSurveyStats();
+      showToast('🗑️ Entrevistas limpas.');
+    }
+
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
@@ -3071,6 +3589,7 @@
 
     updateOnlineStatus();
     loadAll();
+    initSurveyForm();
   </script>
 </body>
 </html>
