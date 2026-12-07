@@ -1882,6 +1882,23 @@
       width: 100%;
     }
 
+
+    .btn-wa-sm {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid #15803D;
+      background: #16A34A;
+      color: var(--white);
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .btn-wa-sm:active { background: #15803D; }
+
     /* ESTILO DE IMPRESSÃO / PDF NATIVO 100% OFFLINE */
     @media print {
       body {
@@ -2053,6 +2070,14 @@
           <div class="input-row">
             <input type="text" id="p-nome" placeholder="Ex.: João da Silva" oninput="saveAll()" />
             <button type="button" class="btn-voice" onclick="startVoice('p-nome', false)" title="Falar nome">🎤</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="p-whats">WhatsApp do Produtor (com DDD — para compradores)</label>
+          <div class="input-row">
+            <input type="text" id="p-whats" inputmode="tel" maxlength="16" placeholder="Ex.: (86) 99999-9999" oninput="saveAll()" />
+            <button type="button" class="btn-voice" onclick="startVoice('p-whats', true)" title="Falar WhatsApp">🎤</button>
           </div>
         </div>
 
@@ -2541,7 +2566,7 @@
         </div>
       </div>
 
-      <div class="card">
+      <div class="card" style="margin-bottom:10px; padding-bottom:10px;">
         <div class="card-title">💡 Dicas Rápidas de Manejo</div>
         <p class="card-sub">Orientações curtas e diretas para aumentar a produção, agir quando o leite cai e melhorar a entrega.</p>
         <div class="chip-row">
@@ -2554,41 +2579,58 @@
         </div>
       </div>
 
-      <!-- RESUMO DAS PRINCIPAIS NOTÍCIAS DO MERCADO DE LEITE NO BRASIL -->
-      <div class="news-card">
-        <div class="card-title">📰 Resumo do Mercado de Leite no Brasil</div>
-        <p class="card-sub">Principais destaques que impactam o preço do litro, os custos e as vendas do produtor:</p>
-
-        <div class="news-item">
-          <span class="news-tag">💰 Preço ao Produtor (CEPEA)</span>
-          <h4>Custo sob controle define a margem na virada de estação</h4>
-          <p>Com a oscilação do preço pago pelos laticínios e a oferta regional, produtores que mantêm o custo abaixo de 65% do valor de venda garantem melhor rentabilidade.</p>
+      <div id="tips-container">
+        <div class="tip-card" data-cat="saude" style="border-left-color:#16A34A;">
+          <h4>💉 Por que vacinar o rebanho protege sua renda e sua família?</h4>
+          <p>Vacinas como <strong>Brucelose</strong> (obrigatória em fêmeas de 3 a 8 meses), <strong>Raiva</strong>, <strong>Clostridioses</strong> e <strong>Leptospirose</strong> evitam abortos, mortes súbitas e zoonoses graves (como brucelose e tuberculose) transmitidas pelo leite cru informal.</p>
         </div>
-
-        <div class="news-item">
-          <span class="news-tag">🌾 Alimentação & Insumos</span>
-          <h4>Planejamento de volumoso reduz dependência de milho e farelo</h4>
-          <p>A dieta representa a maior fatia do custo do litro. Estocar silagem, capiaçu ou palma no período chuvoso protege o caixa contra altas nos grãos durante a seca.</p>
+        <div class="tip-card" data-cat="saude" style="border-left-color:#0284C7;">
+          <h4>🧪 Teste da Plaquinha (CMT): salve vacas de alta produção</h4>
+          <p>A <strong>mastite subclínica</strong> derruba o leite sem mostrar caroços na caneca. Aplicar o teste da plaquinha (CMT) todo mês identifica a inflamação cedo e impede que vacas produtivas percam tetos.</p>
         </div>
-
-        <div class="news-item">
-          <span class="news-tag">🏛️ Compras Públicas (PAA & PNAE)</span>
-          <h4>PAA Leite e Merenda Escolar (45%) ampliam demanda regional</h4>
-          <p>Programas estaduais e municipais priorizam agricultores familiares com CAF ativo e documentação sanitária regular, oferecendo preços mais estáveis que o mercado comum.</p>
+        <div class="tip-card" data-cat="saude" style="border-left-color:#CA8A04;">
+          <h4>🌾 Alimente a vaca logo após ordenhar (e abandone mitos)</h4>
+          <p>Depois da ordenha, o canal do teto fica aberto por cerca de 30 minutos. Coloque comida no cocho logo após ordenhar para a vaca ficar <strong>em pé</strong> e não deitar na sujeira. Nunca passe urina ou receitas caseiras nos tetos.</p>
         </div>
-
-        <div class="news-item">
-          <span class="news-tag">🪪 Rastreabilidade (MAPA)</span>
-          <h4>Cronograma do CPF do Gado (PNIB) avança rumo à transição</h4>
-          <p>A etapa voluntária de identificação individual começa em 2027, com obrigatoriedade progressiva até 2033. Organizar o rebanho desde já valoriza a propriedade.</p>
+        <div class="tip-card" data-cat="saude" style="border-left-color:#DC2626;">
+          <h4>⏱️ Respeite o Período de Carência dos Medicamentos</h4>
+          <p>Após aplicar antibióticos, vermífugos ou anti-inflamatórios, confira na bula quantos dias o leite precisa ser descartado. Entregar leite com resíduo faz o laticínio rejeitar toda a carga.</p>
         </div>
-
-        <button type="button" class="btn btn-primary no-print" style="padding:11px 12px; font-size:0.88rem;" onclick="openMilkNewsOnline()">
-          🌐 Ver Mais Notícias do Leite Hoje (Online)
-        </button>
+        <div class="tip-card" data-cat="alim">
+          <h4>💧 Água limpa e à vontade gera mais leite</h4>
+          <p>O leite é quase todo feito de água. Uma vaca dando leite precisa beber de 60 a 100 litros de água limpa por dia, perto do cocho e na sombra.</p>
+        </div>
+        <div class="tip-card" data-cat="alim">
+          <h4>🌾 Guarde comida para o tempo de seca</h4>
+          <p>Aproveite o período de chuvas para plantar capiaçu, fazer silagem de milho ou sorgo, ou cultivar palma. Isso evita gastar caro com ração na seca.</p>
+        </div>
+        <div class="tip-card" data-cat="alim">
+          <h4>🧂 Ração na medida certa para cada vaca</h4>
+          <p>Separe as vacas que dão mais leite das que dão menos. Dar mais ração para quem produz mais evita desperdício e diminui o custo por litro.</p>
+        </div>
+        <div class="tip-card" data-cat="queda">
+          <h4>🚨 O leite caiu de repente? Faça o Teste da Caneca</h4>
+          <p>Antes da ordenha, tire os 3 primeiros jatos na caneca de fundo escuro. Se aparecerem caroços, pode ser inflamação no úbere (mastite) — trate logo.</p>
+        </div>
+        <div class="tip-card" data-cat="queda">
+          <h4>🌡️ Calor forte derruba a produção</h4>
+          <p>Quando a vaca passa calor, ela come menos e dá menos leite. Garanta sombra de árvores ou tela no curral e faça a ordenha nos horários mais frescos.</p>
+        </div>
+        <div class="tip-card" data-cat="escoamento">
+          <h4>❄️ Esfriar o leite rápido evita prejuízo</h4>
+          <p>Resfriar o leite a 4 °C em até 2 horas após a ordenha impede o aumento de bactérias, evita que o leite azede e ajuda a conseguir melhor preço no laticínio.</p>
+        </div>
+        <div class="tip-card" data-cat="escoamento">
+          <h4>🚛 Transporte em grupo diminui o frete</h4>
+          <p>Se a fazenda fica longe do laticínio, combinar um tanque comunitário ou transporte junto com vizinhos reduz o custo de entrega.</p>
+        </div>
+        <div class="tip-card" data-cat="clima">
+          <h4>📅 Anote as datas de cria das vacas</h4>
+          <p>Anotar quando a vaca emprenhou e quando vai parir evita ficar muitos meses com vaca sem dar leite. A meta ideal é 1 bezerro por vaca ao ano.</p>
+        </div>
       </div>
 
-            <!-- LOJINHA DO PRODUTOR (PROTÓTIPO — INSUMOS ESSENCIAIS DE QUALIDADE) -->
+      <!-- LOJINHA DO PRODUTOR (PROTÓTIPO — INSUMOS ESSENCIAIS DE QUALIDADE) -->
       <div class="shop-card no-print">
         <div class="card-title" style="color:#92400E;">🛒 Lojinha do Produtor (Insumos para Qualidade do Leite)</div>
         <p style="font-size:0.84rem; color:#78350F;">Itens simples que evitam perda de tetos, mastite e leite rejeitado — fáceis de encontrar online ou com parceiros locais:</p>
@@ -2651,55 +2693,38 @@
         </div>
       </div>
 
-      <div id="tips-container">
-        <div class="tip-card" data-cat="saude" style="border-left-color:#16A34A;">
-          <h4>💉 Por que vacinar o rebanho protege sua renda e sua família?</h4>
-          <p>Vacinas como <strong>Brucelose</strong> (obrigatória em fêmeas de 3 a 8 meses), <strong>Raiva</strong>, <strong>Clostridioses</strong> e <strong>Leptospirose</strong> evitam abortos, mortes súbitas e zoonoses graves (como brucelose e tuberculose) transmitidas pelo leite cru informal.</p>
+      <!-- RESUMO DAS PRINCIPAIS NOTÍCIAS DO MERCADO DE LEITE NO BRASIL -->
+      <div class="news-card">
+        <div class="card-title">📰 Resumo do Mercado de Leite no Brasil</div>
+        <p class="card-sub">Principais destaques que impactam o preço do litro, os custos e as vendas do produtor:</p>
+
+        <div class="news-item">
+          <span class="news-tag">💰 Preço ao Produtor (CEPEA)</span>
+          <h4>Custo sob controle define a margem na virada de estação</h4>
+          <p>Com a oscilação do preço pago pelos laticínios e a oferta regional, produtores que mantêm o custo abaixo de 65% do valor de venda garantem melhor rentabilidade.</p>
         </div>
-        <div class="tip-card" data-cat="saude" style="border-left-color:#0284C7;">
-          <h4>🧪 Teste da Plaquinha (CMT): salve vacas de alta produção</h4>
-          <p>A <strong>mastite subclínica</strong> derruba o leite sem mostrar caroços na caneca. Aplicar o teste da plaquinha (CMT) todo mês identifica a inflamação cedo e impede que vacas produtivas percam tetos.</p>
+
+        <div class="news-item">
+          <span class="news-tag">🌾 Alimentação & Insumos</span>
+          <h4>Planejamento de volumoso reduz dependência de milho e farelo</h4>
+          <p>A dieta representa a maior fatia do custo do litro. Estocar silagem, capiaçu ou palma no período chuvoso protege o caixa contra altas nos grãos durante a seca.</p>
         </div>
-        <div class="tip-card" data-cat="saude" style="border-left-color:#CA8A04;">
-          <h4>🌾 Alimente a vaca logo após ordenhar (e abandone mitos)</h4>
-          <p>Depois da ordenha, o canal do teto fica aberto por cerca de 30 minutos. Coloque comida no cocho logo após ordenhar para a vaca ficar <strong>em pé</strong> e não deitar na sujeira. Nunca passe urina ou receitas caseiras nos tetos.</p>
+
+        <div class="news-item">
+          <span class="news-tag">🏛️ Compras Públicas (PAA & PNAE)</span>
+          <h4>PAA Leite e Merenda Escolar (45%) ampliam demanda regional</h4>
+          <p>Programas estaduais e municipais priorizam agricultores familiares com CAF ativo e documentação sanitária regular, oferecendo preços mais estáveis que o mercado comum.</p>
         </div>
-        <div class="tip-card" data-cat="saude" style="border-left-color:#DC2626;">
-          <h4>⏱️ Respeite o Período de Carência dos Medicamentos</h4>
-          <p>Após aplicar antibióticos, vermífugos ou anti-inflamatórios, confira na bula quantos dias o leite precisa ser descartado. Entregar leite com resíduo faz o laticínio rejeitar toda a carga.</p>
+
+        <div class="news-item">
+          <span class="news-tag">🪪 Rastreabilidade (MAPA)</span>
+          <h4>Cronograma do CPF do Gado (PNIB) avança rumo à transição</h4>
+          <p>A etapa voluntária de identificação individual começa em 2027, com obrigatoriedade progressiva até 2033. Organizar o rebanho desde já valoriza a propriedade.</p>
         </div>
-        <div class="tip-card" data-cat="alim">
-          <h4>💧 Água limpa e à vontade gera mais leite</h4>
-          <p>O leite é quase todo feito de água. Uma vaca dando leite precisa beber de 60 a 100 litros de água limpa por dia, perto do cocho e na sombra.</p>
-        </div>
-        <div class="tip-card" data-cat="alim">
-          <h4>🌾 Guarde comida para o tempo de seca</h4>
-          <p>Aproveite o período de chuvas para plantar capiaçu, fazer silagem de milho ou sorgo, ou cultivar palma. Isso evita gastar caro com ração na seca.</p>
-        </div>
-        <div class="tip-card" data-cat="alim">
-          <h4>🧂 Ração na medida certa para cada vaca</h4>
-          <p>Separe as vacas que dão mais leite das que dão menos. Dar mais ração para quem produz mais evita desperdício e diminui o custo por litro.</p>
-        </div>
-        <div class="tip-card" data-cat="queda">
-          <h4>🚨 O leite caiu de repente? Faça o Teste da Caneca</h4>
-          <p>Antes da ordenha, tire os 3 primeiros jatos na caneca de fundo escuro. Se aparecerem caroços, pode ser inflamação no úbere (mastite) — trate logo.</p>
-        </div>
-        <div class="tip-card" data-cat="queda">
-          <h4>🌡️ Calor forte derruba a produção</h4>
-          <p>Quando a vaca passa calor, ela come menos e dá menos leite. Garanta sombra de árvores ou tela no curral e faça a ordenha nos horários mais frescos.</p>
-        </div>
-        <div class="tip-card" data-cat="escoamento">
-          <h4>❄️ Esfriar o leite rápido evita prejuízo</h4>
-          <p>Resfriar o leite a 4 °C em até 2 horas após a ordenha impede o aumento de bactérias, evita que o leite azede e ajuda a conseguir melhor preço no laticínio.</p>
-        </div>
-        <div class="tip-card" data-cat="escoamento">
-          <h4>🚛 Transporte em grupo diminui o frete</h4>
-          <p>Se a fazenda fica longe do laticínio, combinar um tanque comunitário ou transporte junto com vizinhos reduz o custo de entrega.</p>
-        </div>
-        <div class="tip-card" data-cat="clima">
-          <h4>📅 Anote as datas de cria das vacas</h4>
-          <p>Anotar quando a vaca emprenhou e quando vai parir evita ficar muitos meses com vaca sem dar leite. A meta ideal é 1 bezerro por vaca ao ano.</p>
-        </div>
+
+        <button type="button" class="btn btn-primary no-print" style="padding:11px 12px; font-size:0.88rem;" onclick="openMilkNewsOnline()">
+          🌐 Ver Mais Notícias do Leite Hoje (Online)
+        </button>
       </div>
     </section>
 
@@ -3044,19 +3069,24 @@
         </p>
       </div>
 
-      <!-- CHAVE DE ACESSO PREMIUM -->
+      <!-- CHAVE DE ACESSO PREMIUM (COMPRADOR, GOVERNO E VETERINÁRIO VITALÍCIO) -->
       <div class="lock-box">
-        <h4>🔑 Acesso com Chave Premium</h4>
-        <p>O <strong>Painel Exclusivo de Compradores e Poder Público</strong> (com mapa de produtores, regularização e relatórios) só abre com chave ativa.</p>
+        <h4>🔑 Acesso com Chave Premium / Passe Vitalício</h4>
+        <p>Os <strong>Painéis Exclusivos</strong> (Comprador, Governo e Veterinário RT com vacinas, carência e vistoria de 20 questões) só abrem com chave ativa.</p>
         <div class="input-row">
-          <input type="text" id="premium-key" placeholder="Digite sua chave de acesso" />
+          <input type="text" id="premium-key" placeholder="Digite sua chave (Ex.: LEITE2026, GOV2026 ou VET2026)" />
           <button type="button" class="btn btn-primary" style="width:auto; padding:12px 16px;" onclick="unlockPremium()">Entrar</button>
         </div>
-        <!-- INÍCIO BOTÃO DEMO PREMIUM (REMOVER APÓS O PITCH) -->
-        <div class="demo-bar no-print" style="margin-top:10px; padding-top:8px;">
-          <button type="button" class="btn-demo" onclick="openPremiumDemo()">⚡ Entrar no Painel Premium (Demo Pitch)</button>
+        <!-- INÍCIO BOTÕES DEMO PITCH (REMOVER APÓS O PITCH) -->
+        <div class="demo-bar no-print" style="margin-top:10px; padding-top:10px; flex-direction:column; align-items:stretch; gap:6px;">
+          <div style="font-size:0.74rem; font-weight:800; color:#92400E; text-transform:uppercase;">⚡ Acesso Rápido para Demonstração (Demo Pitch):</div>
+          <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:6px;">
+            <button type="button" class="btn-demo" style="font-weight:800; color:var(--blue-dark); border-color:#93C5FD; background:#EFF6FF;" onclick="openPremiumDemo('comprador')">🏭 Comprador<br /><small style="font-weight:600;">(Demo Pitch)</small></button>
+            <button type="button" class="btn-demo" style="font-weight:800; color:#14532D; border-color:#86EFAC; background:#F0FDF4;" onclick="openPremiumDemo('governo')">🏛️ Governo<br /><small style="font-weight:600;">(Demo Pitch)</small></button>
+            <button type="button" class="btn-demo" style="font-weight:800; color:#075985; border-color:#7DD3FC; background:#E0F2FE;" onclick="openVetDemo()">🩺 Veterinário<br /><small style="font-weight:600;">(Demo Pitch)</small></button>
+          </div>
         </div>
-        <!-- FIM BOTÃO DEMO PREMIUM -->
+        <!-- FIM BOTÕES DEMO PITCH -->
       </div>
 
       <!-- SELETOR: COMPRADOR OU PODER PÚBLICO -->
@@ -3212,85 +3242,16 @@
           </button>
         </div>
 
-        <!-- CALENDÁRIO DE VACINAS DO REBANHO -->
-        <div class="card" style="border-left:5px solid #16A34A;">
-          <div class="card-title">💉 Calendário de Vacinas do Gado Leiteiro</div>
-          <p id="vet-state-hint" class="card-sub">Piauí (ADAPI-PI): Brasil livre de Febre Aftosa sem vacinação — manter declaração cadastral do rebanho em dia.</p>
-
-          <div class="vac-row">
-            <div><label for="vac-bruc">Brucelose (B19 / RB51)</label><small>Fêmeas 3 a 8 meses (Obrigatória / PNCEBT)</small></div>
-            <input type="date" id="vac-bruc" onchange="saveVetData()" />
-          </div>
-          <div class="vac-row">
-            <div><label for="vac-raiva">Raiva dos Herbívoros</label><small>Anual (Obrigatória em áreas de foco)</small></div>
-            <input type="date" id="vac-raiva" onchange="saveVetData()" />
-          </div>
-          <div class="vac-row">
-            <div><label for="vac-clost">Clostridioses</label><small>Anual (Carbúnculo, Tétano, etc.)</small></div>
-            <input type="date" id="vac-clost" onchange="saveVetData()" />
-          </div>
-          <div class="vac-row">
-            <div><label for="vac-lepto">Leptospirose</label><small>Semestral (a cada 6 meses)</small></div>
-            <input type="date" id="vac-lepto" onchange="saveVetData()" />
-          </div>
-          <div class="vac-row">
-            <div><label for="vac-ibr">IBR e BVD (Reprodutivas)</label><small>Anual (pré-monta / inseminação)</small></div>
-            <input type="date" id="vac-ibr" onchange="saveVetData()" />
-          </div>
-          <div class="vac-row">
-            <div><label for="vac-bot">Botulismo</label><small>Anual (áreas de risco / seca)</small></div>
-            <input type="date" id="vac-bot" onchange="saveVetData()" />
-          </div>
-        </div>
-
-        <!-- CONTROLE DE PERÍODO DE CARÊNCIA DE MEDICAMENTOS -->
-        <div class="card" style="border-left:5px solid #DC2626;">
-          <div class="card-title">⏱️ Controle de Período de Carência (Medicamentos)</div>
-          <p class="card-sub">Registre antibióticos, vermífugos ou carrapaticidas aplicados no lote para evitar entrega de leite com resíduos e rejeição pelo laticínio.</p>
-
-          <div class="form-group">
-            <label for="vet-med-nome">Nome do Medicamento / Princípio Ativo</label>
-            <input type="text" id="vet-med-nome" placeholder="Ex.: Oxitetraciclina ou Ivermectina" oninput="updateCarenciaAlert()" />
-          </div>
-
-          <div class="grid-2">
-            <div class="form-group">
-              <label for="vet-med-data">Data da Última Aplicação</label>
-              <input type="date" id="vet-med-data" style="width:100%; padding:11px 12px; border:2px solid var(--gray-border); border-radius:10px;" onchange="updateCarenciaAlert()" />
-            </div>
-            <div class="form-group">
-              <label for="vet-med-dias">Período de Carência na Bula (dias)</label>
-              <input type="number" id="vet-med-dias" inputmode="numeric" placeholder="Ex.: 5" oninput="updateCarenciaAlert()" />
-            </div>
-          </div>
-
-          <div id="vet-carencia-box" class="carencia-alert carencia-livre">
-            ✅ Nenhum medicamento em período de carência registrado.
-          </div>
-        </div>
-
-        <!-- QUESTIONÁRIO DE VISTORIA DO VETERINÁRIO (20 QUESTÕES OBJETIVAS) -->
-        <div class="card" style="border-left:5px solid #0284C7;">
-          <div class="card-title">📋 Vistoria Sanitária do Veterinário (20 Questões)</div>
-          <p class="card-sub">Avaliação técnica prévia (PQFL / IN 76 e 77) para gerar o Índice de Prontidão Sanitária da fazenda:</p>
-
-          <div class="vet-score-banner">
-            <div>
-              <div style="font-size:0.76rem; text-transform:uppercase; color:#BAE6FD; font-weight:800;">Índice de Prontidão Sanitária</div>
-              <div id="vet-score-label" style="font-size:0.86rem; color:#E0F2FE; margin-top:2px;">Preencha as 20 questões abaixo</div>
-            </div>
-            <div id="vet-score-pct" style="font-size:1.8rem; font-weight:900; color:#4ADE80;">0%</div>
-          </div>
-
-          <div id="vet-audit-container"></div>
-
-          <div class="form-group" style="margin-top:14px;">
-            <label for="vet-fazenda-aval">Nome da Fazenda Acompanhada</label>
-            <input type="text" id="vet-fazenda-aval" placeholder="Ex.: Fazenda Carnaúba Leiteira" />
-          </div>
-
-          <button type="button" class="btn btn-primary" onclick="emitVetAval()">
-            🩺 Emitir Parecer Técnico (RT) e Atualizar LeitePass
+        <div class="lock-box" style="background:#F0F9FF; border-color:#0284C7;">
+          <h4 style="color:#075985;">🔒 Ferramentas do Pacote Vitalício do Veterinário (RT)</h4>
+          <p style="color:#0C4A6E; margin-bottom:8px;">
+            Após solicitar o Passe Vitalício acima, você recebe sua <strong>chave de acesso exclusiva</strong> para liberar:<br />
+            • 💉 Calendário de Vacinas do Gado Leiteiro<br />
+            • ⏱️ Controle de Período de Carência de Medicamentos<br />
+            • 📋 Vistoria Sanitária Completa (20 Questões) &amp; Emissão do Check RT no LeitePass
+          </p>
+          <button type="button" class="btn-demo no-print" style="width:100%; font-weight:800; color:#075985; border-color:#7DD3FC;" onclick="openVetDemo()">
+            ⚡ Abrir Painel do Veterinário (Demo Pitch)
           </button>
         </div>
       </div>
@@ -3301,10 +3262,10 @@
     <section id="tab-painel-premium" class="tab-section">
       <button type="button" class="back-home-btn no-print" onclick="goTab('tab-parceiros')">← Sair do Painel Premium</button>
 
-      <div class="dash-header">
-        <span class="premium-tag">👑 Acesso Liberado • Painel Exclusivo</span>
-        <h2 style="font-size:1.3rem; font-weight:900; margin-bottom:4px;">Painel de Compradores e Poder Público</h2>
-        <p style="font-size:0.86rem; color:#DBEAFE;">
+      <div class="dash-header" id="premium-dash-header">
+        <span class="premium-tag" id="premium-dash-tag">👑 Acesso Liberado • Painel Exclusivo</span>
+        <h2 id="premium-dash-title" style="font-size:1.3rem; font-weight:900; margin-bottom:4px;">Painel de Compradores e Poder Público</h2>
+        <p id="premium-dash-sub" style="font-size:0.86rem; color:#DBEAFE;">
           Base filtrada de produtores por proximidade, regularização (CPF do Gado / CAR / CAF) e saúde de custos para compras com menor risco e frete otimizado.
         </p>
       </div>
@@ -3388,7 +3349,7 @@
           <div class="producer-row-top">
             <div>
               <h4>1. Fazenda Carnaúba Leiteira</h4>
-              <div style="font-size:0.82rem; color:var(--gray-dark);">Produtor: Antônio Carlos • Campo Maior - PI</div>
+              <div style="font-size:0.82rem; color:var(--gray-dark);">Produtor: Antônio Carlos • Campo Maior - PI • 📱 (86) 99988-1234</div>
             </div>
             <strong style="color:var(--blue-dark); font-size:0.95rem;">📍 12 km</strong>
           </div>
@@ -3409,6 +3370,7 @@
             </label>
             <button type="button" class="btn-map-sm" onclick="focusMap('Fazenda Carnaúba Leiteira', '64280-000', 'Campo Maior - PI')">🗺️ Ver no Mapa</button>
             <a class="btn-map-sm" href="https://www.google.com/maps/search/?api=1&query=64280-000+Campo+Maior+PI" target="_blank" rel="noopener">📍 Google Maps</a>
+            <button type="button" class="btn-wa-sm" onclick="contactProducerWhatsApp('86999881234', 'Fazenda Carnaúba Leiteira', 'Antônio Carlos')">📲 WhatsApp</button>
           </div>
         </div>
 
@@ -3416,7 +3378,7 @@
           <div class="producer-row-top">
             <div>
               <h4>2. Sítio Riacho Verde</h4>
-              <div style="font-size:0.82rem; color:var(--gray-dark);">Produtora: Maria de Fátima • Altos - PI</div>
+              <div style="font-size:0.82rem; color:var(--gray-dark);">Produtora: Maria de Fátima • Altos - PI • 📱 (86) 99877-2345</div>
             </div>
             <strong style="color:var(--blue-dark); font-size:0.95rem;">📍 19 km</strong>
           </div>
@@ -3437,6 +3399,7 @@
             </label>
             <button type="button" class="btn-map-sm" onclick="focusMap('Sítio Riacho Verde', '64290-000', 'Altos - PI')">🗺️ Ver no Mapa</button>
             <a class="btn-map-sm" href="https://www.google.com/maps/search/?api=1&query=64290-000+Altos+PI" target="_blank" rel="noopener">📍 Google Maps</a>
+            <button type="button" class="btn-wa-sm" onclick="contactProducerWhatsApp('86998772345', 'Sítio Riacho Verde', 'Maria de Fátima')">📲 WhatsApp</button>
           </div>
         </div>
 
@@ -3444,7 +3407,7 @@
           <div class="producer-row-top">
             <div>
               <h4>3. Fazenda Boa Vista</h4>
-              <div style="font-size:0.82rem; color:var(--gray-dark);">Produtor: José Raimundo • José de Freitas - PI</div>
+              <div style="font-size:0.82rem; color:var(--gray-dark);">Produtor: José Raimundo • José de Freitas - PI • 📱 (86) 99766-3456</div>
             </div>
             <strong style="color:var(--blue-dark); font-size:0.95rem;">📍 28 km</strong>
           </div>
@@ -3464,6 +3427,7 @@
             </label>
             <button type="button" class="btn-map-sm" onclick="focusMap('Fazenda Boa Vista', '64110-000', 'José de Freitas - PI')">🗺️ Ver no Mapa</button>
             <a class="btn-map-sm" href="https://www.google.com/maps/search/?api=1&query=64110-000+Jose+de+Freitas+PI" target="_blank" rel="noopener">📍 Google Maps</a>
+            <button type="button" class="btn-wa-sm" onclick="contactProducerWhatsApp('86997663456', 'Fazenda Boa Vista', 'José Raimundo')">📲 WhatsApp</button>
           </div>
         </div>
 
@@ -3471,7 +3435,7 @@
           <div class="producer-row-top">
             <div>
               <h4>4. Sítio Olho d'Água</h4>
-              <div style="font-size:0.82rem; color:var(--gray-dark);">Produtor: Francisco das Chagas • União - PI</div>
+              <div style="font-size:0.82rem; color:var(--gray-dark);">Produtor: Francisco das Chagas • União - PI • 📱 (86) 99655-4567</div>
             </div>
             <strong style="color:var(--blue-dark); font-size:0.95rem;">📍 34 km</strong>
           </div>
@@ -3491,6 +3455,7 @@
             </label>
             <button type="button" class="btn-map-sm" onclick="focusMap('Sítio Olho d\'Água', '64120-000', 'União - PI')">🗺️ Ver no Mapa</button>
             <a class="btn-map-sm" href="https://www.google.com/maps/search/?api=1&query=64120-000+Uniao+PI" target="_blank" rel="noopener">📍 Google Maps</a>
+            <button type="button" class="btn-wa-sm" onclick="contactProducerWhatsApp('86996554567', 'Sítio Olho d\'Água', 'Francisco das Chagas')">📲 WhatsApp</button>
           </div>
         </div>
       </div>
@@ -3529,6 +3494,109 @@
           </button>
         </div>
       </div>
+    </section>
+
+
+    <!-- ABA OCULTA: PAINEL EXCLUSIVO DO VETERINÁRIO RT (PASSE VITALÍCIO — SÓ ABRE COM CHAVE / DEMO PITCH) -->
+    <section id="tab-painel-vet" class="tab-section">
+      <button type="button" class="back-home-btn no-print" onclick="goTab('tab-parceiros')">← Sair do Painel Veterinário</button>
+
+      <div class="dash-header" style="background:linear-gradient(135deg, #06182C 0%, #0369A1 100%); border-color:#38BDF8;">
+        <span class="premium-tag" style="background:#38BDF8; color:#06182C;">🩺 Passe Vitalício Liberado • Veterinário RT</span>
+        <h2 style="font-size:1.3rem; font-weight:900; margin-bottom:4px;">Painel Exclusivo do Médico Veterinário (RT)</h2>
+        <p style="font-size:0.86rem; color:#E0F2FE;">
+          Gestão sanitária prévia da fazenda (PQFL / IN 76 e 77): controle de vacinas, período de carência de medicamentos e vistoria sanitária de 20 questões com emissão do Check RT no LeitePass.
+        </p>
+      </div>
+
+      <div class="card no-print" style="padding:10px 14px;">
+        <div class="demo-bar" style="margin-top:0; padding-top:0; border-top:none;">
+          <button type="button" class="btn-demo" style="font-weight:800; color:#075985; border-color:#7DD3FC;" onclick="loadVetDemoData()">⚡ Preencher Vistoria &amp; Vacinas de Exemplo (Pitch)</button>
+          <button type="button" class="btn-demo" onclick="goTab('tab-leitepass')">🪪 Ver LeitePass</button>
+        </div>
+      </div>
+
+        <!-- CALENDÁRIO DE VACINAS DO REBANHO -->
+        <div class="card" style="border-left:5px solid #16A34A;">
+          <div class="card-title">💉 Calendário de Vacinas do Gado Leiteiro</div>
+          <p id="vet-state-hint" class="card-sub">Piauí (ADAPI-PI): Brasil livre de Febre Aftosa sem vacinação — manter declaração cadastral do rebanho em dia.</p>
+
+          <div class="vac-row">
+            <div><label for="vac-bruc">Brucelose (B19 / RB51)</label><small>Fêmeas 3 a 8 meses (Obrigatória / PNCEBT)</small></div>
+            <input type="date" id="vac-bruc" onchange="saveVetData()" />
+          </div>
+          <div class="vac-row">
+            <div><label for="vac-raiva">Raiva dos Herbívoros</label><small>Anual (Obrigatória em áreas de foco)</small></div>
+            <input type="date" id="vac-raiva" onchange="saveVetData()" />
+          </div>
+          <div class="vac-row">
+            <div><label for="vac-clost">Clostridioses</label><small>Anual (Carbúnculo, Tétano, etc.)</small></div>
+            <input type="date" id="vac-clost" onchange="saveVetData()" />
+          </div>
+          <div class="vac-row">
+            <div><label for="vac-lepto">Leptospirose</label><small>Semestral (a cada 6 meses)</small></div>
+            <input type="date" id="vac-lepto" onchange="saveVetData()" />
+          </div>
+          <div class="vac-row">
+            <div><label for="vac-ibr">IBR e BVD (Reprodutivas)</label><small>Anual (pré-monta / inseminação)</small></div>
+            <input type="date" id="vac-ibr" onchange="saveVetData()" />
+          </div>
+          <div class="vac-row">
+            <div><label for="vac-bot">Botulismo</label><small>Anual (áreas de risco / seca)</small></div>
+            <input type="date" id="vac-bot" onchange="saveVetData()" />
+          </div>
+        </div>
+
+        <!-- CONTROLE DE PERÍODO DE CARÊNCIA DE MEDICAMENTOS -->
+        <div class="card" style="border-left:5px solid #DC2626;">
+          <div class="card-title">⏱️ Controle de Período de Carência (Medicamentos)</div>
+          <p class="card-sub">Registre antibióticos, vermífugos ou carrapaticidas aplicados no lote para evitar entrega de leite com resíduos e rejeição pelo laticínio.</p>
+
+          <div class="form-group">
+            <label for="vet-med-nome">Nome do Medicamento / Princípio Ativo</label>
+            <input type="text" id="vet-med-nome" placeholder="Ex.: Oxitetraciclina ou Ivermectina" oninput="updateCarenciaAlert()" />
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="vet-med-data">Data da Última Aplicação</label>
+              <input type="date" id="vet-med-data" style="width:100%; padding:11px 12px; border:2px solid var(--gray-border); border-radius:10px;" onchange="updateCarenciaAlert()" />
+            </div>
+            <div class="form-group">
+              <label for="vet-med-dias">Período de Carência na Bula (dias)</label>
+              <input type="number" id="vet-med-dias" inputmode="numeric" placeholder="Ex.: 5" oninput="updateCarenciaAlert()" />
+            </div>
+          </div>
+
+          <div id="vet-carencia-box" class="carencia-alert carencia-livre">
+            ✅ Nenhum medicamento em período de carência registrado.
+          </div>
+        </div>
+
+        <!-- QUESTIONÁRIO DE VISTORIA DO VETERINÁRIO (20 QUESTÕES OBJETIVAS) -->
+        <div class="card" style="border-left:5px solid #0284C7;">
+          <div class="card-title">📋 Vistoria Sanitária do Veterinário (20 Questões)</div>
+          <p class="card-sub">Avaliação técnica prévia (PQFL / IN 76 e 77) para gerar o Índice de Prontidão Sanitária da fazenda:</p>
+
+          <div class="vet-score-banner">
+            <div>
+              <div style="font-size:0.76rem; text-transform:uppercase; color:#BAE6FD; font-weight:800;">Índice de Prontidão Sanitária</div>
+              <div id="vet-score-label" style="font-size:0.86rem; color:#E0F2FE; margin-top:2px;">Preencha as 20 questões abaixo</div>
+            </div>
+            <div id="vet-score-pct" style="font-size:1.8rem; font-weight:900; color:#4ADE80;">0%</div>
+          </div>
+
+          <div id="vet-audit-container"></div>
+
+          <div class="form-group" style="margin-top:14px;">
+            <label for="vet-fazenda-aval">Nome da Fazenda Acompanhada</label>
+            <input type="text" id="vet-fazenda-aval" placeholder="Ex.: Fazenda Carnaúba Leiteira" />
+          </div>
+
+          <button type="button" class="btn btn-primary" onclick="emitVetAval()">
+            🩺 Emitir Parecer Técnico (RT) e Atualizar LeitePass
+          </button>
+        </div>
     </section>
 
 
@@ -4264,9 +4332,9 @@
     }
 
     function filterTips(cat, btn) {
-      document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      document.querySelectorAll('#tab-dicas .chip').forEach(c => c.classList.remove('active'));
       btn.classList.add('active');
-      document.querySelectorAll('.tip-card').forEach(card => {
+      document.querySelectorAll('#tips-container .tip-card').forEach(card => {
         card.style.display = (cat === 'todos' || card.dataset.cat === cat) ? 'block' : 'none';
       });
     }
@@ -4304,11 +4372,16 @@
 
     function openVetLinkFromLeitePass() {
       const fazenda = (document.getElementById('p-fazenda').value || '').trim();
-      goTab('tab-parceiros');
-      switchRole('vet');
       const vetFazInput = document.getElementById('vet-fazenda-aval');
       if (vetFazInput && fazenda) vetFazInput.value = fazenda;
-      showToast('🩺 Área do Veterinário aberta para validar o rebanho!');
+      if (vetPassUnlocked) {
+        goTab('tab-painel-vet');
+        showToast('🩺 Painel do Veterinário aberto!');
+      } else {
+        goTab('tab-parceiros');
+        switchRole('vet');
+        showToast('🔒 Insira a chave do Passe Vitalício (ou use Demo Pitch) para acessar a vistoria.');
+      }
     }
 
     function updateLeitePass() {
@@ -4327,7 +4400,8 @@
       // --- SUBPAINEL 1: LEITEPASS (APRESENTAÇÃO DA FAZENDA) ---
       document.getElementById('lp-date').textContent = todayStr;
       document.getElementById('lp-fazenda').textContent = fazenda;
-      document.getElementById('lp-produtor').textContent = `Produtor: ${nome} • ${cidade}`;
+      const whatsLp = (document.getElementById('p-whats').value || '').trim();
+      document.getElementById('lp-produtor').textContent = `Produtor: ${nome} • ${cidade}${whatsLp ? ' • 📱 ' + whatsLp : ''}`;
       document.getElementById('lp-territorio').textContent = `Venda: ${canal} • CEP: ${cep}`;
 
       // Destaque principal: Produção de Leite
@@ -4510,6 +4584,7 @@
       }
       const data = {
         pNome: document.getElementById('p-nome').value,
+        pWhats: document.getElementById('p-whats').value,
         pFazenda: document.getElementById('p-fazenda').value,
         pCidade: document.getElementById('p-cidade').value,
         pCep: document.getElementById('p-cep').value,
@@ -4539,6 +4614,7 @@
         try {
           const d = JSON.parse(raw);
           document.getElementById('p-nome').value = d.pNome || '';
+          document.getElementById('p-whats').value = d.pWhats || '';
           document.getElementById('p-fazenda').value = d.pFazenda || '';
           document.getElementById('p-cidade').value = d.pCidade || '';
           document.getElementById('p-cep').value = d.pCep || '';
@@ -4575,6 +4651,7 @@
     /* INÍCIO FUNÇÕES DEMO (PODEM SER REMOVIDAS APÓS O PITCH) */
     function loadDemoData() {
       document.getElementById('p-nome').value = 'Antônio Carlos Ferreira';
+      document.getElementById('p-whats').value = '(86) 99988-1234';
       document.getElementById('p-fazenda').value = 'Fazenda Carnaúba Leiteira';
       document.getElementById('p-cidade').value = 'Campo Maior - PI';
       document.getElementById('p-cep').value = '64280-000';
@@ -4659,6 +4736,7 @@
         `Autorizo a inclusão dos dados abaixo no Painel de Compradores e Poder Público:\n\n` +
         `• *Fazenda:* ${fazenda}\n` +
         `• *Produtor:* ${nome} (${cidade})\n` +
+        `• *WhatsApp:* ${document.getElementById('p-whats').value || 'Não informado'}\n` +
         `• *Produção:* ${m.litrosDia} L/dia (${m.vacas} vacas dando leite)\n` +
         `• *Custo/Litro:* ${fmtBRL(m.custoLitro)} (${m.pctCusto.toFixed(0)}% da venda)\n` +
         `• *Distância até entrega:* ${dist} km\n` +
@@ -4683,6 +4761,7 @@
       const cidade = document.getElementById('p-cidade').value || 'Piauí';
       const dist = document.getElementById('p-distancia').value || '10';
       const cep = document.getElementById('p-cep').value || '64280-000';
+      const whats = (document.getElementById('p-whats').value || '').trim();
       const vetVal = (document.getElementById('p-vet').value || '').trim();
       const tags = [m.status === 'verde' ? 'saudavel' : '', cpf.pct >= 70 ? 'cpf' : '', 'gov', vetVal ? 'vet' : ''].join(' ');
       const vetBadge = vetVal ? `<span class="ptag ptag-vet">🩺 ${vetVal}</span>` : '';
@@ -4697,7 +4776,7 @@
           <div class="producer-row-top">
             <div>
               <h4>⭐ ${fazenda} <small style="color:var(--green);">(Recém-enviado)</small></h4>
-              <div style="font-size:0.82rem; color:var(--gray-dark);">Produtor: ${nome} • ${cidade}</div>
+              <div style="font-size:0.82rem; color:var(--gray-dark);">Produtor: ${nome} • ${cidade}${whats ? ' • 📱 ' + whats : ''}</div>
             </div>
             <strong style="color:var(--blue-dark); font-size:0.95rem;">📍 ${dist} km</strong>
           </div>
@@ -4717,6 +4796,7 @@
             </label>
             <button type="button" class="btn-map-sm" onclick="focusMap('${fazenda.replace(/'/g, '')}', '${cep}', '${cidade.replace(/'/g, '')}')">🗺️ Ver no Mapa</button>
             <a class="btn-map-sm" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(cep + ' ' + cidade)}" target="_blank" rel="noopener">📍 Google Maps</a>
+            <button type="button" class="btn-wa-sm" onclick="contactProducerWhatsApp('${whats.replace(/'/g, '')}', '${fazenda.replace(/'/g, '')}', '${nome.replace(/'/g, '')}')">📲 WhatsApp</button>
           </div>
         </div>
       `;
@@ -5028,19 +5108,87 @@
       showToast(`✅ Check Veterinário registrado para ${faz}!`);
     }
 
-    function unlockPremium() {
-      const key = (document.getElementById('premium-key').value || '').trim().toUpperCase();
-      if (key === 'LEITE2026' || key === 'PREMIUM') {
-        goTab('tab-painel-premium');
-        showToast('👑 Bem-vindo ao Painel Exclusivo Premium!');
+    let vetPassUnlocked = false;
+
+    function configurePremiumHeader(mode) {
+      const tag = document.getElementById('premium-dash-tag');
+      const title = document.getElementById('premium-dash-title');
+      const sub = document.getElementById('premium-dash-sub');
+      const chips = document.querySelectorAll('#tab-painel-premium .chip');
+
+      if (mode === 'governo') {
+        if (tag) tag.textContent = '🏛️ Acesso Liberado • Painel do Poder Público';
+        if (title) title.textContent = 'Painel do Governo — PAA, PNAE & Defesa Agropecuária';
+        if (sub) sub.textContent = 'Mapeamento de agricultores familiares com CAF ativo, CPF do Gado, prontidão sanitária (RT) e rotas para compras públicas (PAA Leite / Merenda 45%).';
+        if (chips && chips.length >= 4) filterPremium('gov', chips[3]);
       } else {
-        showToast('Chave inválida. Para teste no Pitch, use: LEITE2026');
+        if (tag) tag.textContent = '🏭 Acesso Liberado • Painel do Comprador';
+        if (title) title.textContent = 'Painel do Comprador — Laticínios & Cooperativas';
+        if (sub) sub.textContent = 'Base filtrada de produtores por proximidade, volume diário, custo saudável, aval veterinário e rotas de coleta no Google Maps.';
+        if (chips && chips.length >= 1) filterPremium('todos', chips[0]);
       }
     }
 
-    function openPremiumDemo() {
+    function unlockPremium() {
+      const key = (document.getElementById('premium-key').value || '').trim().toUpperCase();
+      if (key === 'VET2026' || key === 'VETPASS' || key === 'VETERINARIO') {
+        vetPassUnlocked = true;
+        goTab('tab-painel-vet');
+        showToast('🩺 Passe Vitalício de Veterinário liberado!');
+      } else if (key === 'GOV2026' || key === 'GOVERNO') {
+        goTab('tab-painel-premium');
+        configurePremiumHeader('governo');
+        showToast('🏛️ Bem-vindo ao Painel Exclusivo do Poder Público!');
+      } else if (key === 'LEITE2026' || key === 'PREMIUM' || key === 'COMPRADOR') {
+        goTab('tab-painel-premium');
+        configurePremiumHeader('comprador');
+        showToast('🏭 Bem-vindo ao Painel Exclusivo do Comprador!');
+      } else {
+        showToast('Chave inválida. Chaves de teste: LEITE2026, GOV2026 ou VET2026');
+      }
+    }
+
+    function openPremiumDemo(mode) {
       goTab('tab-painel-premium');
-      showToast('⚡ Painel Premium aberto (Modo Demonstração Pitch)');
+      configurePremiumHeader(mode || 'comprador');
+      showToast(mode === 'governo'
+        ? '⚡ Painel do Governo aberto (Demo Pitch)'
+        : '⚡ Painel do Comprador aberto (Demo Pitch)');
+    }
+
+    function openVetDemo() {
+      vetPassUnlocked = true;
+      goTab('tab-painel-vet');
+      showToast('⚡ Painel Vitalício do Veterinário aberto (Demo Pitch)');
+    }
+
+    function loadVetDemoData() {
+      const hoje = new Date();
+      const fmtIso = (d) => d.toISOString().slice(0, 10);
+      const diasAtras = (n) => new Date(hoje.getTime() - n * 86400000);
+
+      document.getElementById('vet-nome').value = 'Dr. Marcos Vinícius';
+      document.getElementById('vet-crmv').value = 'CRMV-PI 2451';
+      document.getElementById('vet-fazenda-aval').value = document.getElementById('p-fazenda').value || 'Fazenda Carnaúba Leiteira';
+      document.getElementById('vac-bruc').value = fmtIso(diasAtras(90));
+      document.getElementById('vac-raiva').value = fmtIso(diasAtras(60));
+      document.getElementById('vac-clost').value = fmtIso(diasAtras(45));
+      document.getElementById('vac-lepto').value = fmtIso(diasAtras(30));
+      document.getElementById('vac-ibr').value = fmtIso(diasAtras(120));
+      document.getElementById('vac-bot').value = fmtIso(diasAtras(60));
+
+      document.getElementById('vet-med-nome').value = 'Oxitetraciclina (Lote 2)';
+      document.getElementById('vet-med-data').value = fmtIso(diasAtras(1));
+      document.getElementById('vet-med-dias').value = '5';
+
+      for (let i = 1; i <= 20; i++) {
+        const el = document.getElementById(`vq-${i}`);
+        if (el) el.value = (i === 7 || i === 19) ? '0.5' : '1';
+      }
+      calcVetScore();
+      updateCarenciaAlert();
+      saveVetData();
+      showToast('⚡ Vistoria, vacinas e alerta de carência preenchidos para o Pitch!');
     }
 
     function filterPremium(tag, btn) {
@@ -5054,6 +5202,21 @@
 
 
     // Mapa interativo por CEP no Painel Premium
+
+    // Contato direto do Comprador/Governo para o WhatsApp do Produtor
+    function contactProducerWhatsApp(phone, farmName, producerName) {
+      let digits = (phone || '').replace(/\D/g, '');
+      if (!digits) {
+        showToast('Este produtor ainda não informou um número de WhatsApp.');
+        return;
+      }
+      if (digits.length === 10 || digits.length === 11) {
+        digits = '55' + digits;
+      }
+      const msg = `Olá ${producerName}! Encontrei a *${farmName}* no Painel Premium do *LeitePass* e gostaria de conversar sobre a compra/parceria de leite.`;
+      window.open(`https://wa.me/${digits}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
     function focusMap(nomeFazenda, cep, cidade) {
       const q = encodeURIComponent(`${cep} ${cidade}`);
       document.getElementById('map-selected-label').innerHTML =
