@@ -997,28 +997,48 @@
     }
     .match-card strong { color: var(--blue-dark); font-size: 0.94rem; }
 
-    nav.bottom-nav {
-      display: flex !important;
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-      scroll-snap-type: x proximity;
+    body {
+      padding-bottom: 126px;
     }
-    nav.bottom-nav::-webkit-scrollbar {
-      display: none;
+    nav.bottom-nav {
+      display: grid !important;
+      grid-template-columns: repeat(5, 1fr) !important;
+      overflow-x: visible !important;
     }
     .nav-btn {
-      flex: 0 0 auto;
-      min-width: 70px;
-      font-size: 0.68rem !important;
-      padding: 8px 6px 10px !important;
+      min-width: 0;
+      width: 100%;
+      font-size: 0.64rem !important;
+      padding: 6px 2px 7px !important;
+      gap: 2px;
       white-space: nowrap;
-      scroll-snap-align: center;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      border-top: 2px solid transparent;
+      border-bottom: 1px solid #F3F4F6;
+    }
+    .nav-btn svg {
+      width: 19px;
+      height: 19px;
+    }
+    .nav-btn.active {
+      border-top: 2px solid var(--blue-light);
     }
     @media (min-width: 720px) {
+      body {
+        padding-bottom: 84px;
+      }
+      nav.bottom-nav {
+        grid-template-columns: repeat(10, 1fr) !important;
+      }
       .nav-btn {
-        flex: 1 0 70px;
+        font-size: 0.68rem !important;
+        padding: 8px 4px 10px !important;
+        border-bottom: none;
+      }
+      .nav-btn svg {
+        width: 21px;
+        height: 21px;
       }
     }
     .dicas-quick-links {
@@ -3871,7 +3891,7 @@
 
   </main>
 
-  <!-- NAVEGAÇÃO INFERIOR (COM ROLAGEM HORIZONTAL SUAVE NO CELULAR) -->
+  <!-- NAVEGAÇÃO INFERIOR (GRADE UNIFORME 5x2 NO CELULAR E 10x1 NO COMPUTADOR) -->
   <nav class="bottom-nav no-print" aria-label="Menu principal">
     <button type="button" class="nav-btn" data-tab="tab-produtor" onclick="goTab('tab-produtor')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg>
@@ -3966,11 +3986,7 @@
       document.getElementById(tabId).classList.add('active');
       document.body.classList.toggle('instaleite-theme', tabId === 'tab-instaleite');
       document.querySelectorAll('.nav-btn').forEach(b => {
-        const isActive = b.dataset.tab === tabId;
-        b.classList.toggle('active', isActive);
-        if (isActive && b.scrollIntoView) {
-          b.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-        }
+        b.classList.toggle('active', b.dataset.tab === tabId);
       });
       if (tabId === 'tab-leitepass') updateLeitePass();
       if (tabId === 'tab-instaleite') renderInstaLeite();
