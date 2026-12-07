@@ -1745,6 +1745,143 @@
     }
     .btn-vet-link:active { background: #0284C7; }
 
+
+    /* CONSERVAÇÃO DO LEITE (GELADEIRA / TANQUE & CRONÔMETRO) */
+    .fridge-timer-box {
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+      margin-top: 12px;
+      border: 2px solid var(--blue-light);
+      background: var(--blue-soft);
+      color: var(--blue-dark);
+    }
+    .fridge-timer-box.ok { background: var(--green-bg); border-color: var(--green); color: #14532D; }
+    .fridge-timer-box.warn { background: var(--yellow-bg); border-color: var(--yellow); color: #713F12; }
+    .fridge-timer-box.danger { background: var(--red-bg); border-color: var(--red); color: #7F1D1D; }
+    .fridge-clock {
+      font-size: 1.7rem;
+      font-weight: 900;
+      margin: 4px 0;
+      letter-spacing: 0.5px;
+    }
+
+    /* LOJINHA DO PRODUTOR (DENTRO DA ABA DICAS) */
+    .shop-card {
+      background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%);
+      border: 2px solid #F59E0B;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .shop-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    @media (max-width: 460px) {
+      .shop-grid { grid-template-columns: 1fr; }
+    }
+    .shop-item {
+      background: var(--white);
+      border: 1.5px solid #FCD34D;
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .shop-item h4 { font-size: 0.94rem; color: var(--blue-dark); margin-bottom: 3px; }
+    .shop-item p { font-size: 0.8rem; color: var(--gray-dark); line-height: 1.3; }
+    .shop-price { font-size: 0.86rem; font-weight: 900; color: #166534; }
+    .shop-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    /* MÓDULO COMPLETO DO VETERINÁRIO (RT) */
+    .vet-legal-note {
+      background: #F0F9FF;
+      border: 1.5px solid #7DD3FC;
+      border-left: 5px solid #0284C7;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.82rem;
+      color: #0C4A6E;
+      margin-bottom: 14px;
+      line-height: 1.4;
+    }
+    .vet-score-banner {
+      background: linear-gradient(135deg, #06182C 0%, #075985 100%);
+      color: var(--white);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .vet-block-title {
+      background: #0369A1;
+      color: var(--white);
+      font-size: 0.86rem;
+      font-weight: 800;
+      padding: 7px 12px;
+      border-radius: 8px;
+      margin: 12px 0 8px;
+    }
+    .vet-q-row {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+    }
+    .vet-q-row label {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--black);
+      margin-bottom: 6px;
+      display: block;
+    }
+    .carencia-alert {
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 10px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      text-align: center;
+    }
+    .carencia-ativo {
+      background: var(--red-bg);
+      border: 2px solid var(--red);
+      color: #7F1D1D;
+    }
+    .carencia-livre {
+      background: var(--green-bg);
+      border: 2px solid var(--green);
+      color: #14532D;
+    }
+    .vac-row {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 8px;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid #E5E7EB;
+    }
+    .vac-row:last-child { border-bottom: none; }
+    .vac-row label { font-size: 0.84rem; font-weight: 800; color: var(--blue-dark); margin: 0; }
+    .vac-row small { display: block; font-size: 0.74rem; color: var(--gray-mid); font-weight: 600; }
+    .vac-row input[type="date"] {
+      padding: 8px 10px;
+      font-size: 0.86rem;
+      border: 2px solid var(--gray-border);
+      border-radius: 8px;
+      width: 100%;
+    }
+
     /* ESTILO DE IMPRESSÃO / PDF NATIVO 100% OFFLINE */
     @media print {
       body {
@@ -2251,6 +2388,44 @@
           </div>
         </div>
 
+        <!-- CONSERVAÇÃO DO LEITE: GELADEIRA / TANQUE & CRONÔMETRO DE VALIDADE -->
+        <div class="card" id="milk-fridge-card">
+          <div class="card-title">❄️ Conservação do Leite (Geladeira / Tanque & Prazo)</div>
+          <p class="card-sub">Informe se você refrigera o leite, a temperatura alcançada e a hora da última ordenha para acompanhar o <strong>cronômetro de prazo</strong> antes de perder a qualidade.</p>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="m-resf-tipo">Onde o leite é guardado?</label>
+              <select id="m-resf-tipo" onchange="updateMilkTimer()">
+                <option value="tanque">Tanque Resfriador (ideal ≤ 4 °C)</option>
+                <option value="geladeira">Geladeira / Freezer Comum (4 °C a 7 °C)</option>
+                <option value="ambiente">Sem refrigeração (Temperatura ambiente)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="m-resf-temp">Temperatura alcançada (°C)</label>
+              <div class="input-row">
+                <input type="number" step="0.5" id="m-resf-temp" inputmode="decimal" value="4" placeholder="Ex.: 4" oninput="updateMilkTimer()" />
+                <button type="button" class="btn-voice" onclick="startVoice('m-resf-temp', true)">🎤</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="m-ordenha-dt">Data e hora da última ordenha armazenada</label>
+            <input type="datetime-local" id="m-ordenha-dt" style="width:100%; padding:12px 14px; font-size:1rem; font-weight:600; border:2px solid var(--gray-border); border-radius:10px;" oninput="updateMilkTimer()" />
+            <div class="quick-btns">
+              <button type="button" class="qbtn" onclick="setLastMilkingNow()">⏱️ Marcar Ordenha Agora</button>
+            </div>
+          </div>
+
+          <div id="fridge-timer-box" class="fridge-timer-box ok">
+            <div id="fridge-temp-status" style="font-size:0.84rem; font-weight:800; text-transform:uppercase;">❄️ Temperatura Ideal (4 °C — Padrão IN 76/77)</div>
+            <div id="fridge-clock" class="fridge-clock">Defina a hora da ordenha</div>
+            <div id="fridge-deadline-msg" style="font-size:0.84rem; font-weight:700;">Toque em "Marcar Ordenha Agora" para iniciar o cronômetro de entrega.</div>
+          </div>
+        </div>
+
         <!-- HISTÓRICO DE MOVIMENTAÇÕES -->
         <div class="card">
           <div class="card-title">📋 Histórico do Rebanho (Salvo Offline)</div>
@@ -2374,6 +2549,7 @@
           <button type="button" class="chip" onclick="filterTips('alim', this)">🌾 Alimentação</button>
           <button type="button" class="chip" onclick="filterTips('queda', this)">📉 Queda do Leite</button>
           <button type="button" class="chip" onclick="filterTips('escoamento', this)">🚛 Entrega do Leite</button>
+          <button type="button" class="chip" onclick="filterTips('saude', this)">💉 Vacinas & Mastite</button>
           <button type="button" class="chip" onclick="filterTips('clima', this)">☀️ Clima e Rebanho</button>
         </div>
       </div>
@@ -2412,7 +2588,86 @@
         </button>
       </div>
 
+            <!-- LOJINHA DO PRODUTOR (PROTÓTIPO — INSUMOS ESSENCIAIS DE QUALIDADE) -->
+      <div class="shop-card no-print">
+        <div class="card-title" style="color:#92400E;">🛒 Lojinha do Produtor (Insumos para Qualidade do Leite)</div>
+        <p style="font-size:0.84rem; color:#78350F;">Itens simples que evitam perda de tetos, mastite e leite rejeitado — fáceis de encontrar online ou com parceiros locais:</p>
+        <div class="shop-grid">
+          <div class="shop-item">
+            <div>
+              <h4>🧪 Kit Plaquinha CMT + Reagente</h4>
+              <p>Detecta <strong>mastite subclínica</strong> (que não aparece a olho nu) antes da vaca perder produção ou tetos.</p>
+            </div>
+            <div>
+              <div class="shop-price">Faixa média: R$ 45 a R$ 85</div>
+              <div class="shop-btns" style="margin-top:6px;">
+                <button type="button" class="btn-map-sm" onclick="openShopSearch('placa teste mastite CMT reagente bovino')">🔎 Ver Online</button>
+                <button type="button" class="btn-map-sm" onclick="consultShopWhatsApp('Kit Plaquinha CMT + Reagente para Mastite')">📲 Pedir</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="shop-item">
+            <div>
+              <h4>🥛 Caneca de Fundo Escuro (Telada)</h4>
+              <p>Obrigatória no manejo diário: permite ver caroços e sinais clínicos nos 3 primeiros jatos antes da ordenha.</p>
+            </div>
+            <div>
+              <div class="shop-price">Faixa média: R$ 20 a R$ 40</div>
+              <div class="shop-btns" style="margin-top:6px;">
+                <button type="button" class="btn-map-sm" onclick="openShopSearch('caneca fundo escuro teste mastite ordenha')">🔎 Ver Online</button>
+                <button type="button" class="btn-map-sm" onclick="consultShopWhatsApp('Caneca de Fundo Escuro para Ordenha')">📲 Pedir</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="shop-item">
+            <div>
+              <h4>🧴 Kit Pré e Pós-Dipping (Higiene)</h4>
+              <p>Desinfeta os tetos antes e sela o canal após a ordenha. Substitui práticas caseiras inadequadas e evita infecção.</p>
+            </div>
+            <div>
+              <div class="shop-price">Faixa média: R$ 60 a R$ 110</div>
+              <div class="shop-btns" style="margin-top:6px;">
+                <button type="button" class="btn-map-sm" onclick="openShopSearch('kit pre e pos dipping ordenha vaca leiteira')">🔎 Ver Online</button>
+                <button type="button" class="btn-map-sm" onclick="consultShopWhatsApp('Kit Pré e Pós-Dipping para Ordenha')">📲 Pedir</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="shop-item">
+            <div>
+              <h4>🌡️ Termômetro para Leite / Geladeira</h4>
+              <p>Confere se o leite atingiu <strong>4 °C em até 2 horas</strong>, garantindo conservação e melhor pagamento.</p>
+            </div>
+            <div>
+              <div class="shop-price">Faixa média: R$ 30 a R$ 65</div>
+              <div class="shop-btns" style="margin-top:6px;">
+                <button type="button" class="btn-map-sm" onclick="openShopSearch('termometro digital espeto leite resfriador')">🔎 Ver Online</button>
+                <button type="button" class="btn-map-sm" onclick="consultShopWhatsApp('Termômetro Digital para Leite e Geladeira')">📲 Pedir</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <div id="tips-container">
+        <div class="tip-card" data-cat="saude" style="border-left-color:#16A34A;">
+          <h4>💉 Por que vacinar o rebanho protege sua renda e sua família?</h4>
+          <p>Vacinas como <strong>Brucelose</strong> (obrigatória em fêmeas de 3 a 8 meses), <strong>Raiva</strong>, <strong>Clostridioses</strong> e <strong>Leptospirose</strong> evitam abortos, mortes súbitas e zoonoses graves (como brucelose e tuberculose) transmitidas pelo leite cru informal.</p>
+        </div>
+        <div class="tip-card" data-cat="saude" style="border-left-color:#0284C7;">
+          <h4>🧪 Teste da Plaquinha (CMT): salve vacas de alta produção</h4>
+          <p>A <strong>mastite subclínica</strong> derruba o leite sem mostrar caroços na caneca. Aplicar o teste da plaquinha (CMT) todo mês identifica a inflamação cedo e impede que vacas produtivas percam tetos.</p>
+        </div>
+        <div class="tip-card" data-cat="saude" style="border-left-color:#CA8A04;">
+          <h4>🌾 Alimente a vaca logo após ordenhar (e abandone mitos)</h4>
+          <p>Depois da ordenha, o canal do teto fica aberto por cerca de 30 minutos. Coloque comida no cocho logo após ordenhar para a vaca ficar <strong>em pé</strong> e não deitar na sujeira. Nunca passe urina ou receitas caseiras nos tetos.</p>
+        </div>
+        <div class="tip-card" data-cat="saude" style="border-left-color:#DC2626;">
+          <h4>⏱️ Respeite o Período de Carência dos Medicamentos</h4>
+          <p>Após aplicar antibióticos, vermífugos ou anti-inflamatórios, confira na bula quantos dias o leite precisa ser descartado. Entregar leite com resíduo faz o laticínio rejeitar toda a carga.</p>
+        </div>
         <div class="tip-card" data-cat="alim">
           <h4>💧 Água limpa e à vontade gera mais leite</h4>
           <p>O leite é quase todo feito de água. Uma vaca dando leite precisa beber de 60 a 100 litros de água limpa por dia, perto do cocho e na sombra.</p>
@@ -2640,15 +2895,19 @@
 
           <!-- ABA / BLOCO DE AVAL DO VETERINÁRIO COM CHECK ONLINE E LINK -->
           <div id="lp-vet-box" class="lp-vet-panel">
-            <div class="lp-stat-label" style="color:#7DD3FC;">🩺 Aval do Médico Veterinário (Sanidade do Rebanho)</div>
+            <div class="lp-stat-label" style="color:#7DD3FC;">🩺 Acompanhamento Técnico Veterinário (RT — Gestão Prévia)</div>
             <div id="lp-vet-text" style="font-weight:800; font-size:0.98rem; margin-top:4px; color:#FFFFFF;">
               Nenhum aval veterinário vinculado ainda.
             </div>
+            <div id="lp-vet-extra" style="font-size:0.84rem; color:#E0F2FE; margin-top:4px;"></div>
             <div id="lp-vet-check-badge" class="lp-vet-check-pill vet-check-none">
               ⚪ Aguardando vistoria e check do veterinário
             </div>
+            <div style="font-size:0.72rem; color:#BAE6FD; margin-top:6px; opacity:0.9;">
+              Nota legal: parecer de gestão sanitária prévia (PQFL / IN 76 e 77); não substitui a fiscalização oficial da ADAPI/AGED, SIM ou VISA.
+            </div>
             <button type="button" class="btn-vet-link no-print" onclick="openVetLinkFromLeitePass()">
-              🔗 Conectar com Veterinário / Emitir Check Saudável →
+              🔗 Abrir Vistoria (20 Questões), Vacinas & Carência →
             </button>
           </div>
         </div>
@@ -2892,43 +3151,60 @@
         </div>
       </div>
 
-      <!-- PAINEL 3: SOU VETERINÁRIO (PASSE PREMIUM VITALÍCIO) -->
+      <!-- PAINEL 3: SOU VETERINÁRIO (RT — GESTÃO SANITÁRIA PRÉVIA & PASSE VITALÍCIO) -->
       <div id="panel-vet" class="role-panel">
         <div class="card">
-          <div class="card-title">🩺 Conexão Veterinário — Passe Vitalício</div>
+          <div class="card-title">🩺 Conexão Veterinário (RT) — Passe Vitalício</div>
           <p class="card-sub">
-            <strong>Pagamento único (Vitalício):</strong> cadastre seu CRMV, escolha o raio de atendimento para ser recomendado aos produtores e emita o <strong>Selo de Aval Saudável</strong> nas fazendas que você acompanha.
+            <strong>Pagamento único (Vitalício):</strong> cadastre seu CRMV, escolha o raio de atendimento para ser recomendado aos produtores e conduza a <strong>gestão sanitária prévia</strong> das fazendas.
           </p>
 
+          <div class="vet-legal-note">
+            <strong>⚖️ Limite Legal e Papel do Veterinário (RT):</strong><br />
+            • <strong>Defesa Agropecuária (ADAPI-PI / AGED-MA):</strong> fiscalização na fazenda, cadastro do rebanho, GTA e inspeção estadual (SIE).<br />
+            • <strong>SIM (Município):</strong> legaliza a venda municipal e programas como o PAA.<br />
+            • <strong>VISA:</strong> atua no varejo/comércio do produto pronto.<br />
+            • <strong>Veterinário RT (LeitePass):</strong> não substitui o órgão fiscalizador, mas prepara a fazenda (PQFL / IN 76 e 77) organizando sanidade, vacinas, carência e documentação antes da fiscalização.
+          </div>
+
           <div class="form-group">
-            <label for="vet-nome">Nome do Médico Veterinário</label>
-            <input type="text" id="vet-nome" placeholder="Ex.: Dr. Marcos Vinícius" />
+            <label for="vet-nome">Nome do Médico Veterinário (RT)</label>
+            <input type="text" id="vet-nome" placeholder="Ex.: Dr. Marcos Vinícius" oninput="saveAll()" />
           </div>
 
           <div class="grid-2">
             <div class="form-group">
               <label for="vet-crmv">Registro Profissional (CRMV)</label>
-              <input type="text" id="vet-crmv" placeholder="Ex.: CRMV-PI 2451" />
+              <input type="text" id="vet-crmv" placeholder="Ex.: CRMV-PI 2451" oninput="saveAll()" />
             </div>
             <div class="form-group">
               <label for="vet-raio">Raio de Recomendação (km)</label>
-              <input type="number" id="vet-raio" placeholder="Ex.: 60" />
+              <input type="number" id="vet-raio" placeholder="Ex.: 60" oninput="saveAll()" />
             </div>
           </div>
 
           <div class="grid-2">
             <div class="form-group">
-              <label for="vet-cidade">Cidade Base / Estado</label>
-              <input type="text" id="vet-cidade" placeholder="Ex.: Campo Maior - PI" />
+              <label for="vet-estado">Estado / Órgão de Referência</label>
+              <select id="vet-estado" onchange="updateVetStateHint()">
+                <option value="PI">Piauí — ADAPI-PI</option>
+                <option value="MA">Maranhão — AGED-MA</option>
+                <option value="OUTRO">Outro Estado (Defesa Agropecuária)</option>
+              </select>
             </div>
             <div class="form-group">
               <label for="vet-esp">Atuação Principal</label>
               <select id="vet-esp">
                 <option value="Clínica e Sanidade Bovina (Leite)">Clínica e Sanidade Bovina (Leite)</option>
-                <option value="Reprodução e Nutrição Leiteira">Reprodução e Nutrição Leiteira</option>
-                <option value="Controle de Mastite e Qualidade do Leite">Controle de Mastite e Qualidade do Leite</option>
+                <option value="Gestão PQFL / IN 76 e 77">Gestão PQFL / IN 76 e 77</option>
+                <option value="Controle de Mastite (CMT) e Qualidade">Controle de Mastite (CMT) e Qualidade</option>
               </select>
             </div>
+          </div>
+
+          <div class="form-group">
+            <label for="vet-cidade">Cidade Base</label>
+            <input type="text" id="vet-cidade" placeholder="Ex.: Campo Maior - PI" />
           </div>
 
           <button type="button" class="btn btn-whatsapp" onclick="submitPartner('Veterinário')">
@@ -2936,15 +3212,85 @@
           </button>
         </div>
 
-        <div class="card" style="border-left:5px solid #0284C7;">
-          <div class="card-title">✅ Emitir Aval de Visita (Registro Saudável)</div>
-          <p class="card-sub">Visitou uma fazenda e acompanha o rebanho? Com a permissão do produtor, registre seu aval para destacar a propriedade no Painel de Compradores e Governo.</p>
+        <!-- CALENDÁRIO DE VACINAS DO REBANHO -->
+        <div class="card" style="border-left:5px solid #16A34A;">
+          <div class="card-title">💉 Calendário de Vacinas do Gado Leiteiro</div>
+          <p id="vet-state-hint" class="card-sub">Piauí (ADAPI-PI): Brasil livre de Febre Aftosa sem vacinação — manter declaração cadastral do rebanho em dia.</p>
+
+          <div class="vac-row">
+            <div><label for="vac-bruc">Brucelose (B19 / RB51)</label><small>Fêmeas 3 a 8 meses (Obrigatória / PNCEBT)</small></div>
+            <input type="date" id="vac-bruc" onchange="saveVetData()" />
+          </div>
+          <div class="vac-row">
+            <div><label for="vac-raiva">Raiva dos Herbívoros</label><small>Anual (Obrigatória em áreas de foco)</small></div>
+            <input type="date" id="vac-raiva" onchange="saveVetData()" />
+          </div>
+          <div class="vac-row">
+            <div><label for="vac-clost">Clostridioses</label><small>Anual (Carbúnculo, Tétano, etc.)</small></div>
+            <input type="date" id="vac-clost" onchange="saveVetData()" />
+          </div>
+          <div class="vac-row">
+            <div><label for="vac-lepto">Leptospirose</label><small>Semestral (a cada 6 meses)</small></div>
+            <input type="date" id="vac-lepto" onchange="saveVetData()" />
+          </div>
+          <div class="vac-row">
+            <div><label for="vac-ibr">IBR e BVD (Reprodutivas)</label><small>Anual (pré-monta / inseminação)</small></div>
+            <input type="date" id="vac-ibr" onchange="saveVetData()" />
+          </div>
+          <div class="vac-row">
+            <div><label for="vac-bot">Botulismo</label><small>Anual (áreas de risco / seca)</small></div>
+            <input type="date" id="vac-bot" onchange="saveVetData()" />
+          </div>
+        </div>
+
+        <!-- CONTROLE DE PERÍODO DE CARÊNCIA DE MEDICAMENTOS -->
+        <div class="card" style="border-left:5px solid #DC2626;">
+          <div class="card-title">⏱️ Controle de Período de Carência (Medicamentos)</div>
+          <p class="card-sub">Registre antibióticos, vermífugos ou carrapaticidas aplicados no lote para evitar entrega de leite com resíduos e rejeição pelo laticínio.</p>
+
           <div class="form-group">
+            <label for="vet-med-nome">Nome do Medicamento / Princípio Ativo</label>
+            <input type="text" id="vet-med-nome" placeholder="Ex.: Oxitetraciclina ou Ivermectina" oninput="updateCarenciaAlert()" />
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="vet-med-data">Data da Última Aplicação</label>
+              <input type="date" id="vet-med-data" style="width:100%; padding:11px 12px; border:2px solid var(--gray-border); border-radius:10px;" onchange="updateCarenciaAlert()" />
+            </div>
+            <div class="form-group">
+              <label for="vet-med-dias">Período de Carência na Bula (dias)</label>
+              <input type="number" id="vet-med-dias" inputmode="numeric" placeholder="Ex.: 5" oninput="updateCarenciaAlert()" />
+            </div>
+          </div>
+
+          <div id="vet-carencia-box" class="carencia-alert carencia-livre">
+            ✅ Nenhum medicamento em período de carência registrado.
+          </div>
+        </div>
+
+        <!-- QUESTIONÁRIO DE VISTORIA DO VETERINÁRIO (20 QUESTÕES OBJETIVAS) -->
+        <div class="card" style="border-left:5px solid #0284C7;">
+          <div class="card-title">📋 Vistoria Sanitária do Veterinário (20 Questões)</div>
+          <p class="card-sub">Avaliação técnica prévia (PQFL / IN 76 e 77) para gerar o Índice de Prontidão Sanitária da fazenda:</p>
+
+          <div class="vet-score-banner">
+            <div>
+              <div style="font-size:0.76rem; text-transform:uppercase; color:#BAE6FD; font-weight:800;">Índice de Prontidão Sanitária</div>
+              <div id="vet-score-label" style="font-size:0.86rem; color:#E0F2FE; margin-top:2px;">Preencha as 20 questões abaixo</div>
+            </div>
+            <div id="vet-score-pct" style="font-size:1.8rem; font-weight:900; color:#4ADE80;">0%</div>
+          </div>
+
+          <div id="vet-audit-container"></div>
+
+          <div class="form-group" style="margin-top:14px;">
             <label for="vet-fazenda-aval">Nome da Fazenda Acompanhada</label>
             <input type="text" id="vet-fazenda-aval" placeholder="Ex.: Fazenda Carnaúba Leiteira" />
           </div>
+
           <button type="button" class="btn btn-primary" onclick="emitVetAval()">
-            🩺 Registrar Aval Saudável na Fazenda
+            🩺 Emitir Parecer Técnico (RT) e Atualizar LeitePass
           </button>
         </div>
       </div>
@@ -4016,6 +4362,15 @@
       const vetInfo = (document.getElementById('p-vet').value || '').trim();
       const vetTextEl = document.getElementById('lp-vet-text');
       const vetBadgeEl = document.getElementById('lp-vet-check-badge');
+      const vetExtraEl = document.getElementById('lp-vet-extra');
+      if (vetExtraEl) {
+        const vScore = calcVetScore();
+        const carSt = getCarenciaStatus();
+        const frInfo = getMilkTimerInfo();
+        const tempTxt = !isNaN(frInfo.temp) ? `${frInfo.temp} °C` : '--';
+        vetExtraEl.innerHTML =
+          `Prontidão Sanitária (20 itens): <strong>${vScore}%</strong> • Refrigeração: <strong>${tempTxt}</strong><br />${carSt.text}`;
+      }
       if (vetInfo) {
         vetTextEl.textContent = vetInfo;
         if (navigator.onLine) {
@@ -4367,6 +4722,289 @@
       `;
     }
 
+
+    // === CONSERVAÇÃO DO LEITE (GELADEIRA / TANQUE & CRONÔMETRO) ===
+    const FRIDGE_KEY = 'leitepass_fridge_v1';
+    function setLastMilkingNow() {
+      const now = new Date();
+      now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+      const isoLocal = now.toISOString().slice(0, 16);
+      document.getElementById('m-ordenha-dt').value = isoLocal;
+      updateMilkTimer();
+      showToast('⏱️ Hora da última ordenha registrada!');
+    }
+
+    function getMilkTimerInfo() {
+      const tipo = document.getElementById('m-resf-tipo') ? document.getElementById('m-resf-tipo').value : 'tanque';
+      const temp = parseFloat(document.getElementById('m-resf-temp') ? document.getElementById('m-resf-temp').value : '4');
+      const dtVal = document.getElementById('m-ordenha-dt') ? document.getElementById('m-ordenha-dt').value : '';
+
+      let maxHours = 48;
+      let tempLabel = '❄️ Temperatura Ideal (≤ 4 °C — Padrão IN 76/77: até 48h)';
+      let state = 'ok';
+
+      if (tipo === 'ambiente' || (!isNaN(temp) && temp > 7)) {
+        maxHours = 2;
+        tempLabel = '🔴 Atenção: Leite sem refrigeração adequada (> 7 °C — entregar em até 2h)';
+        state = 'danger';
+      } else if (tipo === 'geladeira' || (!isNaN(temp) && temp > 4)) {
+        maxHours = 24;
+        tempLabel = '🟡 Refrigeração Intermediária (4,1 °C a 7 °C — prazo máximo ~24h)';
+        state = 'warn';
+      }
+
+      let clockText = 'Defina a hora da ordenha';
+      let deadlineMsg = `Prazo máximo estimado para entrega: ${maxHours}h após a ordenha.`;
+      let expired = false;
+
+      if (dtVal) {
+        const startMs = new Date(dtVal).getTime();
+        const limitMs = startMs + maxHours * 3600 * 1000;
+        const diffMs = limitMs - Date.now();
+        const limitDate = new Date(limitMs);
+        const limitStr = limitDate.toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+
+        if (diffMs <= 0) {
+          expired = true;
+          state = 'danger';
+          clockText = '⚠️ PRAZO VENCIDO';
+          deadlineMsg = `O prazo ideal venceu em ${limitStr}. Avalie a qualidade antes de entregar!`;
+        } else {
+          const hrs = Math.floor(diffMs / 3600000);
+          const mins = Math.floor((diffMs % 3600000) / 60000);
+          clockText = `⏳ Faltam ${hrs}h ${String(mins).padStart(2, '0')}min`;
+          deadlineMsg = `Vender ou entregar até ${limitStr} para não perder o leite.`;
+          if (hrs < 2) state = 'danger';
+          else if (hrs < 6 && state === 'ok') state = 'warn';
+        }
+      }
+      return { tipo, temp, dtVal, maxHours, tempLabel, clockText, deadlineMsg, state, expired };
+    }
+
+    function updateMilkTimer() {
+      const info = getMilkTimerInfo();
+      const box = document.getElementById('fridge-timer-box');
+      if (box) {
+        box.className = `fridge-timer-box ${info.state}`;
+        document.getElementById('fridge-temp-status').textContent = info.tempLabel;
+        document.getElementById('fridge-clock').textContent = info.clockText;
+        document.getElementById('fridge-deadline-msg').textContent = info.deadlineMsg;
+      }
+      localStorage.setItem(FRIDGE_KEY, JSON.stringify({ tipo: info.tipo, temp: info.temp, dtVal: info.dtVal }));
+    }
+
+    function loadMilkTimer() {
+      const raw = localStorage.getItem(FRIDGE_KEY);
+      if (raw) {
+        try {
+          const d = JSON.parse(raw);
+          if (d.tipo) document.getElementById('m-resf-tipo').value = d.tipo;
+          if (d.temp !== undefined && !isNaN(d.temp)) document.getElementById('m-resf-temp').value = d.temp;
+          if (d.dtVal) document.getElementById('m-ordenha-dt').value = d.dtVal;
+        } catch (e) {}
+      }
+      updateMilkTimer();
+    }
+    setInterval(() => {
+      if (document.getElementById('m-ordenha-dt') && document.getElementById('m-ordenha-dt').value) {
+        updateMilkTimer();
+      }
+    }, 30000);
+
+    // === LOJINHA DO PRODUTOR (ABA DICAS) ===
+    function openShopSearch(query) {
+      if (!navigator.onLine) {
+        showToast('Sem internet: conecte-se para ver ofertas online.');
+        return;
+      }
+      window.open(`https://www.google.com/search?tbm=shop&q=${encodeURIComponent(query)}`, '_blank');
+    }
+
+    function consultShopWhatsApp(produto) {
+      const cidade = document.getElementById('p-cidade').value || 'minha região';
+      const msg = `*🛒 LOJINHA LEITEPASS — CONSULTA DE INSUMO*\nOlá! Tenho interesse em adquirir: *${produto}* (região: ${cidade}). Poderia informar preço e disponibilidade?`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    // === MÓDULO VETERINÁRIO (RT): 20 QUESTÕES + VACINAS + PERÍODO DE CARÊNCIA ===
+    const VET_STORAGE_KEY = 'leitepass_vet_audit_v1';
+    const VET_AUDIT_BLOCKS = [
+      {
+        title: 'Bloco 1 — Sanidade, Vacinas e Zoonoses',
+        questions: [
+          '1. Vacinação obrigatória contra Brucelose (fêmeas 3 a 8 meses) está em dia e comprovada?',
+          '2. Exames periódicos de Brucelose e Tuberculose (prevenção de zoonoses) foram realizados?',
+          '3. Vacinação contra Raiva e Clostridioses está atualizada conforme a região?',
+          '4. Vacinas reprodutivas (Leptospirose / IBR / BVD) estão em dia?',
+          '5. O rebanho apresenta ausência de sinais clínicos de doenças infecciosas ou feridas?'
+        ]
+      },
+      {
+        title: 'Bloco 2 — Controle de Mastite e Qualidade do Leite',
+        questions: [
+          '6. Realiza o Teste da Caneca de Fundo Escuro antes de toda ordenha (mastite clínica)?',
+          '7. Aplica o Teste da Plaquinha (CMT) periodicamente para mastite subclínica?',
+          '8. Segue linha higiênica na ordenha (lavagem/secagem de tetos, pré e pós-dipping)?',
+          '9. Já abandonou mitos culturais inadequados (ex.: passar urina nos tetos)?',
+          '10. Fornece alimento logo após a ordenha para manter a vaca em pé até o teto fechar?'
+        ]
+      },
+      {
+        title: 'Bloco 3 — Medicamentos e Período de Carência',
+        questions: [
+          '11. Anota a data e o medicamento aplicado em cada vaca tratada?',
+          '12. O período de carência de antibióticos e vermífugos é respeitado (leite descartado)?',
+          '13. Vacas em tratamento são ordenhadas por último ou separadas do lote principal?',
+          '14. Medicamentos e vacinas ficam armazenados na temperatura correta e dentro da validade?'
+        ]
+      },
+      {
+        title: 'Bloco 4 — Estrutura, Água e Documentação Pré-Fiscalização',
+        questions: [
+          '15. As vacas têm água limpa e fresca à vontade, próxima ao cocho e com sombra?',
+          '16. O leite é resfriado rapidamente (até 4 °C) em tanque próprio ou comunitário?',
+          '17. O curral/sala de ordenha tem limpeza regular e controle básico de moscas?',
+          '18. A fazenda possui cadastro atualizado na Defesa Agropecuária (ADAPI-PI / AGED-MA)?',
+          '19. Caso venda no município/PAA, já iniciou ou possui registro no SIM?',
+          '20. O produtor entende a diferença entre leite informal e legalizado e segue o plano do RT?'
+        ]
+      }
+    ];
+
+    function initVetAudit() {
+      const box = document.getElementById('vet-audit-container');
+      if (!box) return;
+      let qIdx = 0;
+      box.innerHTML = VET_AUDIT_BLOCKS.map(block => {
+        const items = block.questions.map(qText => {
+          qIdx++;
+          return `
+            <div class="vet-q-row">
+              <label for="vq-${qIdx}">${qText}</label>
+              <select id="vq-${qIdx}" onchange="calcVetScore(); saveVetData();">
+                <option value="0">Não / Pendente</option>
+                <option value="0.5">Parcial / Em implantação</option>
+                <option value="1">Sim / Conforme</option>
+              </select>
+            </div>
+          `;
+        }).join('');
+        return `<div class="vet-block-title">${block.title}</div>${items}`;
+      }).join('');
+      loadVetData();
+    }
+
+    function updateVetStateHint() {
+      const uf = document.getElementById('vet-estado').value;
+      const hint = document.getElementById('vet-state-hint');
+      if (!hint) return;
+      if (uf === 'MA') {
+        hint.textContent = 'Maranhão (AGED-MA): status livre de Febre Aftosa sem vacinação — manter atualização cadastral obrigatória na AGED.';
+      } else if (uf === 'PI') {
+        hint.textContent = 'Piauí (ADAPI-PI): Brasil livre de Febre Aftosa sem vacinação — manter declaração cadastral do rebanho em dia na ADAPI.';
+      } else {
+        hint.textContent = 'Verifique o calendário sanitário e a declaração cadastral obrigatória junto ao órgão de Defesa Agropecuária do seu estado.';
+      }
+      saveVetData();
+    }
+
+    function calcVetScore() {
+      let pts = 0;
+      for (let i = 1; i <= 20; i++) {
+        const el = document.getElementById(`vq-${i}`);
+        if (el) pts += parseFloat(el.value) || 0;
+      }
+      const pct = Math.round((pts / 20) * 100);
+      const pctEl = document.getElementById('vet-score-pct');
+      const lblEl = document.getElementById('vet-score-label');
+      if (pctEl) pctEl.textContent = `${pct}%`;
+      if (lblEl) {
+        lblEl.textContent = pct >= 80
+          ? 'Excelente — Fazenda pronta para fiscalização (PQFL / IN 76-77)'
+          : pct >= 50
+            ? 'Em evolução — Ajustar pontos pendentes com o RT'
+            : 'Atenção — Necessita plano de gestão sanitária prévia';
+      }
+      return pct;
+    }
+
+    function getCarenciaStatus() {
+      const med = (document.getElementById('vet-med-nome') ? document.getElementById('vet-med-nome').value : '').trim();
+      const dt = document.getElementById('vet-med-data') ? document.getElementById('vet-med-data').value : '';
+      const dias = parseInt(document.getElementById('vet-med-dias') ? document.getElementById('vet-med-dias').value : '0', 10) || 0;
+
+      if (!med || !dt || dias <= 0) {
+        return { active: false, text: '✅ Nenhum medicamento em período de carência registrado.' };
+      }
+      const start = new Date(dt + 'T12:00:00');
+      const release = new Date(start.getTime() + dias * 86400000);
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const releaseStr = release.toLocaleDateString('pt-BR');
+      if (release > today) {
+        return { active: true, text: `🚫 LEITE EM PERÍODO DE CARÊNCIA (${med}) — Descartar leite até ${releaseStr}!` };
+      }
+      return { active: false, text: `✅ Carência de ${med} encerrada em ${releaseStr} — Leite liberado.` };
+    }
+
+    function updateCarenciaAlert() {
+      const st = getCarenciaStatus();
+      const box = document.getElementById('vet-carencia-box');
+      if (box) {
+        box.className = `carencia-alert ${st.active ? 'carencia-ativo' : 'carencia-livre'}`;
+        box.textContent = st.text;
+      }
+      saveVetData();
+    }
+
+    function saveVetData() {
+      const answers = [];
+      for (let i = 1; i <= 20; i++) {
+        const el = document.getElementById(`vq-${i}`);
+        answers.push(el ? el.value : '0');
+      }
+      const data = {
+        estado: document.getElementById('vet-estado') ? document.getElementById('vet-estado').value : 'PI',
+        vacBruc: document.getElementById('vac-bruc') ? document.getElementById('vac-bruc').value : '',
+        vacRaiva: document.getElementById('vac-raiva') ? document.getElementById('vac-raiva').value : '',
+        vacClost: document.getElementById('vac-clost') ? document.getElementById('vac-clost').value : '',
+        vacLepto: document.getElementById('vac-lepto') ? document.getElementById('vac-lepto').value : '',
+        vacIbr: document.getElementById('vac-ibr') ? document.getElementById('vac-ibr').value : '',
+        vacBot: document.getElementById('vac-bot') ? document.getElementById('vac-bot').value : '',
+        medNome: document.getElementById('vet-med-nome') ? document.getElementById('vet-med-nome').value : '',
+        medData: document.getElementById('vet-med-data') ? document.getElementById('vet-med-data').value : '',
+        medDias: document.getElementById('vet-med-dias') ? document.getElementById('vet-med-dias').value : '',
+        answers
+      };
+      localStorage.setItem(VET_STORAGE_KEY, JSON.stringify(data));
+    }
+
+    function loadVetData() {
+      const raw = localStorage.getItem(VET_STORAGE_KEY);
+      if (raw) {
+        try {
+          const d = JSON.parse(raw);
+          const setV = (id, v) => { const el = document.getElementById(id); if (el && v !== undefined) el.value = v; };
+          setV('vet-estado', d.estado || 'PI');
+          setV('vac-bruc', d.vacBruc || '');
+          setV('vac-raiva', d.vacRaiva || '');
+          setV('vac-clost', d.vacClost || '');
+          setV('vac-lepto', d.vacLepto || '');
+          setV('vac-ibr', d.vacIbr || '');
+          setV('vac-bot', d.vacBot || '');
+          setV('vet-med-nome', d.medNome || '');
+          setV('vet-med-data', d.medData || '');
+          setV('vet-med-dias', d.medDias || '');
+          if (Array.isArray(d.answers)) {
+            d.answers.forEach((val, idx) => setV(`vq-${idx + 1}`, val));
+          }
+        } catch (e) {}
+      }
+      updateVetStateHint();
+      calcVetScore();
+      updateCarenciaAlert();
+    }
+
     // Aba Parceiros (Comprador / Poder Público + Chave Premium)
     function switchRole(role) {
       ['comp', 'gov', 'vet'].forEach(r => {
@@ -4380,7 +5018,8 @@
       const crmv = document.getElementById('vet-crmv').value.trim() || 'CRMV Ativo';
       const faz = document.getElementById('vet-fazenda-aval').value.trim() || document.getElementById('p-fazenda').value || 'Fazenda Acompanhada';
       const hoje = new Date().toLocaleDateString('pt-BR');
-      document.getElementById('p-vet').value = `${vetNome} — ${crmv} (Aval Saudável • Check em ${hoje})`;
+      const vScore = calcVetScore();
+      document.getElementById('p-vet').value = `${vetNome} — ${crmv} (RT • Prontidão ${vScore}% • Check ${hoje})`;
       saveAll();
       updateLeitePass();
       renderMyFarmInPremium();
@@ -4870,6 +5509,8 @@
     updateOnlineStatus();
     loadAll();
     initSurveyForm();
+    initVetAudit();
+    loadMilkTimer();
   </script>
 </body>
 </html>
