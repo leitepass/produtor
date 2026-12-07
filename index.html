@@ -1599,6 +1599,128 @@
     .herd-out { background: #FEF2F2; border-color: #FCA5A5; }
     .herd-out .herd-pill-val { color: #991B1B; }
 
+
+    /* SUBMENU DA ABA LEITEPASS (APRESENTAÇÃO FAZENDA vs RELATÓRIO PRODUTOR) */
+    .lp-mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .lp-mode-btn {
+      background: var(--white);
+      border: 2px solid #BFDBFE;
+      border-radius: 14px;
+      padding: 13px 10px;
+      text-align: center;
+      cursor: pointer;
+      color: var(--blue-dark);
+      font-weight: 900;
+      font-size: 0.88rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      box-shadow: var(--shadow);
+      transition: transform 0.1s, background 0.15s;
+    }
+    .lp-mode-btn span.lpm-ico { font-size: 1.45rem; line-height: 1; }
+    .lp-mode-btn small { font-size: 0.72rem; font-weight: 700; opacity: 0.82; }
+    .lp-mode-btn.active {
+      background: linear-gradient(135deg, #06182C 0%, #104E8B 100%);
+      color: var(--white);
+      border-color: #60A5FA;
+    }
+    .lp-subpanel { display: none; }
+    .lp-subpanel.active { display: block; }
+
+    /* SHEET DO RELATÓRIO DO PRODUTOR */
+    #produtor-report-sheet {
+      background: linear-gradient(155deg, #0A2540 0%, #104E8B 55%, #1E3A8A 100%);
+      color: var(--white);
+      border-radius: 18px;
+      padding: 22px 18px;
+      box-shadow: 0 12px 30px rgba(10, 37, 64, 0.35);
+      border: 2px solid #93C5FD;
+      margin-bottom: 16px;
+    }
+
+    /* DESTAQUE PRODUÇÃO DE LEITE NO LEITEPASS */
+    .lp-hero-prod {
+      background: var(--white);
+      color: var(--black);
+      border-radius: 14px;
+      padding: 18px 16px;
+      margin-bottom: 16px;
+      text-align: center;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+      border: 2px solid #93C5FD;
+    }
+    .lp-hero-prod-number {
+      font-size: 2.6rem;
+      font-weight: 900;
+      color: var(--blue-dark);
+      line-height: 1.08;
+      margin: 4px 0;
+    }
+    .lp-hero-prod-sub {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--blue-mid);
+      margin-top: 4px;
+    }
+
+    /* CARD DE AVAL DO VETERINÁRIO COM CHECK ONLINE */
+    .lp-vet-panel {
+      background: rgba(6, 24, 44, 0.55);
+      border: 2px solid #7DD3FC;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .lp-vet-check-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 900;
+      margin-top: 6px;
+    }
+    .vet-check-online {
+      background: #DCFCE7;
+      color: #14532D;
+      border: 1.5px solid #16A34A;
+    }
+    .vet-check-offline {
+      background: #FEF9C3;
+      color: #713F12;
+      border: 1.5px solid #CA8A04;
+    }
+    .vet-check-none {
+      background: rgba(255,255,255,0.16);
+      color: #E0F2FE;
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+    .btn-vet-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 10px;
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid #7DD3FC;
+      background: rgba(14, 165, 233, 0.25);
+      color: var(--white);
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-vet-link:active { background: #0284C7; }
+
     /* ESTILO DE IMPRESSÃO / PDF NATIVO 100% OFFLINE */
     @media print {
       body {
@@ -1613,12 +1735,14 @@
       main { max-width: 100% !important; padding: 0 !important; }
       .tab-section { display: none !important; }
       .tab-section.active { display: block !important; }
-      #leitepass-sheet {
+      #leitepass-sheet, #produtor-report-sheet {
         box-shadow: none !important;
         margin: 0 !important;
         border-radius: 12px !important;
         page-break-inside: avoid;
       }
+      .lp-subpanel { display: none !important; }
+      .lp-subpanel.active { display: block !important; }
     }
   </style>
 </head>
@@ -2411,106 +2535,192 @@
       </div>
     </section>
 
-    <!-- ABA 6: LEITEPASS — CARTA DE APRESENTAÇÃO / CURRÍCULO DO REBANHO -->
+    <!-- ABA 6: LEITEPASS (APRESENTAÇÃO DA FAZENDA) & RELATÓRIO DO PRODUTOR -->
     <section id="tab-leitepass" class="tab-section">
       <button type="button" class="back-home-btn no-print" onclick="goTab('tab-home')">← Voltar ao Início</button>
-      <div id="leitepass-sheet">
-        <div class="lp-header">
-          <div>
-            <div class="lp-title">🪪 LEITEPASS</div>
-            <div class="lp-sub">Carta de Apresentação da Fazenda e do Rebanho</div>
+
+      <!-- DOIS BOTÕES GRANDES: LEITEPASS (COMPRADOR/GOVERNO) vs RELATÓRIO DO PRODUTOR -->
+      <div class="lp-mode-switch no-print">
+        <button type="button" id="btn-lpm-apresentacao" class="lp-mode-btn active" onclick="switchLeitePassMode('apresentacao')">
+          <span class="lpm-ico">🪪</span>
+          <span>LeitePass da Fazenda</span>
+          <small>Comprador & Governo</small>
+        </button>
+        <button type="button" id="btn-lpm-produtor" class="lp-mode-btn" onclick="switchLeitePassMode('produtor')">
+          <span class="lpm-ico">📊</span>
+          <span>Relatório do Produtor</span>
+          <small>Controle & Custos</small>
+        </button>
+      </div>
+
+      <!-- SUBPAINEL 1: LEITEPASS — APRESENTAÇÃO DA FAZENDA (CURRÍCULO PARA COMPRADOR / GOVERNO) -->
+      <div id="lp-panel-apresentacao" class="lp-subpanel active">
+        <div id="leitepass-sheet">
+          <div class="lp-header">
+            <div>
+              <div class="lp-title">🪪 LEITEPASS</div>
+              <div class="lp-sub">Currículo e Apresentação da Fazenda (Comprador / Governo)</div>
+            </div>
+            <div class="lp-badge-date">
+              Emitido em:<br />
+              <span id="lp-date">--/--/----</span>
+            </div>
           </div>
-          <div class="lp-badge-date">
-            Emitido em:<br />
-            <span id="lp-date">--/--/----</span>
+
+          <div class="lp-producer-box">
+            <div id="lp-fazenda" class="lp-producer-name">Sua Propriedade Leiteira</div>
+            <div id="lp-produtor" class="lp-producer-meta">Produtor: Não informado • Cidade/UF</div>
+            <div id="lp-territorio" class="lp-producer-meta">Venda: -- • CEP: --</div>
+          </div>
+
+          <!-- DESTAQUE PRINCIPAL: PRODUÇÃO DE LEITE -->
+          <div class="lp-hero-prod">
+            <div class="lp-hero-label">🥛 Produção de Leite da Propriedade</div>
+            <div id="lp-hero-litros-dia" class="lp-hero-prod-number">0 L/dia</div>
+            <div id="lp-hero-litros-detalhe" class="lp-hero-prod-sub">
+              0 L/mês • 0 L/ano • Média: 0,0 L/vaca/dia
+            </div>
+            <div id="lp-status-chip-pres" class="lp-status-chip semaforo-verde" style="margin-top:8px;">🟢 PROPRIEDADE ORGANIZADA</div>
+          </div>
+
+          <!-- REBANHO & CONTROLE DO REBANHO -->
+          <div class="lp-stats-grid">
+            <div class="lp-stat">
+              <div class="lp-stat-label">🐄 Rebanho Atual</div>
+              <div id="lp-rebanho" class="lp-stat-val">0 cab. (0 em lactação)</div>
+            </div>
+            <div class="lp-stat">
+              <div class="lp-stat-label">📍 Logística / Entrega</div>
+              <div id="lp-logistica" class="lp-stat-val">0 km • --</div>
+            </div>
+          </div>
+
+          <div class="lp-stat" style="margin-bottom:14px; background:rgba(255,255,255,0.16); border-color:rgba(147,197,253,0.5);">
+            <div class="lp-stat-label">📋 Controle do Rebanho (Relatório para Órgão Estadual / ADAPI)</div>
+            <div id="lp-herd-summary" style="font-weight:800; font-size:0.95rem; margin-top:4px; color:#FFFFFF;">
+              Nascimentos: +0 • Compras: +0 • Vendas: -0 • Mortes: -0
+            </div>
+            <div id="lp-herd-saldo" style="font-size:0.86rem; color:#86EFAC; font-weight:800; margin-top:3px;">
+              Saldo atualizado no pasto: 0 cabeças
+            </div>
+          </div>
+
+          <!-- REGULARIZAÇÃO CPF DO GADO -->
+          <div class="lp-stat" style="margin-bottom:14px; display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <div class="lp-stat-label">✅ Regularização — CPF do Gado (PNIB / CAR / ADAPI)</div>
+              <div id="lp-cpf-status" style="font-weight:800; font-size:1rem;">0 de 10 passos concluídos</div>
+            </div>
+            <div id="lp-cpf-pct" style="font-size:1.5rem; font-weight:900; color:#4ADE80;">0%</div>
+          </div>
+
+          <!-- ABA / BLOCO DE AVAL DO VETERINÁRIO COM CHECK ONLINE E LINK -->
+          <div id="lp-vet-box" class="lp-vet-panel">
+            <div class="lp-stat-label" style="color:#7DD3FC;">🩺 Aval do Médico Veterinário (Sanidade do Rebanho)</div>
+            <div id="lp-vet-text" style="font-weight:800; font-size:0.98rem; margin-top:4px; color:#FFFFFF;">
+              Nenhum aval veterinário vinculado ainda.
+            </div>
+            <div id="lp-vet-check-badge" class="lp-vet-check-pill vet-check-none">
+              ⚪ Aguardando vistoria e check do veterinário
+            </div>
+            <button type="button" class="btn-vet-link no-print" onclick="openVetLinkFromLeitePass()">
+              🔗 Conectar com Veterinário / Emitir Check Saudável →
+            </button>
           </div>
         </div>
 
-        <div class="lp-producer-box">
-          <div id="lp-fazenda" class="lp-producer-name">Sua Propriedade Leiteira</div>
-          <div id="lp-produtor" class="lp-producer-meta">Produtor: Não informado • Cidade/UF</div>
-          <div id="lp-territorio" class="lp-producer-meta">Venda: -- • Tempo: --</div>
-        </div>
-
-        <div class="lp-hero-cost">
-          <div class="lp-hero-label">Custo para Produzir Cada Litro de Leite</div>
-          <div id="lp-custo-litro" class="lp-hero-number">R$ 0,00</div>
-          <div style="font-size:0.98rem; font-weight:800; color:#374151;">
-            Preço de Venda: <span id="lp-preco-venda">R$ 0,00</span>/litro &nbsp;|&nbsp; Sobra: <span id="lp-lucro-litro">R$ 0,00</span>/litro
+        <div class="card no-print">
+          <div class="grid-2">
+            <button type="button" class="btn btn-primary" onclick="window.print()">
+              📄 Salvar PDF do LeitePass
+            </button>
+            <button type="button" class="btn btn-whatsapp" onclick="sendLeitePassWhatsApp()">
+              📲 Enviar LeitePass no WhatsApp
+            </button>
           </div>
-          <div id="lp-status-chip" class="lp-status-chip semaforo-verde">🟢 GESTÃO SAUDÁVEL</div>
-        </div>
-
-        <div class="lp-stats-grid">
-          <div class="lp-stat">
-            <div class="lp-stat-label">Rebanho</div>
-            <div id="lp-rebanho" class="lp-stat-val">0 cab. (0 dando leite)</div>
-          </div>
-          <div class="lp-stat">
-            <div class="lp-stat-label">Produção de Leite</div>
-            <div id="lp-prod" class="lp-stat-val">0 litros/dia</div>
-          </div>
-          <div class="lp-stat">
-            <div class="lp-stat-label">Gasto com Alimentação</div>
-            <div id="lp-alim" class="lp-stat-val">R$ 0/mês</div>
-          </div>
-          <div class="lp-stat">
-            <div class="lp-stat-label">Venda no Mês</div>
-            <div id="lp-receita" class="lp-stat-val">R$ 0/mês</div>
-          </div>
-          <div class="lp-stat">
-            <div class="lp-stat-label">Lucro Livre no Mês</div>
-            <div id="lp-lucro-mes" class="lp-stat-val">R$ 0/mês</div>
-          </div>
-          <div class="lp-stat">
-            <div class="lp-stat-label">Previsão no Ano</div>
-            <div id="lp-proj-ano" class="lp-stat-val">R$ 0/ano</div>
-          </div>
-        </div>
-
-        <div class="lp-stat" style="margin-bottom:14px; display:flex; justify-content:space-between; align-items:center;">
-          <div>
-            <div class="lp-stat-label">Regularização — CPF do Gado</div>
-            <div id="lp-cpf-status" style="font-weight:800; font-size:1rem;">0 de 10 passos concluídos</div>
-          </div>
-          <div id="lp-cpf-pct" style="font-size:1.5rem; font-weight:900; color:#4ADE80;">0%</div>
-        </div>
-
-        <div id="lp-vet-box" class="lp-stat" style="margin-bottom:14px; display:none; border-color:#7DD3FC; background:rgba(14,165,233,0.22);">
-          <div class="lp-stat-label">🩺 Aval Veterinário (Registro Saudável)</div>
-          <div id="lp-vet-text" style="font-weight:800; font-size:0.98rem; margin-top:2px;">Acompanhamento ativo</div>
-        </div>
-
-        <div class="lp-stat" style="margin-bottom:14px; background:rgba(255,255,255,0.16); border-color:rgba(147,197,253,0.5);">
-          <div class="lp-stat-label">🐄 Controle do Rebanho (Relatório para Órgão Estadual / ADAPI)</div>
-          <div id="lp-herd-summary" style="font-weight:800; font-size:0.95rem; margin-top:4px; color:#FFFFFF;">
-            Nascimentos: 0 • Compras: 0 • Vendas: 0 • Mortes: 0
-          </div>
-          <div id="lp-herd-saldo" style="font-size:0.86rem; color:#86EFAC; font-weight:800; margin-top:3px;">
-            Saldo atualizado no pasto: 0 cabeças
-          </div>
-        </div>
-
-        <div class="lp-action-box">
-          <h4>📌 Recomendações para a Fazenda</h4>
-          <ul id="lp-tips-list">
-            <li>Carregando recomendações...</li>
-          </ul>
+          <p style="font-size:0.8rem; color:var(--gray-mid); text-align:center; margin-top:10px;">
+            Documento focado em <strong>produção, rebanho, CPF do Gado e aval veterinário</strong> para compradores e governo.
+          </p>
         </div>
       </div>
 
-      <div class="card no-print">
-        <div class="grid-2">
-          <button type="button" class="btn btn-primary" onclick="window.print()">
-            📄 Gerar PDF do LeitePass
-          </button>
-          <button type="button" class="btn btn-whatsapp" onclick="sendLeitePassWhatsApp()">
-            📲 Enviar LeitePass no WhatsApp
-          </button>
+      <!-- SUBPAINEL 2: RELATÓRIO DO PRODUTOR (CONTROLE INTERNO DE CUSTOS, LUCRO E CAIXA) -->
+      <div id="lp-panel-produtor" class="lp-subpanel">
+        <div id="produtor-report-sheet">
+          <div class="lp-header">
+            <div>
+              <div class="lp-title">📊 RELATÓRIO DO PRODUTOR</div>
+              <div class="lp-sub">Controle Financeiro, Custos e Gestão Interna da Fazenda</div>
+            </div>
+            <div class="lp-badge-date">
+              Emitido em:<br />
+              <span id="rp-date">--/--/----</span>
+            </div>
+          </div>
+
+          <div class="lp-producer-box">
+            <div id="rp-fazenda" class="lp-producer-name">Sua Propriedade Leiteira</div>
+            <div id="rp-produtor" class="lp-producer-meta">Produtor: Não informado • Cidade/UF</div>
+            <div id="rp-territorio" class="lp-producer-meta">Venda: -- • Tempo: --</div>
+          </div>
+
+          <div class="lp-hero-cost">
+            <div class="lp-hero-label">Custo para Produzir Cada Litro de Leite</div>
+            <div id="lp-custo-litro" class="lp-hero-number">R$ 0,00</div>
+            <div style="font-size:0.98rem; font-weight:800; color:#374151;">
+              Preço de Venda: <span id="lp-preco-venda">R$ 0,00</span>/litro &nbsp;|&nbsp; Sobra: <span id="lp-lucro-litro">R$ 0,00</span>/litro
+            </div>
+            <div id="lp-status-chip" class="lp-status-chip semaforo-verde">🟢 GESTÃO SAUDÁVEL</div>
+          </div>
+
+          <div class="lp-stats-grid">
+            <div class="lp-stat">
+              <div class="lp-stat-label">Produção de Leite</div>
+              <div id="lp-prod" class="lp-stat-val">0 litros/dia</div>
+            </div>
+            <div class="lp-stat">
+              <div class="lp-stat-label">Gasto com Alimentação</div>
+              <div id="lp-alim" class="lp-stat-val">R$ 0/mês</div>
+            </div>
+            <div class="lp-stat">
+              <div class="lp-stat-label">Venda no Mês</div>
+              <div id="lp-receita" class="lp-stat-val">R$ 0/mês</div>
+            </div>
+            <div class="lp-stat">
+              <div class="lp-stat-label">Lucro Livre no Mês</div>
+              <div id="lp-lucro-mes" class="lp-stat-val">R$ 0/mês</div>
+            </div>
+            <div class="lp-stat">
+              <div class="lp-stat-label">Previsão no Ano</div>
+              <div id="lp-proj-ano" class="lp-stat-val">R$ 0/ano</div>
+            </div>
+            <div class="lp-stat">
+              <div class="lp-stat-label">Saldo do Rebanho</div>
+              <div id="rp-herd-saldo" class="lp-stat-val">0 cabeças</div>
+            </div>
+          </div>
+
+          <div class="lp-action-box">
+            <h4>📌 Recomendações para a Fazenda</h4>
+            <ul id="lp-tips-list">
+              <li>Carregando recomendações...</li>
+            </ul>
+          </div>
         </div>
-        <p style="font-size:0.8rem; color:var(--gray-mid); text-align:center; margin-top:10px;">
-          Dica: ao tocar em "Gerar PDF", escolha <strong>Salvar como PDF</strong> na tela do seu celular (funciona sem internet).
-        </p>
+
+        <div class="card no-print">
+          <div class="grid-2">
+            <button type="button" class="btn btn-primary" onclick="window.print()">
+              📄 Salvar PDF do Relatório
+            </button>
+            <button type="button" class="btn btn-whatsapp" onclick="sendProducerReportWhatsApp()">
+              📲 Enviar Relatório no WhatsApp
+            </button>
+          </div>
+          <p style="font-size:0.8rem; color:var(--gray-mid); text-align:center; margin-top:10px;">
+            Relatório interno com <strong>custos, margem, lucro livre e recomendações</strong> para controle do produtor.
+          </p>
+        </div>
       </div>
 
       <!-- OPT-IN DO PRODUTOR: QUERO APARECER PARA COMPRADORES -->
@@ -3230,6 +3440,7 @@
         if (aiWarn) aiWarn.style.display = 'block';
         if (aiBtn) aiBtn.disabled = true;
       }
+      if (document.getElementById('lp-vet-check-badge')) updateLeitePass();
     }
     window.addEventListener('online', updateOnlineStatus);
     window.addEventListener('offline', updateOnlineStatus);
@@ -3713,21 +3924,94 @@
       saveAll();
     }
 
+    function switchLeitePassMode(mode) {
+      document.getElementById('btn-lpm-apresentacao').classList.toggle('active', mode === 'apresentacao');
+      document.getElementById('btn-lpm-produtor').classList.toggle('active', mode === 'produtor');
+      document.getElementById('lp-panel-apresentacao').classList.toggle('active', mode === 'apresentacao');
+      document.getElementById('lp-panel-produtor').classList.toggle('active', mode === 'produtor');
+      updateLeitePass();
+    }
+
+    function openVetLinkFromLeitePass() {
+      const fazenda = (document.getElementById('p-fazenda').value || '').trim();
+      goTab('tab-parceiros');
+      switchRole('vet');
+      const vetFazInput = document.getElementById('vet-fazenda-aval');
+      if (vetFazInput && fazenda) vetFazInput.value = fazenda;
+      showToast('🩺 Área do Veterinário aberta para validar o rebanho!');
+    }
+
     function updateLeitePass() {
       const m = getMetrics();
       const cpf = getCPFProgress();
+      const hs = getHerdSummary();
+      const todayStr = new Date().toLocaleDateString('pt-BR');
       const nome = document.getElementById('p-nome').value || 'Produtor(a) não informado(a)';
       const fazenda = document.getElementById('p-fazenda').value || 'Propriedade Leiteira';
       const cidade = document.getElementById('p-cidade').value || 'Cidade/UF';
-      const rebanhoTotal = document.getElementById('p-rebanho').value || m.vacas;
+      const cep = document.getElementById('p-cep').value || 'Não informado';
       const canal = document.getElementById('p-canal').value;
       const clima = document.getElementById('p-clima').value;
       const dist = document.getElementById('p-distancia').value || '0';
 
-      document.getElementById('lp-date').textContent = new Date().toLocaleDateString('pt-BR');
+      // --- SUBPAINEL 1: LEITEPASS (APRESENTAÇÃO DA FAZENDA) ---
+      document.getElementById('lp-date').textContent = todayStr;
       document.getElementById('lp-fazenda').textContent = fazenda;
       document.getElementById('lp-produtor').textContent = `Produtor: ${nome} • ${cidade}`;
-      document.getElementById('lp-territorio').textContent = `Venda: ${canal} (${dist} km) • ${clima}`;
+      document.getElementById('lp-territorio').textContent = `Venda: ${canal} • CEP: ${cep}`;
+
+      // Destaque principal: Produção de Leite
+      document.getElementById('lp-hero-litros-dia').textContent = `${m.litrosDia} Litros/dia`;
+      document.getElementById('lp-hero-litros-detalhe').textContent =
+        `${Math.round(m.litrosMes).toLocaleString('pt-BR')} L/mês • ${Math.round(m.litrosAno).toLocaleString('pt-BR')} L/ano • Média: ${m.mediaVaca.toFixed(1)} L/vaca/dia`;
+
+      const chipPres = document.getElementById('lp-status-chip-pres');
+      chipPres.className = `lp-status-chip semaforo-${m.status}`;
+      chipPres.textContent = m.status === 'verde'
+        ? '🟢 PRODUÇÃO COM GESTÃO SAUDÁVEL'
+        : m.status === 'amarelo'
+          ? '🟡 PRODUÇÃO ATIVA (CUSTO EM ALERTA)'
+          : '🔴 PRODUÇÃO ATIVA (REVISAR CUSTOS)';
+
+      document.getElementById('lp-rebanho').textContent = `${hs.saldoFinal} cab. (${m.vacas} em lactação)`;
+      document.getElementById('lp-logistica').textContent = `${dist} km • ${clima}`;
+
+      const lpHerdSum = document.getElementById('lp-herd-summary');
+      const lpHerdSaldo = document.getElementById('lp-herd-saldo');
+      if (lpHerdSum) {
+        lpHerdSum.textContent = `Nascimentos: +${hs.nasc} • Compras: +${hs.comp} • Vendas: -${hs.vend} • Mortes: -${hs.mort}`;
+      }
+      if (lpHerdSaldo) {
+        lpHerdSaldo.textContent = `Saldo atualizado no pasto: ${hs.saldoFinal} cabeças (Base inicial: ${hs.base})`;
+      }
+
+      document.getElementById('lp-cpf-status').textContent = `${cpf.done} de ${cpf.total} passos concluídos`;
+      document.getElementById('lp-cpf-pct').textContent = `${cpf.pct}%`;
+
+      // Aval do Veterinário + Check Online
+      const vetInfo = (document.getElementById('p-vet').value || '').trim();
+      const vetTextEl = document.getElementById('lp-vet-text');
+      const vetBadgeEl = document.getElementById('lp-vet-check-badge');
+      if (vetInfo) {
+        vetTextEl.textContent = vetInfo;
+        if (navigator.onLine) {
+          vetBadgeEl.className = 'lp-vet-check-pill vet-check-online';
+          vetBadgeEl.textContent = '✅ Check Veterinário Confirmado Online — Rebanho Acompanhado';
+        } else {
+          vetBadgeEl.className = 'lp-vet-check-pill vet-check-offline';
+          vetBadgeEl.textContent = '⏳ Aval salvo no aparelho (conecte-se para confirmar check online)';
+        }
+      } else {
+        vetTextEl.textContent = 'Nenhum aval veterinário vinculado a esta fazenda ainda.';
+        vetBadgeEl.className = 'lp-vet-check-pill vet-check-none';
+        vetBadgeEl.textContent = '⚪ Sem check veterinário — solicite validação abaixo';
+      }
+
+      // --- SUBPAINEL 2: RELATÓRIO DO PRODUTOR (CONTROLE INTERNO) ---
+      document.getElementById('rp-date').textContent = todayStr;
+      document.getElementById('rp-fazenda').textContent = fazenda;
+      document.getElementById('rp-produtor').textContent = `Produtor: ${nome} • ${cidade}`;
+      document.getElementById('rp-territorio').textContent = `Venda: ${canal} (${dist} km) • ${clima}`;
 
       document.getElementById('lp-custo-litro').textContent = fmtBRL(m.custoLitro);
       document.getElementById('lp-preco-venda').textContent = fmtBRL(m.preco);
@@ -3741,33 +4025,13 @@
           ? '🟡 CUSTO EM ALERTA (65% a 80%)'
           : '🔴 CUSTO ALTO (acima de 80%)';
 
-      document.getElementById('lp-rebanho').textContent = `${rebanhoTotal} cab. (${m.vacas} dando leite)`;
       document.getElementById('lp-prod').textContent = `${m.litrosDia} L/dia (${m.mediaVaca.toFixed(1)} L/vaca)`;
       document.getElementById('lp-alim').textContent = `${fmtBRL(m.custoAlim)}/mês`;
       document.getElementById('lp-receita').textContent = `${fmtBRL(m.receitaMes)}/mês`;
       document.getElementById('lp-lucro-mes').textContent = `${fmtBRL(m.lucroMes)}/mês`;
       document.getElementById('lp-proj-ano').textContent = `${fmtBRL(m.projAnoReceita)}/ano`;
-
-      document.getElementById('lp-cpf-status').textContent = `${cpf.done} de ${cpf.total} passos concluídos`;
-      document.getElementById('lp-cpf-pct').textContent = `${cpf.pct}%`;
-      const vetInfo = (document.getElementById('p-vet').value || '').trim();
-      const vetBox = document.getElementById('lp-vet-box');
-      if (vetInfo) {
-        vetBox.style.display = 'block';
-        document.getElementById('lp-vet-text').textContent = vetInfo;
-      } else {
-        vetBox.style.display = 'none';
-      }
-
-      const hs = getHerdSummary();
-      const lpHerdSum = document.getElementById('lp-herd-summary');
-      const lpHerdSaldo = document.getElementById('lp-herd-saldo');
-      if (lpHerdSum) {
-        lpHerdSum.textContent = `Nascimentos: +${hs.nasc} • Compras: +${hs.comp} • Vendas: -${hs.vend} • Mortes: -${hs.mort}`;
-      }
-      if (lpHerdSaldo) {
-        lpHerdSaldo.textContent = `Saldo atualizado no pasto: ${hs.saldoFinal} cabeças (Base: ${hs.base})`;
-      }
+      const rpHerd = document.getElementById('rp-herd-saldo');
+      if (rpHerd) rpHerd.textContent = `${hs.saldoFinal} cabeças`;
 
       const tips = [];
       if (m.status === 'vermelho') {
@@ -3794,39 +4058,68 @@
       document.getElementById('lp-tips-list').innerHTML = tips.map(t => `<li>${t}</li>`).join('');
     }
 
+    // WhatsApp 1: LeitePass — Apresentação da Fazenda (Comprador / Governo)
     function sendLeitePassWhatsApp() {
       updateLeitePass();
       const m = getMetrics();
       const cpf = getCPFProgress();
+      const hs = getHerdSummary();
       const nome = document.getElementById('p-nome').value || 'Não informado';
       const fazenda = document.getElementById('p-fazenda').value || 'Propriedade Leiteira';
       const cidade = document.getElementById('p-cidade').value || 'Cidade/UF';
-      const rebanhoTotal = document.getElementById('p-rebanho').value || m.vacas;
+      const cep = document.getElementById('p-cep').value || 'Não informado';
       const canal = document.getElementById('p-canal').value;
+      const vetInfo = (document.getElementById('p-vet').value || '').trim();
+      const vetLine = vetInfo
+        ? `✅ *Check Veterinário (${navigator.onLine ? 'Online' : 'Salvo'}):* ${vetInfo}`
+        : `⚪ *Aval Veterinário:* Ainda não vinculado`;
 
       const msg =
-        `*🪪 LEITEPASS — CARTA DE APRESENTAÇÃO DA FAZENDA*\n` +
+        `*🪪 LEITEPASS — APRESENTAÇÃO DA FAZENDA (COMPRADOR / GOVERNO)*\n` +
         `*Propriedade:* ${fazenda}\n` +
-        `*Produtor:* ${nome} (${cidade})\n` +
-        `*Venda do leite:* ${canal}\n\n` +
-        `*📊 CUSTO E LUCRO DO LEITE*\n` +
+        `*Produtor:* ${nome} (${cidade} • CEP ${cep})\n` +
+        `*Canal de venda:* ${canal}\n\n` +
+        `*🥛 PRODUÇÃO DE LEITE EM DESTAQUE*\n` +
+        `• *Produção diária:* ${m.litrosDia} litros/dia\n` +
+        `• *Produção mensal:* ${Math.round(m.litrosMes).toLocaleString('pt-BR')} litros/mês\n` +
+        `• *Média por vaca:* ${m.mediaVaca.toFixed(1)} litros/vaca/dia (${m.vacas} em lactação)\n\n` +
+        `*🐄 CONTROLE DO REBANHO (ADAPI / GOVERNO)*\n` +
+        `• Nascimentos: +${hs.nasc} | Compras: +${hs.comp}\n` +
+        `• Vendas: -${hs.vend} | Mortes: -${hs.mort}\n` +
+        `• *Saldo atual no pasto:* ${hs.saldoFinal} cabeças\n\n` +
+        `*✅ Regularização (CPF do Gado):* ${cpf.done}/10 passos (${cpf.pct}%)\n` +
+        `${vetLine}\n\n` +
+        `_Currículo gerado pelo aplicativo LeitePass_`;
+
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    // WhatsApp 2: Relatório Interno do Produtor (Custos & Lucro)
+    function sendProducerReportWhatsApp() {
+      updateLeitePass();
+      const m = getMetrics();
+      const hs = getHerdSummary();
+      const nome = document.getElementById('p-nome').value || 'Não informado';
+      const fazenda = document.getElementById('p-fazenda').value || 'Propriedade Leiteira';
+      const cidade = document.getElementById('p-cidade').value || 'Cidade/UF';
+
+      const msg =
+        `*📊 RELATÓRIO DO PRODUTOR — CONTROLE INTERNO*\n` +
+        `*Propriedade:* ${fazenda} (${cidade})\n` +
+        `*Produtor:* ${nome}\n\n` +
+        `*💰 CUSTOS E RENTABILIDADE*\n` +
         `• *Custo por litro:* ${fmtBRL(m.custoLitro)} (${m.pctCusto.toFixed(0)}% da venda)\n` +
         `• *Preço de venda:* ${fmtBRL(m.preco)}/litro\n` +
         `• *Sobra por litro:* ${fmtBRL(m.lucroLitro)}/litro\n` +
         `• *Situação:* ${m.statusLabel}\n\n` +
-        `*🐄 PRODUÇÃO E PREVISÃO*\n` +
-        `• Rebanho: ${rebanhoTotal} cabeças (${m.vacas} dando leite)\n` +
-        `• Produção: ${m.litrosDia} litros/dia (média ${m.mediaVaca.toFixed(1)} litros/vaca)\n` +
+        `*📈 RESULTADO FINANCEIRO*\n` +
+        `• Produção: ${m.litrosDia} L/dia (${m.vacas} vacas em lactação)\n` +
         `• Gasto com alimentação: ${fmtBRL(m.custoAlim)}/mês\n` +
         `• Venda no mês: ${fmtBRL(m.receitaMes)}\n` +
-        `• Lucro livre no mês: ${fmtBRL(m.lucroMes)}\n` +
-        `• Previsão no ano: ${fmtBRL(m.projAnoReceita)} (${Math.round(m.litrosAno).toLocaleString('pt-BR')} litros/ano)\n\n` +
-        `*🐄 CONTROLE DO REBANHO (ADAPI / GOVERNO)*\n` +
-        `• Nascimentos: +${getHerdSummary().nasc} | Compras: +${getHerdSummary().comp}\n` +
-        `• Vendas: -${getHerdSummary().vend} | Mortes: -${getHerdSummary().mort}\n` +
-        `• *Saldo atual no pasto:* ${getHerdSummary().saldoFinal} cabeças\n\n` +
-        `*✅ Regularização (CPF do Gado):* ${cpf.done}/10 passos (${cpf.pct}%)\n\n` +
-        `_Gerado sem internet pelo aplicativo LeitePass_`;
+        `• *Lucro livre no mês:* ${fmtBRL(m.lucroMes)}\n` +
+        `• Previsão no ano: ${fmtBRL(m.projAnoReceita)}\n` +
+        `• Saldo do rebanho: ${hs.saldoFinal} cabeças\n\n` +
+        `_Controle interno gerado sem internet pelo aplicativo LeitePass_`;
 
       window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
     }
@@ -4062,11 +4355,14 @@
       const vetNome = document.getElementById('vet-nome').value.trim() || 'Médico Veterinário';
       const crmv = document.getElementById('vet-crmv').value.trim() || 'CRMV Ativo';
       const faz = document.getElementById('vet-fazenda-aval').value.trim() || document.getElementById('p-fazenda').value || 'Fazenda Acompanhada';
-      document.getElementById('p-vet').value = `${vetNome} — ${crmv} (Aval Saudável)`;
+      const hoje = new Date().toLocaleDateString('pt-BR');
+      document.getElementById('p-vet').value = `${vetNome} — ${crmv} (Aval Saudável • Check em ${hoje})`;
       saveAll();
       updateLeitePass();
       renderMyFarmInPremium();
-      showToast(`🩺 Aval Saudável registrado para ${faz}!`);
+      goTab('tab-leitepass');
+      switchLeitePassMode('apresentacao');
+      showToast(`✅ Check Veterinário registrado para ${faz}!`);
     }
 
     function unlockPremium() {
