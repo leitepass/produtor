@@ -1400,28 +1400,46 @@
       line-height: 1.35;
     }
 
-    /* BOTÃO INSTALEITE NA TELA INICIAL */
+    /* BOTÃO INSTALEITE NA TELA INICIAL (IDENTIDADE INVERTIDA: AZUL ESCURO + DEGRADÊ AZUL CLARO) */
     .home-tile.instaleite-tile {
-      background: linear-gradient(135deg, #FFFFFF 0%, #EBF5FF 100%);
-      border: 2px solid var(--blue-light);
+      background: linear-gradient(135deg, #06182C 0%, #0A2540 52%, #1E88E5 100%);
+      border: 2px solid #60A5FA;
+      color: var(--white);
       grid-column: 1 / -1;
     }
+    .home-tile.instaleite-tile .home-tile-title { color: var(--white); }
+    .home-tile.instaleite-tile .home-tile-desc { color: #DBEAFE; }
     .instaleite-badge-icon {
       width: 52px;
       height: 52px;
       border-radius: 14px;
       background: var(--white);
-      border: 2px solid var(--blue-dark);
+      border: 2px solid #93C5FD;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      box-shadow: 0 3px 8px rgba(10, 37, 64, 0.14);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+    }
+
+    /* TEMA INVERTIDO DA PÁGINA INSTALEITE (PREDOMINÂNCIA AZUL ESCURO + DEGRADÊ AZUL CLARO) */
+    body.instaleite-theme {
+      background: linear-gradient(175deg, #04111F 0%, #0A2540 42%, #104E8B 78%, #1E88E5 100%);
+      min-height: 100vh;
+    }
+    #tab-instaleite .back-home-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--white);
+      border: 1.5px solid rgba(147, 197, 253, 0.55);
+      backdrop-filter: blur(6px);
+    }
+    #tab-instaleite .back-home-btn:active {
+      background: rgba(30, 136, 229, 0.35);
     }
 
     /* FEED REDE SOCIAL INSTALEITE */
     .insta-header {
-      background: linear-gradient(135deg, #0A2540 0%, #1E88E5 100%);
+      background: linear-gradient(135deg, #06182C 0%, #0D3B66 55%, #1E88E5 100%);
       color: var(--white);
       border-radius: 16px;
       padding: 18px 16px;
@@ -1429,21 +1447,48 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      box-shadow: var(--shadow);
+      border: 1.5px solid rgba(147, 197, 253, 0.5);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
     }
+    #tab-instaleite .card {
+      background: linear-gradient(150deg, rgba(6, 24, 44, 0.92) 0%, rgba(16, 78, 139, 0.85) 100%);
+      border: 1.5px solid rgba(147, 197, 253, 0.4);
+      color: var(--white);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
+    }
+    #tab-instaleite .card-title { color: var(--white); }
+    #tab-instaleite .card-sub { color: #DBEAFE; }
+    #tab-instaleite input[type="text"] {
+      background: rgba(4, 17, 31, 0.72);
+      border-color: #60A5FA;
+      color: var(--white);
+    }
+    #tab-instaleite input[type="text"]::placeholder { color: #93C5FD; }
+    #tab-instaleite .btn-voice {
+      background: rgba(30, 136, 229, 0.25);
+      border-color: #93C5FD;
+      color: var(--white);
+    }
+    #tab-instaleite .btn-primary {
+      background: linear-gradient(135deg, #1E88E5 0%, #38BDF8 100%);
+      color: #06182C;
+      box-shadow: 0 4px 14px rgba(30, 136, 229, 0.4);
+    }
+
     .insta-post {
-      background: var(--white);
-      border: 1px solid #E5E7EB;
-      border-left: 5px solid var(--blue-light);
+      background: linear-gradient(155deg, #06182C 0%, #0D3B66 62%, #1967B2 100%);
+      border: 1.5px solid rgba(147, 197, 253, 0.38);
+      border-left: 5px solid #38BDF8;
       border-radius: 14px;
       padding: 14px 16px;
       margin-bottom: 12px;
-      box-shadow: var(--shadow);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+      color: var(--white);
     }
     .insta-post.my-post {
-      border-left-color: var(--green);
-      background: #F0FDF4;
-      border-color: #86EFAC;
+      background: linear-gradient(150deg, #071E36 0%, #104E8B 55%, #1E88E5 100%);
+      border-color: #93C5FD;
+      border-left-color: #4ADE80;
     }
     .insta-post-head {
       display: flex;
@@ -1455,16 +1500,16 @@
     .insta-farm-name {
       font-size: 1rem;
       font-weight: 900;
-      color: var(--blue-dark);
+      color: var(--white);
     }
     .insta-meta {
       font-size: 0.76rem;
-      color: var(--gray-mid);
+      color: #BFDBFE;
       font-weight: 700;
     }
     .insta-quote {
       font-size: 0.96rem;
-      color: var(--black);
+      color: #F8FAFC;
       line-height: 1.45;
       font-weight: 600;
       margin-bottom: 10px;
@@ -1475,12 +1520,12 @@
       justify-content: space-between;
       gap: 8px;
       padding-top: 8px;
-      border-top: 1px solid rgba(0,0,0,0.06);
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
     }
     .insta-like-btn {
-      background: var(--blue-soft);
-      border: 1px solid #BFDBFE;
-      color: var(--blue-dark);
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(147, 197, 253, 0.5);
+      color: var(--white);
       border-radius: 999px;
       padding: 5px 12px;
       font-size: 0.8rem;
@@ -1488,9 +1533,17 @@
       cursor: pointer;
     }
     .insta-like-btn.liked {
-      background: var(--green-bg);
-      border-color: var(--green);
-      color: #166534;
+      background: rgba(22, 163, 74, 0.35);
+      border-color: #4ADE80;
+      color: #DCFCE7;
+    }
+    #tab-instaleite .btn-map-sm {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(147, 197, 253, 0.5);
+      color: var(--white);
+    }
+    #tab-instaleite .btn-map-sm:active {
+      background: #1E88E5;
     }
 
     /* ESTILO DE IMPRESSÃO / PDF NATIVO 100% OFFLINE */
@@ -2978,6 +3031,7 @@
     function goTab(tabId) {
       document.querySelectorAll('.tab-section').forEach(s => s.classList.remove('active'));
       document.getElementById(tabId).classList.add('active');
+      document.body.classList.toggle('instaleite-theme', tabId === 'tab-instaleite');
       document.querySelectorAll('.nav-btn').forEach(b => {
         b.classList.toggle('active', b.dataset.tab === tabId);
       });
@@ -3335,7 +3389,7 @@
         htmlPosts += `
           <div class="insta-post my-post">
             <div class="insta-post-head">
-              <span class="insta-farm-name">⭐ ${myFarm} <small style="color:var(--green);">(Sua Fazenda)</small></span>
+              <span class="insta-farm-name">⭐ ${myFarm} <small style="color:#86EFAC;">(Sua Fazenda)</small></span>
               <span class="insta-meta">${myCity} • Agora</span>
             </div>
             <div class="insta-quote">"${myPhrase}"</div>
@@ -3347,7 +3401,7 @@
         `;
       } else {
         htmlPosts += `
-          <div class="card" style="text-align:center; border-style:dashed; color:var(--gray-dark); font-size:0.88rem;">
+          <div class="card" style="text-align:center; border-style:dashed; color:#DBEAFE; font-size:0.88rem;">
             Sua fazenda ainda não publicou uma frase. Escreva acima ou no seu perfil para aparecer aqui no topo!
           </div>
         `;
