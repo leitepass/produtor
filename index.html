@@ -1546,6 +1546,59 @@
       background: #1E88E5;
     }
 
+
+    /* SUBMENU DA ABA CALCULAR (CALCULADORA DO LEITE + CONTROLE DO REBANHO) */
+    .calc-mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .calc-mode-btn {
+      background: var(--white);
+      border: 2px solid #BFDBFE;
+      border-radius: 14px;
+      padding: 14px 10px;
+      text-align: center;
+      cursor: pointer;
+      color: var(--blue-dark);
+      font-weight: 900;
+      font-size: 0.95rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      box-shadow: var(--shadow);
+      transition: transform 0.1s, background 0.15s;
+    }
+    .calc-mode-btn span.cm-ico { font-size: 1.55rem; line-height: 1; }
+    .calc-mode-btn.active {
+      background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue-mid) 100%);
+      color: var(--white);
+      border-color: var(--blue-light);
+    }
+    .calc-subpanel { display: none; }
+    .calc-subpanel.active { display: block; }
+
+    .herd-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .herd-pill {
+      border-radius: 12px;
+      padding: 10px 12px;
+      border: 1px solid #D1D5DB;
+      background: #F8FAFC;
+    }
+    .herd-pill-lbl { font-size: 0.74rem; font-weight: 800; text-transform: uppercase; color: var(--gray-dark); }
+    .herd-pill-val { font-size: 1.25rem; font-weight: 900; color: var(--blue-dark); margin-top: 2px; }
+    .herd-in { background: #F0FDF4; border-color: #86EFAC; }
+    .herd-in .herd-pill-val { color: #166534; }
+    .herd-out { background: #FEF2F2; border-color: #FCA5A5; }
+    .herd-out .herd-pill-val { color: #991B1B; }
+
     /* ESTILO DE IMPRESSÃO / PDF NATIVO 100% OFFLINE */
     @media print {
       body {
@@ -1814,9 +1867,24 @@
       </div>
     </section>
 
-    <!-- ABA 2: CALCULADORA DE PRODUÇÃO, CUSTOS, RENTABILIDADE E METAS -->
+    <!-- ABA 2: CALCULADORA DE PRODUÇÃO, CUSTOS, RENTABILIDADE E CONTROLE DO REBANHO -->
     <section id="tab-calc" class="tab-section">
       <button type="button" class="back-home-btn no-print" onclick="goTab('tab-home')">← Voltar ao Início</button>
+
+      <!-- DOIS BOTÕES GRANDES: CALCULADORA DO LEITE E CONTROLE DO REBANHO -->
+      <div class="calc-mode-switch no-print">
+        <button type="button" id="btn-cm-leite" class="calc-mode-btn active" onclick="switchCalcMode('leite')">
+          <span class="cm-ico">🧮</span>
+          <span>Calculadora do Leite</span>
+        </button>
+        <button type="button" id="btn-cm-rebanho" class="calc-mode-btn" onclick="switchCalcMode('rebanho')">
+          <span class="cm-ico">🐄</span>
+          <span>Controle do Rebanho</span>
+        </button>
+      </div>
+
+      <!-- SUBPAINEL 1: CALCULADORA DO LEITE -->
+      <div id="calc-panel-leite" class="calc-subpanel active">
       <div class="card">
         <div class="card-title">🧮 Calculadora do Leite</div>
         <p class="card-sub">Use o microfone (com internet) ou os botões rápidos e o teclado grande (sem internet) para fazer as contas.</p>
@@ -1959,6 +2027,92 @@
           <div class="kpi-card" style="background:#F0FDF4; border-color:#86EFAC;">
             <div class="kpi-label">Ganho Extra no Ano</div>
             <div id="out-meta-ano" class="kpi-val" style="color:#166534;">+ R$ 0,00</div>
+          </div>
+        </div>
+      </div>
+      </div> <!-- FIM SUBPAINEL CALCULADORA DO LEITE -->
+
+      <!-- SUBPAINEL 2: CONTROLE DO REBANHO (NASCIMENTOS, MORTES, COMPRAS E VENDAS) -->
+      <div id="calc-panel-rebanho" class="calc-subpanel">
+        <div class="card">
+          <div class="card-title">🐄 Controle do Rebanho (ADAPI / CPF do Gado)</div>
+          <p class="card-sub">Registre nascimentos, mortes, compras e vendas de cabeças de gado. O saldo atualizado vai direto para o seu <strong>LeitePass</strong> para facilitar a declaração ao órgão do estado.</p>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="h-tipo">Movimentação</label>
+              <select id="h-tipo">
+                <option value="nascimento">🟢 Nascimento (+ cabeças)</option>
+                <option value="compra">🟢 Compra (+ cabeças)</option>
+                <option value="venda">🔴 Venda (- cabeças)</option>
+                <option value="morte">🔴 Morte (- cabeças)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="h-qtd">Quantidade de Cabeças</label>
+              <div class="input-row">
+                <input type="number" id="h-qtd" inputmode="numeric" value="1" min="1" />
+                <button type="button" class="btn-voice" onclick="startVoice('h-qtd', true)">🎤</button>
+              </div>
+              <div class="quick-btns">
+                <button type="button" class="qbtn" onclick="stepVal('h-qtd', 1)">+1</button>
+                <button type="button" class="qbtn" onclick="stepVal('h-qtd', 5)">+5</button>
+                <button type="button" class="qbtn" onclick="openNumpad('h-qtd', 'Quantidade de Cabeças')">🔢</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="h-obs">Observação (opcional: sexo, lote, GTA)</label>
+            <div class="input-row">
+              <input type="text" id="h-obs" placeholder="Ex.: Bezerra fêmea ou Lote GTA 4521" />
+              <button type="button" class="btn-voice" onclick="startVoice('h-obs', false)">🎤</button>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-primary" onclick="addHerdEvent()">
+            + Salvar Movimentação do Rebanho
+          </button>
+        </div>
+
+        <!-- RESUMO DO REBANHO -->
+        <div class="card">
+          <div class="card-title">📊 Saldo Atual do Rebanho</div>
+          <div class="herd-summary-grid">
+            <div class="herd-pill herd-in">
+              <div class="herd-pill-lbl">🐣 Nascimentos</div>
+              <div id="h-sum-nasc" class="herd-pill-val">+ 0</div>
+            </div>
+            <div class="herd-pill herd-in">
+              <div class="herd-pill-lbl">🛒 Compras</div>
+              <div id="h-sum-comp" class="herd-pill-val">+ 0</div>
+            </div>
+            <div class="herd-pill herd-out">
+              <div class="herd-pill-lbl">💰 Vendas</div>
+              <div id="h-sum-vend" class="herd-pill-val">- 0</div>
+            </div>
+            <div class="herd-pill herd-out">
+              <div class="herd-pill-lbl">⚠️ Mortes</div>
+              <div id="h-sum-mort" class="herd-pill-val">- 0</div>
+            </div>
+          </div>
+          <div class="kpi-card" style="background:var(--blue-dark); color:var(--white); border-color:var(--blue-light); text-align:center;">
+            <div class="kpi-label" style="color:#DBEAFE;">Saldo Calculado no Pasto (Base + Movimentações)</div>
+            <div id="h-saldo-final" class="kpi-val" style="color:#4ADE80; font-size:1.6rem;">0 cabeças</div>
+            <div id="h-saldo-base-info" class="kpi-sub" style="color:#E0F2FE;">Base informada no perfil: 0 cabeças</div>
+          </div>
+        </div>
+
+        <!-- HISTÓRICO DE MOVIMENTAÇÕES -->
+        <div class="card">
+          <div class="card-title">📋 Histórico do Rebanho (Salvo Offline)</div>
+          <ul id="herd-list" class="tx-list">
+            <li style="color:var(--gray-mid); font-size:0.9rem; padding:8px 0;">Nenhuma movimentação registrada ainda.</li>
+          </ul>
+          <div style="margin-top:12px;">
+            <button type="button" class="btn btn-primary" onclick="goTab('tab-leitepass')">
+              🪪 Ver Relatório Completo no LeitePass →
+            </button>
           </div>
         </div>
       </div>
@@ -2325,6 +2479,16 @@
         <div id="lp-vet-box" class="lp-stat" style="margin-bottom:14px; display:none; border-color:#7DD3FC; background:rgba(14,165,233,0.22);">
           <div class="lp-stat-label">🩺 Aval Veterinário (Registro Saudável)</div>
           <div id="lp-vet-text" style="font-weight:800; font-size:0.98rem; margin-top:2px;">Acompanhamento ativo</div>
+        </div>
+
+        <div class="lp-stat" style="margin-bottom:14px; background:rgba(255,255,255,0.16); border-color:rgba(147,197,253,0.5);">
+          <div class="lp-stat-label">🐄 Controle do Rebanho (Relatório para Órgão Estadual / ADAPI)</div>
+          <div id="lp-herd-summary" style="font-weight:800; font-size:0.95rem; margin-top:4px; color:#FFFFFF;">
+            Nascimentos: 0 • Compras: 0 • Vendas: 0 • Mortes: 0
+          </div>
+          <div id="lp-herd-saldo" style="font-size:0.86rem; color:#86EFAC; font-weight:800; margin-top:3px;">
+            Saldo atualizado no pasto: 0 cabeças
+          </div>
         </div>
 
         <div class="lp-action-box">
@@ -3013,6 +3177,7 @@
   <script>
     const STORAGE_KEY = 'leitepass_data_v1';
     let transactions = [];
+    let herdEvents = [];
     let activeNumpadTarget = null;
     let numpadBuffer = '';
 
@@ -3224,6 +3389,95 @@
       document.getElementById('out-meta-ano').textContent = `+ ${fmtBRL(m.ganhoExtraAno)}`;
 
       saveAll();
+    }
+
+
+    // Submenu da aba Calcular (Calculadora do Leite / Controle do Rebanho)
+    function switchCalcMode(mode) {
+      document.getElementById('btn-cm-leite').classList.toggle('active', mode === 'leite');
+      document.getElementById('btn-cm-rebanho').classList.toggle('active', mode === 'rebanho');
+      document.getElementById('calc-panel-leite').classList.toggle('active', mode === 'leite');
+      document.getElementById('calc-panel-rebanho').classList.toggle('active', mode === 'rebanho');
+      if (mode === 'rebanho') renderHerdEvents();
+    }
+
+    function getHerdSummary() {
+      const base = Math.max(0, parseInt(document.getElementById('p-rebanho').value, 10) || parseInt(document.getElementById('c-vacas').value, 10) || 0);
+      let nasc = 0, comp = 0, vend = 0, mort = 0;
+      herdEvents.forEach(e => {
+        const q = parseInt(e.qtd, 10) || 0;
+        if (e.tipo === 'nascimento') nasc += q;
+        else if (e.tipo === 'compra') comp += q;
+        else if (e.tipo === 'venda') vend += q;
+        else if (e.tipo === 'morte') mort += q;
+      });
+      const saldoFinal = Math.max(0, base + nasc + comp - vend - mort);
+      return { base, nasc, comp, vend, mort, saldoFinal };
+    }
+
+    function addHerdEvent() {
+      const tipo = document.getElementById('h-tipo').value;
+      const qtd = parseInt(document.getElementById('h-qtd').value, 10);
+      const obs = (document.getElementById('h-obs').value || '').trim();
+      if (!qtd || qtd <= 0) {
+        showToast('Informe uma quantidade maior que zero.');
+        return;
+      }
+      herdEvents.unshift({
+        id: Date.now(),
+        tipo,
+        qtd,
+        obs,
+        data: new Date().toLocaleDateString('pt-BR')
+      });
+      document.getElementById('h-qtd').value = '1';
+      document.getElementById('h-obs').value = '';
+      renderHerdEvents();
+      saveAll();
+      showToast('🐄 Movimentação do rebanho salva!');
+    }
+
+    function delHerdEvent(id) {
+      herdEvents = herdEvents.filter(e => e.id !== id);
+      renderHerdEvents();
+      saveAll();
+    }
+
+    function renderHerdEvents() {
+      const hs = getHerdSummary();
+      const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+      setTxt('h-sum-nasc', `+ ${hs.nasc}`);
+      setTxt('h-sum-comp', `+ ${hs.comp}`);
+      setTxt('h-sum-vend', `- ${hs.vend}`);
+      setTxt('h-sum-mort', `- ${hs.mort}`);
+      setTxt('h-saldo-final', `${hs.saldoFinal} cabeças`);
+      setTxt('h-saldo-base-info', `Base informada no perfil: ${hs.base} cabeças`);
+
+      const list = document.getElementById('herd-list');
+      if (!list) return;
+      if (herdEvents.length === 0) {
+        list.innerHTML = '<li style="color:var(--gray-mid); font-size:0.9rem; padding:8px 0;">Nenhuma movimentação registrada ainda.</li>';
+        return;
+      }
+      const labels = {
+        nascimento: { txt: 'Nascimento', cls: 'tx-rec', sign: '+' },
+        compra: { txt: 'Compra', cls: 'tx-rec', sign: '+' },
+        venda: { txt: 'Venda', cls: 'tx-desp', sign: '-' },
+        morte: { txt: 'Morte', cls: 'tx-desp', sign: '-' }
+      };
+      list.innerHTML = herdEvents.map(e => {
+        const meta = labels[e.tipo] || labels.nascimento;
+        return `
+          <li class="tx-item">
+            <div>
+              <span class="tx-badge ${meta.cls}">${meta.txt}</span>
+              <strong style="margin-left:6px;">${meta.sign}${e.qtd} cab.</strong>
+              <div style="font-size:0.8rem; color:var(--gray-mid);">${e.data}${e.obs ? ' • ' + e.obs : ''}</div>
+            </div>
+            <button type="button" class="tx-del" onclick="delHerdEvent(${e.id})" title="Apagar">✕</button>
+          </li>
+        `;
+      }).join('');
     }
 
     function addTransaction() {
@@ -3505,6 +3759,16 @@
         vetBox.style.display = 'none';
       }
 
+      const hs = getHerdSummary();
+      const lpHerdSum = document.getElementById('lp-herd-summary');
+      const lpHerdSaldo = document.getElementById('lp-herd-saldo');
+      if (lpHerdSum) {
+        lpHerdSum.textContent = `Nascimentos: +${hs.nasc} • Compras: +${hs.comp} • Vendas: -${hs.vend} • Mortes: -${hs.mort}`;
+      }
+      if (lpHerdSaldo) {
+        lpHerdSaldo.textContent = `Saldo atualizado no pasto: ${hs.saldoFinal} cabeças (Base: ${hs.base})`;
+      }
+
       const tips = [];
       if (m.status === 'vermelho') {
         tips.push('Atenção aos custos: revise o gasto com alimentação (separe as vacas que dão mais leite) para baixar o custo do litro.');
@@ -3557,6 +3821,10 @@
         `• Venda no mês: ${fmtBRL(m.receitaMes)}\n` +
         `• Lucro livre no mês: ${fmtBRL(m.lucroMes)}\n` +
         `• Previsão no ano: ${fmtBRL(m.projAnoReceita)} (${Math.round(m.litrosAno).toLocaleString('pt-BR')} litros/ano)\n\n` +
+        `*🐄 CONTROLE DO REBANHO (ADAPI / GOVERNO)*\n` +
+        `• Nascimentos: +${getHerdSummary().nasc} | Compras: +${getHerdSummary().comp}\n` +
+        `• Vendas: -${getHerdSummary().vend} | Mortes: -${getHerdSummary().mort}\n` +
+        `• *Saldo atual no pasto:* ${getHerdSummary().saldoFinal} cabeças\n\n` +
         `*✅ Regularização (CPF do Gado):* ${cpf.done}/10 passos (${cpf.pct}%)\n\n` +
         `_Gerado sem internet pelo aplicativo LeitePass_`;
 
@@ -3587,6 +3855,7 @@
         cMetaExtra: document.getElementById('c-meta-extra').value,
         cpfChecks,
         transactions,
+        herdEvents,
         pVisivel: document.getElementById('p-visivel').checked
       };
       localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
@@ -3620,10 +3889,12 @@
             });
           }
           if (Array.isArray(d.transactions)) transactions = d.transactions;
+          if (Array.isArray(d.herdEvents)) herdEvents = d.herdEvents;
           if (typeof d.pVisivel === 'boolean') document.getElementById('p-visivel').checked = d.pVisivel;
         } catch (e) {}
       }
       renderTransactions();
+      renderHerdEvents();
       updateCPF();
       calcAll();
       toggleOptIn(true);
@@ -3658,7 +3929,15 @@
         { id: 3, tipo: 'despesa', cat: 'Sal Mineral', valor: 620, obs: 'Reposição do mês', data: new Date().toLocaleDateString('pt-BR') }
       ];
 
+      herdEvents = [
+        { id: 101, tipo: 'nascimento', qtd: 3, obs: '3 bezerras fêmeas', data: new Date().toLocaleDateString('pt-BR') },
+        { id: 102, tipo: 'compra', qtd: 2, obs: 'Novilhas leiteiras (GTA)', data: new Date().toLocaleDateString('pt-BR') },
+        { id: 103, tipo: 'venda', qtd: 1, obs: 'Vaca de descarte', data: new Date().toLocaleDateString('pt-BR') },
+        { id: 104, tipo: 'morte', qtd: 0, obs: 'Sem baixas no período', data: new Date().toLocaleDateString('pt-BR') }
+      ].filter(e => e.qtd > 0);
+
       renderTransactions();
+      renderHerdEvents();
       updateCPF();
       calcAll();
       toggleOptIn(true);
