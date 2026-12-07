@@ -563,6 +563,34 @@
     }
     .chip.active { background: var(--blue-dark); color: var(--white); }
 
+    /* GRADE HOMOGÊNEA DE BOTÕES NA ABA DICAS (SEM ROLAGEM HORIZONTAL) */
+    #tab-dicas .chip-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      overflow-x: visible;
+      padding-bottom: 0;
+      margin-bottom: 4px;
+    }
+    @media (min-width: 540px) {
+      #tab-dicas .chip-row {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    #tab-dicas .chip {
+      width: 100%;
+      padding: 10px 8px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      line-height: 1.2;
+      white-space: normal;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 44px;
+    }
+
     .tip-card {
       border-left: 5px solid var(--blue-light);
       background: var(--white);
@@ -970,11 +998,52 @@
     .match-card strong { color: var(--blue-dark); font-size: 0.94rem; }
 
     nav.bottom-nav {
-      grid-template-columns: repeat(7, 1fr) !important;
+      display: flex !important;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      scroll-snap-type: x proximity;
+    }
+    nav.bottom-nav::-webkit-scrollbar {
+      display: none;
     }
     .nav-btn {
-      font-size: 0.62rem !important;
-      padding: 8px 1px 10px !important;
+      flex: 0 0 auto;
+      min-width: 70px;
+      font-size: 0.68rem !important;
+      padding: 8px 6px 10px !important;
+      white-space: nowrap;
+      scroll-snap-align: center;
+    }
+    @media (min-width: 720px) {
+      .nav-btn {
+        flex: 1 0 70px;
+      }
+    }
+    .dicas-quick-links {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .dicas-ql-btn {
+      background: var(--white);
+      border: 1.5px solid #BFDBFE;
+      border-radius: 12px;
+      padding: 10px 6px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--blue-dark);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      box-shadow: var(--shadow);
+    }
+    .dicas-ql-btn:active {
+      background: var(--blue-soft);
     }
 
 
@@ -2539,38 +2608,15 @@
       </div>
     </section>
 
-    <!-- ABA 4: DICAS PRÁTICAS VISUAIS -->
+    <!-- ABA 4: DICAS RÁPIDAS DE MANEJO (100% OFFLINE) -->
     <section id="tab-dicas" class="tab-section">
       <button type="button" class="back-home-btn no-print" onclick="goTab('tab-home')">← Voltar ao Início</button>
-
-      <!-- PERGUNTE À IA DO GOOGLE (SOMENTE ONLINE) -->
-      <div class="ai-search-card no-print">
-        <div class="card-title">✨ Tire sua Dúvida com a IA do Google</div>
-        <p style="font-size:0.84rem; color:var(--gray-dark); margin-bottom:10px;">
-          Digite ou fale sua dúvida sobre o rebanho. O LeitePass envia a pergunta pronta para a Inteligência Artificial do Google responder na hora <em>(requer internet)</em>.
-        </p>
-        <div class="input-row">
-          <input type="text" id="dicas-ai-input" placeholder="Ex.: Como tratar mastite ou melhorar o leite na seca?" onkeydown="if(event.key==='Enter') askGoogleAI()" />
-          <button type="button" class="btn-voice" onclick="startVoice('dicas-ai-input', false)" title="Falar dúvida">🎤</button>
-        </div>
-        <div class="ai-quick-tags">
-          <button type="button" class="ai-qtag" onclick="setAiQuestion('O que fazer quando a vaca tem queda brusca de leite?')">📉 Queda de leite</button>
-          <button type="button" class="ai-qtag" onclick="setAiQuestion('Melhor ração barata para vaca leiteira na seca')">🌾 Ração na seca</button>
-          <button type="button" class="ai-qtag" onclick="setAiQuestion('Como evitar mastite na ordenha manual?')">🩺 Evitar mastite</button>
-        </div>
-        <button type="button" id="btn-ask-google-ai" class="btn btn-primary" onclick="askGoogleAI()">
-          🔎 Pesquisar Resposta na IA do Google
-        </button>
-        <div id="ai-offline-warn" class="ai-offline-warn">
-          ⚠️ Você está sem internet. Esta busca precisa de conexão, mas as dicas abaixo continuam funcionando 100% offline.
-        </div>
-      </div>
 
       <div class="card" style="margin-bottom:10px; padding-bottom:10px;">
         <div class="card-title">💡 Dicas Rápidas de Manejo</div>
         <p class="card-sub">Orientações curtas e diretas para aumentar a produção, agir quando o leite cai e melhorar a entrega.</p>
         <div class="chip-row">
-          <button type="button" class="chip active" onclick="filterTips('todos', this)">Todas</button>
+          <button type="button" class="chip active" onclick="filterTips('todos', this)">📋 Todas</button>
           <button type="button" class="chip" onclick="filterTips('alim', this)">🌾 Alimentação</button>
           <button type="button" class="chip" onclick="filterTips('queda', this)">📉 Queda do Leite</button>
           <button type="button" class="chip" onclick="filterTips('escoamento', this)">🚛 Entrega do Leite</button>
@@ -2629,6 +2675,63 @@
           <p>Anotar quando a vaca emprenhou e quando vai parir evita ficar muitos meses com vaca sem dar leite. A meta ideal é 1 bezerro por vaca ao ano.</p>
         </div>
       </div>
+
+      <div class="dicas-quick-links no-print">
+        <button type="button" class="dicas-ql-btn" onclick="goTab('tab-duvidas')">
+          <span style="font-size:1.2rem;">✨</span>
+          <span>Tire sua Dúvida</span>
+        </button>
+        <button type="button" class="dicas-ql-btn" onclick="goTab('tab-lojinha')">
+          <span style="font-size:1.2rem;">🛒</span>
+          <span>Lojinha</span>
+        </button>
+        <button type="button" class="dicas-ql-btn" onclick="goTab('tab-noticias')">
+          <span style="font-size:1.2rem;">📰</span>
+          <span>Notícias</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ABA 4B: TIRE SUA DÚVIDA (IA DO GOOGLE — ONLINE) -->
+    <section id="tab-duvidas" class="tab-section">
+      <button type="button" class="back-home-btn no-print" onclick="goTab('tab-home')">← Voltar ao Início</button>
+
+      <!-- PERGUNTE À IA DO GOOGLE (SOMENTE ONLINE) -->
+      <div class="ai-search-card no-print">
+        <div class="card-title">✨ Tire sua Dúvida com a IA do Google</div>
+        <p style="font-size:0.84rem; color:var(--gray-dark); margin-bottom:10px;">
+          Digite ou fale sua dúvida sobre o rebanho. O LeitePass envia a pergunta pronta para a Inteligência Artificial do Google responder na hora <em>(requer internet)</em>.
+        </p>
+        <div class="input-row">
+          <input type="text" id="dicas-ai-input" placeholder="Ex.: Como tratar mastite ou melhorar o leite na seca?" onkeydown="if(event.key==='Enter') askGoogleAI()" />
+          <button type="button" class="btn-voice" onclick="startVoice('dicas-ai-input', false)" title="Falar dúvida">🎤</button>
+        </div>
+        <div class="ai-quick-tags">
+          <button type="button" class="ai-qtag" onclick="setAiQuestion('O que fazer quando a vaca tem queda brusca de leite?')">📉 Queda de leite</button>
+          <button type="button" class="ai-qtag" onclick="setAiQuestion('Melhor ração barata para vaca leiteira na seca')">🌾 Ração na seca</button>
+          <button type="button" class="ai-qtag" onclick="setAiQuestion('Como evitar mastite na ordenha manual?')">🩺 Evitar mastite</button>
+        </div>
+        <button type="button" id="btn-ask-google-ai" class="btn btn-primary" onclick="askGoogleAI()">
+          🔎 Pesquisar Resposta na IA do Google
+        </button>
+        <div id="ai-offline-warn" class="ai-offline-warn">
+          ⚠️ Você está sem internet. Esta busca precisa de conexão, mas a aba Dicas continua funcionando 100% offline.
+        </div>
+      </div>
+
+      <div class="card no-print" style="background:var(--blue-soft); border-color:#BFDBFE;">
+        <div style="font-size:0.86rem; color:var(--blue-dark); font-weight:700;">
+          💡 Precisa de orientações sem internet? Acesse a aba <strong>Dicas</strong> com recomendações rápidas de manejo 100% offline.
+        </div>
+        <button type="button" class="btn btn-primary" style="margin-top:10px; padding:10px 12px; font-size:0.88rem;" onclick="goTab('tab-dicas')">
+          💡 Ir para Dicas Rápidas de Manejo
+        </button>
+      </div>
+    </section>
+
+    <!-- ABA 4C: LOJINHA DO PRODUTOR -->
+    <section id="tab-lojinha" class="tab-section">
+      <button type="button" class="back-home-btn no-print" onclick="goTab('tab-home')">← Voltar ao Início</button>
 
       <!-- LOJINHA DO PRODUTOR (PROTÓTIPO — INSUMOS ESSENCIAIS DE QUALIDADE) -->
       <div class="shop-card no-print">
@@ -2692,6 +2795,11 @@
           </div>
         </div>
       </div>
+    </section>
+
+    <!-- ABA 4D: NOTÍCIAS DO MERCADO DE LEITE -->
+    <section id="tab-noticias" class="tab-section">
+      <button type="button" class="back-home-btn no-print" onclick="goTab('tab-home')">← Voltar ao Início</button>
 
       <!-- RESUMO DAS PRINCIPAIS NOTÍCIAS DO MERCADO DE LEITE NO BRASIL -->
       <div class="news-card">
@@ -3763,7 +3871,7 @@
 
   </main>
 
-  <!-- NAVEGAÇÃO INFERIOR (MANTIDA INTEGRALMENTE) -->
+  <!-- NAVEGAÇÃO INFERIOR (COM ROLAGEM HORIZONTAL SUAVE NO CELULAR) -->
   <nav class="bottom-nav no-print" aria-label="Menu principal">
     <button type="button" class="nav-btn" data-tab="tab-produtor" onclick="goTab('tab-produtor')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg>
@@ -3780,6 +3888,18 @@
     <button type="button" class="nav-btn" data-tab="tab-dicas" onclick="goTab('tab-dicas')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>
       Dicas
+    </button>
+    <button type="button" class="nav-btn" data-tab="tab-duvidas" onclick="goTab('tab-duvidas')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      Dúvidas
+    </button>
+    <button type="button" class="nav-btn" data-tab="tab-lojinha" onclick="goTab('tab-lojinha')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      Lojinha
+    </button>
+    <button type="button" class="nav-btn" data-tab="tab-noticias" onclick="goTab('tab-noticias')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M10 6h8M10 10h8M10 14h4"/></svg>
+      Notícias
     </button>
     <button type="button" class="nav-btn" data-tab="tab-cpf" onclick="goTab('tab-cpf')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
@@ -3846,7 +3966,11 @@
       document.getElementById(tabId).classList.add('active');
       document.body.classList.toggle('instaleite-theme', tabId === 'tab-instaleite');
       document.querySelectorAll('.nav-btn').forEach(b => {
-        b.classList.toggle('active', b.dataset.tab === tabId);
+        const isActive = b.dataset.tab === tabId;
+        b.classList.toggle('active', isActive);
+        if (isActive && b.scrollIntoView) {
+          b.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        }
       });
       if (tabId === 'tab-leitepass') updateLeitePass();
       if (tabId === 'tab-instaleite') renderInstaLeite();
