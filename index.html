@@ -1317,6 +1317,182 @@
       margin-bottom: 8px;
     }
 
+
+    /* BUSCA INTELIGENTE (IA DO GOOGLE) NA ABA DICAS */
+    .ai-search-card {
+      background: linear-gradient(135deg, #F0F9FF 0%, #E0F2FE 100%);
+      border: 2px solid var(--blue-light);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .ai-search-card .card-title {
+      color: var(--blue-dark);
+      margin-bottom: 4px;
+    }
+    .ai-quick-tags {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin: 8px 0 10px;
+    }
+    .ai-qtag {
+      background: var(--white);
+      border: 1px solid #93C5FD;
+      color: var(--blue-dark);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .ai-qtag:active { background: var(--blue-light); color: var(--white); }
+    .ai-offline-warn {
+      display: none;
+      background: var(--yellow-bg);
+      color: #854D0E;
+      border: 1px solid var(--yellow);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-top: 8px;
+    }
+
+
+    /* RESUMO DE NOTÍCIAS DO MERCADO DE LEITE (ABA DICAS) */
+    .news-card {
+      background: var(--white);
+      border: 2px solid #DBEAFE;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .news-item {
+      border-left: 4px solid var(--blue-dark);
+      background: #F8FAFC;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+    .news-item:last-of-type { margin-bottom: 12px; }
+    .news-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--blue-soft);
+      color: var(--blue-dark);
+      margin-bottom: 4px;
+    }
+    .news-item h4 {
+      font-size: 0.94rem;
+      color: var(--black);
+      margin-bottom: 3px;
+    }
+    .news-item p {
+      font-size: 0.84rem;
+      color: var(--gray-dark);
+      line-height: 1.35;
+    }
+
+    /* BOTÃO INSTALEITE NA TELA INICIAL */
+    .home-tile.instaleite-tile {
+      background: linear-gradient(135deg, #FFFFFF 0%, #EBF5FF 100%);
+      border: 2px solid var(--blue-light);
+      grid-column: 1 / -1;
+    }
+    .instaleite-badge-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: var(--white);
+      border: 2px solid var(--blue-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 3px 8px rgba(10, 37, 64, 0.14);
+    }
+
+    /* FEED REDE SOCIAL INSTALEITE */
+    .insta-header {
+      background: linear-gradient(135deg, #0A2540 0%, #1E88E5 100%);
+      color: var(--white);
+      border-radius: 16px;
+      padding: 18px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: var(--shadow);
+    }
+    .insta-post {
+      background: var(--white);
+      border: 1px solid #E5E7EB;
+      border-left: 5px solid var(--blue-light);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+    .insta-post.my-post {
+      border-left-color: var(--green);
+      background: #F0FDF4;
+      border-color: #86EFAC;
+    }
+    .insta-post-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .insta-farm-name {
+      font-size: 1rem;
+      font-weight: 900;
+      color: var(--blue-dark);
+    }
+    .insta-meta {
+      font-size: 0.76rem;
+      color: var(--gray-mid);
+      font-weight: 700;
+    }
+    .insta-quote {
+      font-size: 0.96rem;
+      color: var(--black);
+      line-height: 1.45;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .insta-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(0,0,0,0.06);
+    }
+    .insta-like-btn {
+      background: var(--blue-soft);
+      border: 1px solid #BFDBFE;
+      color: var(--blue-dark);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .insta-like-btn.liked {
+      background: var(--green-bg);
+      border-color: var(--green);
+      color: #166534;
+    }
+
     /* ESTILO DE IMPRESSÃO / PDF NATIVO 100% OFFLINE */
     @media print {
       body {
@@ -1433,6 +1609,20 @@
             <div class="home-tile-desc">Carta de apresentação da fazenda em PDF ou WhatsApp.</div>
           </div>
         </button>
+        <button type="button" class="home-tile instaleite-tile" onclick="goTab('tab-instaleite')">
+          <div class="instaleite-badge-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2.5C12 2.5 6 9.5 6 14.5C6 17.8137 8.68629 20.5 12 20.5C15.3137 20.5 18 17.8137 18 14.5C18 9.5 12 2.5 12 2.5Z" fill="#0A2540"/>
+              <circle cx="16.5" cy="17.5" r="4.5" fill="#16A34A" stroke="#FFFFFF" stroke-width="1.5"/>
+              <path d="M14.7 17.5L16 18.8L18.4 16.2" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div>
+            <div class="home-tile-title">InstaLeite — Acesse nossa rede social</div>
+            <div class="home-tile-desc">Mural de frases dos produtores: compartilhe novidades, apresentação ou desafios da sua fazenda.</div>
+          </div>
+        </button>
+
         <button type="button" class="home-tile premium-tile" onclick="goTab('tab-parceiros')">
           <div class="home-tile-icon">👑</div>
           <div>
@@ -1552,6 +1742,17 @@
             <button type="button" class="qbtn" onclick="stepVal('p-distancia', 5)">+5 km</button>
             <button type="button" class="qbtn" onclick="stepVal('p-distancia', 15)">+15 km</button>
           </div>
+        </div>
+
+        <div class="form-group">
+          <label for="p-frase">💬 Frase da sua Fazenda no InstaLeite (1 frase por vez)</label>
+          <div class="input-row">
+            <input type="text" id="p-frase" maxlength="160" placeholder="Ex.: Produzindo leite fresco com manejo na seca e foco em qualidade!" oninput="saveAll()" />
+            <button type="button" class="btn-voice" onclick="startVoice('p-frase', false)" title="Falar frase">🎤</button>
+          </div>
+          <small style="display:block; font-size:0.78rem; color:var(--gray-mid); margin-top:4px;">
+            Sempre que você mudar esta frase aqui, ela é atualizada automaticamente no mural do <strong>InstaLeite</strong>.
+          </small>
         </div>
 
         <button type="button" class="btn btn-primary" onclick="goTab('tab-calc')">
@@ -1786,6 +1987,30 @@
     <!-- ABA 4: DICAS PRÁTICAS VISUAIS -->
     <section id="tab-dicas" class="tab-section">
       <button type="button" class="back-home-btn no-print" onclick="goTab('tab-home')">← Voltar ao Início</button>
+
+      <!-- PERGUNTE À IA DO GOOGLE (SOMENTE ONLINE) -->
+      <div class="ai-search-card no-print">
+        <div class="card-title">✨ Tire sua Dúvida com a IA do Google</div>
+        <p style="font-size:0.84rem; color:var(--gray-dark); margin-bottom:10px;">
+          Digite ou fale sua dúvida sobre o rebanho. O LeitePass envia a pergunta pronta para a Inteligência Artificial do Google responder na hora <em>(requer internet)</em>.
+        </p>
+        <div class="input-row">
+          <input type="text" id="dicas-ai-input" placeholder="Ex.: Como tratar mastite ou melhorar o leite na seca?" onkeydown="if(event.key==='Enter') askGoogleAI()" />
+          <button type="button" class="btn-voice" onclick="startVoice('dicas-ai-input', false)" title="Falar dúvida">🎤</button>
+        </div>
+        <div class="ai-quick-tags">
+          <button type="button" class="ai-qtag" onclick="setAiQuestion('O que fazer quando a vaca tem queda brusca de leite?')">📉 Queda de leite</button>
+          <button type="button" class="ai-qtag" onclick="setAiQuestion('Melhor ração barata para vaca leiteira na seca')">🌾 Ração na seca</button>
+          <button type="button" class="ai-qtag" onclick="setAiQuestion('Como evitar mastite na ordenha manual?')">🩺 Evitar mastite</button>
+        </div>
+        <button type="button" id="btn-ask-google-ai" class="btn btn-primary" onclick="askGoogleAI()">
+          🔎 Pesquisar Resposta na IA do Google
+        </button>
+        <div id="ai-offline-warn" class="ai-offline-warn">
+          ⚠️ Você está sem internet. Esta busca precisa de conexão, mas as dicas abaixo continuam funcionando 100% offline.
+        </div>
+      </div>
+
       <div class="card">
         <div class="card-title">💡 Dicas Rápidas de Manejo</div>
         <p class="card-sub">Orientações curtas e diretas para aumentar a produção, agir quando o leite cai e melhorar a entrega.</p>
@@ -1796,6 +2021,40 @@
           <button type="button" class="chip" onclick="filterTips('escoamento', this)">🚛 Entrega do Leite</button>
           <button type="button" class="chip" onclick="filterTips('clima', this)">☀️ Clima e Rebanho</button>
         </div>
+      </div>
+
+      <!-- RESUMO DAS PRINCIPAIS NOTÍCIAS DO MERCADO DE LEITE NO BRASIL -->
+      <div class="news-card">
+        <div class="card-title">📰 Resumo do Mercado de Leite no Brasil</div>
+        <p class="card-sub">Principais destaques que impactam o preço do litro, os custos e as vendas do produtor:</p>
+
+        <div class="news-item">
+          <span class="news-tag">💰 Preço ao Produtor (CEPEA)</span>
+          <h4>Custo sob controle define a margem na virada de estação</h4>
+          <p>Com a oscilação do preço pago pelos laticínios e a oferta regional, produtores que mantêm o custo abaixo de 65% do valor de venda garantem melhor rentabilidade.</p>
+        </div>
+
+        <div class="news-item">
+          <span class="news-tag">🌾 Alimentação & Insumos</span>
+          <h4>Planejamento de volumoso reduz dependência de milho e farelo</h4>
+          <p>A dieta representa a maior fatia do custo do litro. Estocar silagem, capiaçu ou palma no período chuvoso protege o caixa contra altas nos grãos durante a seca.</p>
+        </div>
+
+        <div class="news-item">
+          <span class="news-tag">🏛️ Compras Públicas (PAA & PNAE)</span>
+          <h4>PAA Leite e Merenda Escolar (45%) ampliam demanda regional</h4>
+          <p>Programas estaduais e municipais priorizam agricultores familiares com CAF ativo e documentação sanitária regular, oferecendo preços mais estáveis que o mercado comum.</p>
+        </div>
+
+        <div class="news-item">
+          <span class="news-tag">🪪 Rastreabilidade (MAPA)</span>
+          <h4>Cronograma do CPF do Gado (PNIB) avança rumo à transição</h4>
+          <p>A etapa voluntária de identificação individual começa em 2027, com obrigatoriedade progressiva até 2033. Organizar o rebanho desde já valoriza a propriedade.</p>
+        </div>
+
+        <button type="button" class="btn btn-primary no-print" style="padding:11px 12px; font-size:0.88rem;" onclick="openMilkNewsOnline()">
+          🌐 Ver Mais Notícias do Leite Hoje (Online)
+        </button>
       </div>
 
       <div id="tips-container">
@@ -2601,6 +2860,42 @@
       </div>
     </section>
 
+
+    <!-- ABA OCULTA: REDE SOCIAL INSTALEITE (MURAL DE FRASES DOS PRODUTORES) -->
+    <section id="tab-instaleite" class="tab-section">
+      <button type="button" class="back-home-btn no-print" onclick="goTab('tab-home')">← Voltar ao Início</button>
+
+      <div class="insta-header">
+        <div class="brand-icon" style="width:46px; height:46px; border-radius:12px;">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2.5C12 2.5 6 9.5 6 14.5C6 17.8137 8.68629 20.5 12 20.5C15.3137 20.5 18 17.8137 18 14.5C18 9.5 12 2.5 12 2.5Z" fill="#0A2540"/>
+            <circle cx="16.5" cy="17.5" r="4.5" fill="#16A34A" stroke="#FFFFFF" stroke-width="1.5"/>
+            <path d="M14.7 17.5L16 18.8L18.4 16.2" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <h2 style="font-size:1.35rem; font-weight:900; line-height:1.1;">InstaLeite</h2>
+          <p style="font-size:0.84rem; color:#DBEAFE; margin-top:3px;">Rede de frases dos produtores: novidades, apresentações e desafios do campo.</p>
+        </div>
+      </div>
+
+      <!-- ATUALIZAÇÃO RÁPIDA DA FRASE DO PRODUTOR -->
+      <div class="card no-print">
+        <div class="card-title">✍️ Sua Frase no Mural (1 frase por vez)</div>
+        <p class="card-sub">Atualize aqui ou no seu perfil de produtor. Ao salvar, sua frase anterior é substituída pela nova:</p>
+        <div class="input-row" style="margin-bottom:10px;">
+          <input type="text" id="insta-quick-input" maxlength="160" placeholder="Escreva ou fale a frase da sua fazenda..." />
+          <button type="button" class="btn-voice" onclick="startVoice('insta-quick-input', false)" title="Falar frase">🎤</button>
+        </div>
+        <button type="button" class="btn btn-primary" onclick="updateInstaPhraseQuick()">
+          📣 Publicar / Atualizar Minha Frase
+        </button>
+      </div>
+
+      <!-- MURAL DE FRASES DAS FAZENDAS -->
+      <div id="instaleite-feed"></div>
+    </section>
+
   </main>
 
   <!-- NAVEGAÇÃO INFERIOR (MANTIDA INTEGRALMENTE) -->
@@ -2687,6 +2982,7 @@
         b.classList.toggle('active', b.dataset.tab === tabId);
       });
       if (tabId === 'tab-leitepass') updateLeitePass();
+      if (tabId === 'tab-instaleite') renderInstaLeite();
       if (tabId === 'tab-painel-premium') { renderMyFarmInPremium(); updateRouteSelection(); }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -2702,10 +2998,18 @@
         badge.className = 'status-pill status-online';
         text.textContent = SpeechRecognition ? 'Online (Voz ativada)' : 'Online';
         voiceBtns.forEach(b => b.disabled = !SpeechRecognition);
+        const aiWarn = document.getElementById('ai-offline-warn');
+        const aiBtn = document.getElementById('btn-ask-google-ai');
+        if (aiWarn) aiWarn.style.display = 'none';
+        if (aiBtn) aiBtn.disabled = false;
       } else {
         badge.className = 'status-pill status-offline';
         text.textContent = 'Offline (Teclado rápido)';
         voiceBtns.forEach(b => b.disabled = true);
+        const aiWarn = document.getElementById('ai-offline-warn');
+        const aiBtn = document.getElementById('btn-ask-google-ai');
+        if (aiWarn) aiWarn.style.display = 'block';
+        if (aiBtn) aiBtn.disabled = true;
       }
     }
     window.addEventListener('online', updateOnlineStatus);
@@ -2949,6 +3253,127 @@
       window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
     }
 
+
+    // Busca integrada com a IA do Google na aba Dicas (somente online)
+    function setAiQuestion(q) {
+      document.getElementById('dicas-ai-input').value = q;
+      askGoogleAI();
+    }
+
+    function askGoogleAI() {
+      if (!navigator.onLine) {
+        showToast('Sem internet: conecte-se para pesquisar na IA do Google.');
+        return;
+      }
+      const q = (document.getElementById('dicas-ai-input').value || '').trim();
+      if (!q) {
+        showToast('Digite ou fale sua dúvida primeiro.');
+        return;
+      }
+      const enrichedQuery = `pecuária leiteira produtor rural: ${q}`;
+      const url = `https://www.google.com/search?q=${encodeURIComponent(enrichedQuery)}`;
+      window.open(url, '_blank');
+    }
+
+
+    // Notícias do Mercado de Leite (Online)
+    function openMilkNewsOnline() {
+      if (!navigator.onLine) {
+        showToast('Sem internet: leia o resumo offline acima e conecte-se para ver mais notícias.');
+        return;
+      }
+      window.open('https://news.google.com/search?q=mercado+de+leite+Brasil+produtor+CEPEA&hl=pt-BR&gl=BR&ceid=BR:pt-419', '_blank');
+    }
+
+    // Rede Social InstaLeite (Mural de Frases das Fazendas)
+    const INSTA_COMMUNITY_POSTS = [
+      { id: 'c1', farm: 'Sítio Riacho Verde', city: 'Altos - PI', time: 'Hoje', phrase: 'Conseguimos baixar o custo do litro dividindo a ração conforme a produção de cada vaca. Valeu a pena organizar as contas!', likes: 12 },
+      { id: 'c2', farm: 'Fazenda Boa Vista', city: 'José de Freitas - PI', time: 'Ontem', phrase: 'Alguém da região interessado em formar grupo para compra coletiva de farelo de soja este mês?', likes: 8 },
+      { id: 'c3', farm: 'Sítio Olho d\'Água', city: 'União - PI', time: '2 dias atrás', phrase: 'Tanque resfriador funcionando a 4 °C! Melhoramos a qualidade do leite e já estamos 80% prontos no checklist do CPF do Gado.', likes: 15 },
+      { id: 'c4', farm: 'Fazenda Santa Luzia', city: 'Campo Maior - PI', time: '3 dias atrás', phrase: 'Começamos a plantar palma forrageira adensada para não sofrer na próxima estiagem. Planejamento é tudo!', likes: 19 }
+    ];
+    let likedPosts = {};
+
+    function updateInstaPhraseQuick() {
+      const txt = (document.getElementById('insta-quick-input').value || '').trim();
+      if (!txt) {
+        showToast('Escreva ou fale uma frase antes de publicar.');
+        return;
+      }
+      document.getElementById('p-frase').value = txt;
+      saveAll();
+      renderInstaLeite();
+      showToast('📣 Frase atualizada no InstaLeite!');
+    }
+
+    function toggleInstaLike(postId) {
+      likedPosts[postId] = !likedPosts[postId];
+      renderInstaLeite();
+    }
+
+    function shareInstaPost(farm, phrase) {
+      const msg = `*💬 INSTALEITE — ${farm}*\n"${phrase}"\n\n_Publicado na rede de produtores do aplicativo LeitePass_`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    function renderInstaLeite() {
+      const feed = document.getElementById('instaleite-feed');
+      if (!feed) return;
+      const myPhrase = (document.getElementById('p-frase').value || '').trim();
+      const myFarm = (document.getElementById('p-fazenda').value || 'Minha Fazenda').trim();
+      const myCity = (document.getElementById('p-cidade').value || 'Piauí').trim();
+
+      const quickInput = document.getElementById('insta-quick-input');
+      if (quickInput && quickInput.value !== myPhrase) {
+        quickInput.value = myPhrase;
+      }
+
+      let htmlPosts = '';
+      if (myPhrase) {
+        const myLiked = !!likedPosts['mine'];
+        const myCount = 1 + (myLiked ? 1 : 0);
+        htmlPosts += `
+          <div class="insta-post my-post">
+            <div class="insta-post-head">
+              <span class="insta-farm-name">⭐ ${myFarm} <small style="color:var(--green);">(Sua Fazenda)</small></span>
+              <span class="insta-meta">${myCity} • Agora</span>
+            </div>
+            <div class="insta-quote">"${myPhrase}"</div>
+            <div class="insta-actions">
+              <button type="button" class="insta-like-btn ${myLiked ? 'liked' : ''}" onclick="toggleInstaLike('mine')">👍 Apoiar (${myCount})</button>
+              <button type="button" class="btn-map-sm" onclick="shareInstaPost('${myFarm.replace(/'/g, '')}', '${myPhrase.replace(/'/g, '')}')">📲 Compartilhar</button>
+            </div>
+          </div>
+        `;
+      } else {
+        htmlPosts += `
+          <div class="card" style="text-align:center; border-style:dashed; color:var(--gray-dark); font-size:0.88rem;">
+            Sua fazenda ainda não publicou uma frase. Escreva acima ou no seu perfil para aparecer aqui no topo!
+          </div>
+        `;
+      }
+
+      htmlPosts += INSTA_COMMUNITY_POSTS.map(p => {
+        const isLiked = !!likedPosts[p.id];
+        const totalLikes = p.likes + (isLiked ? 1 : 0);
+        return `
+          <div class="insta-post">
+            <div class="insta-post-head">
+              <span class="insta-farm-name">🐄 ${p.farm}</span>
+              <span class="insta-meta">${p.city} • ${p.time}</span>
+            </div>
+            <div class="insta-quote">"${p.phrase}"</div>
+            <div class="insta-actions">
+              <button type="button" class="insta-like-btn ${isLiked ? 'liked' : ''}" onclick="toggleInstaLike('${p.id}')">👍 Apoiar (${totalLikes})</button>
+              <button type="button" class="btn-map-sm" onclick="shareInstaPost('${p.farm.replace(/'/g, '')}', '${p.phrase.replace(/'/g, '')}')">📲 Compartilhar</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      feed.innerHTML = htmlPosts;
+    }
+
     function filterTips(cat, btn) {
       document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
       btn.classList.add('active');
@@ -3099,6 +3524,7 @@
         pClima: document.getElementById('p-clima').value,
         pDistancia: document.getElementById('p-distancia').value,
         pVet: document.getElementById('p-vet').value,
+        pFrase: document.getElementById('p-frase').value,
         cVacas: document.getElementById('c-vacas').value,
         cLitros: document.getElementById('c-litros').value,
         cPreco: document.getElementById('c-preco').value,
@@ -3126,6 +3552,7 @@
           if (d.pClima) document.getElementById('p-clima').value = d.pClima;
           document.getElementById('p-distancia').value = d.pDistancia || '';
           document.getElementById('p-vet').value = d.pVet || '';
+          document.getElementById('p-frase').value = d.pFrase || '';
           if (d.cVacas !== undefined) document.getElementById('c-vacas').value = d.cVacas;
           if (d.cLitros !== undefined) document.getElementById('c-litros').value = d.cLitros;
           if (d.cPreco !== undefined) document.getElementById('c-preco').value = d.cPreco;
@@ -3159,6 +3586,7 @@
       document.getElementById('p-clima').value = 'Tempo de Seca';
       document.getElementById('p-distancia').value = '22';
       document.getElementById('p-vet').value = 'Dr. Marcos Vinícius — CRMV-PI 2451 (Aval Saudável)';
+      document.getElementById('p-frase').value = 'Na seca estamos garantindo silagem de capiaçu e água limpa no cocho. 240 L/dia com custo controlado!';
 
       document.getElementById('c-vacas').value = '18';
       document.getElementById('c-litros').value = '240';
