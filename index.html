@@ -1285,6 +1285,38 @@
       border-radius: 999px;
     }
 
+
+    .sync-team-box {
+      background: #F0F9FF;
+      border: 2px solid var(--blue-light);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .sync-team-box h4 {
+      color: var(--blue-dark);
+      font-size: 0.96rem;
+      margin-bottom: 4px;
+    }
+    .sync-team-box p {
+      font-size: 0.83rem;
+      color: var(--gray-dark);
+      margin-bottom: 10px;
+    }
+    .sync-textarea {
+      width: 100%;
+      min-height: 68px;
+      padding: 10px 12px;
+      font-size: 0.85rem;
+      font-family: monospace;
+      border: 2px solid #93C5FD;
+      border-radius: 10px;
+      background: var(--white);
+      color: var(--black);
+      resize: vertical;
+      margin-bottom: 8px;
+    }
+
     /* ESTILO DE IMPRESSÃO / PDF NATIVO 100% OFFLINE */
     @media print {
       body {
@@ -2496,8 +2528,11 @@
       <!-- PAINEL DESBLOQUEADO DO PESQUISADOR -->
       <div id="pesq-unlocked-area" style="display:none;">
         <div class="card no-print">
-          <div class="card-title">📝 Nova Entrevista com Produtor (15 Perguntas Objetivas)</div>
-          <p class="card-sub">Pesquisador ativo: <strong id="pesq-active-name">Equipe LeitePass</strong> • Entrevistas salvas offline: <strong id="pesq-count-badge">0</strong></p>
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+            <div class="card-title">📝 Nova Entrevista com Produtor (15 Perguntas Objetivas)</div>
+            <button type="button" class="btn-demo" onclick="lockResearch()" title="Trocar pesquisador ou bloquear">🔒 Trocar</button>
+          </div>
+          <p class="card-sub">Pesquisador ativo: <strong id="pesq-active-name">Equipe LeitePass</strong> • Entrevistas neste aparelho: <strong id="pesq-count-badge">0</strong></p>
 
           <div class="form-group">
             <label for="q-prod-id">Identificação do Produtor / Município (opcional)</label>
@@ -2511,10 +2546,39 @@
           </button>
         </div>
 
+        <!-- EXPORTAR E JUNTAR DADOS DOS 3 PESQUISADORES (1 CLIQUE) -->
+        <div class="sync-team-box no-print">
+          <h4>🔄 Exportar e Juntar Entrevistas da Equipe (1 Clique)</h4>
+          <p>Cada pesquisador coleta no seu celular. Para somar os dados dos 3 pesquisadores, envie seu pacote pelo WhatsApp e cole aqui o pacote recebido dos colegas:</p>
+
+          <div class="grid-2" style="margin-bottom:12px;">
+            <button type="button" class="btn btn-whatsapp" style="padding:11px 10px; font-size:0.86rem;" onclick="exportSurveysWhatsApp()">
+              📤 Enviar Meus Dados (WhatsApp)
+            </button>
+            <button type="button" class="btn btn-primary" style="padding:11px 10px; font-size:0.86rem;" onclick="copySurveyPackage()">
+              📋 Copiar Meu Código
+            </button>
+          </div>
+
+          <label for="pesq-import-box" style="display:block; font-size:0.82rem; font-weight:800; color:var(--blue-dark); margin-bottom:4px;">
+            Recebeu dados de outro pesquisador? Cole a mensagem ou código abaixo:
+          </label>
+          <textarea id="pesq-import-box" class="sync-textarea" placeholder="Cole aqui a mensagem do WhatsApp ou o código LP_PESQ:..."></textarea>
+          <div class="grid-2">
+            <button type="button" class="btn btn-primary" style="padding:11px 10px; font-size:0.86rem;" onclick="importAndMergeSurveys()">
+              ➕ Juntar e Somar Estatísticas
+            </button>
+            <button type="button" class="btn btn-demo" style="width:100%; padding:11px 10px; font-size:0.86rem; font-weight:800;" onclick="pasteFromClipboardAndMerge()">
+              📥 Colar da Área de Transferência
+            </button>
+          </div>
+        </div>
+
         <!-- RELATÓRIO ESTATÍSTICO (IMPRIMÍVEL EM PDF) -->
         <div class="card" id="pesq-stats-sheet">
           <div class="card-title">📊 Análise Estatística da Pesquisa — LeitePass</div>
           <p class="card-sub" id="pesq-stats-meta">Total de produtores entrevistados: 0</p>
+          <div id="pesq-researcher-breakdown" style="font-size:0.82rem; color:var(--blue-mid); font-weight:700; margin-bottom:12px;"></div>
           <div id="pesq-stats-container">
             <p style="font-size:0.9rem; color:var(--gray-mid);">Salve pelo menos 1 entrevista acima para gerar a análise estatística automática.</p>
           </div>
@@ -3423,8 +3487,9 @@
       deferredInstallPrompt = null;
     });
 
-    // ÁREA DO PESQUISADOR — 15 PERGUNTAS OBJETIVAS + ANÁLISE ESTATÍSTICA
+    // ÁREA DO PESQUISADOR — 15 PERGUNTAS OBJETIVAS + ACESSO SALVO + EXPORTAR E JUNTAR
     const SURVEY_STORAGE_KEY = 'leitepass_surveys_v1';
+    const SURVEY_AUTH_KEY = 'leitepass_researcher_auth_v1';
     const SURVEY_QUESTIONS = [
       { id: 'q1', text: '1. Tamanho do rebanho em lactação:', opts: ['Até 10 vacas', '11 a 25 vacas', '26 a 50 vacas', 'Acima de 50 vacas'] },
       { id: 'q2', text: '2. Produção média diária da fazenda:', opts: ['Até 50 L/dia', '51 a 150 L/dia', '151 a 300 L/dia', 'Acima de 300 L/dia'] },
@@ -3461,6 +3526,20 @@
       if (raw) {
         try { surveyData = JSON.parse(raw); } catch (e) { surveyData = []; }
       }
+
+      // Verificar se o pesquisador já desbloqueou antes neste aparelho
+      const savedAuth = localStorage.getItem(SURVEY_AUTH_KEY);
+      if (savedAuth) {
+        try {
+          const auth = JSON.parse(savedAuth);
+          if (auth && auth.unlocked) {
+            document.getElementById('pesq-active-name').textContent = auth.name || 'Pesquisador LeitePass';
+            document.getElementById('pesq-lock-card').style.display = 'none';
+            document.getElementById('pesq-unlocked-area').style.display = 'block';
+          }
+        } catch (e) {}
+      }
+
       renderSurveyStats();
     }
 
@@ -3468,14 +3547,23 @@
       const code = (document.getElementById('pesq-code').value || '').trim().toUpperCase();
       const op = (document.getElementById('pesq-nome-op').value || 'Pesquisador LeitePass').trim();
       if (code === 'LATECPESQEQUIPE') {
+        localStorage.setItem(SURVEY_AUTH_KEY, JSON.stringify({ unlocked: true, name: op }));
         document.getElementById('pesq-active-name').textContent = op;
         document.getElementById('pesq-lock-card').style.display = 'none';
         document.getElementById('pesq-unlocked-area').style.display = 'block';
         renderSurveyStats();
-        showToast('🔬 Área do Pesquisador liberada!');
+        showToast('🔬 Acesso salvo! Área do Pesquisador liberada.');
       } else {
         showToast('Código inválido. Verifique o código de acesso com a coordenação.');
       }
+    }
+
+    function lockResearch() {
+      localStorage.removeItem(SURVEY_AUTH_KEY);
+      document.getElementById('pesq-code').value = '';
+      document.getElementById('pesq-unlocked-area').style.display = 'none';
+      document.getElementById('pesq-lock-card').style.display = 'block';
+      showToast('🔒 Acesso bloqueado. Digite o código para entrar novamente.');
     }
 
     function unlockResearchDemo() {
@@ -3490,8 +3578,9 @@
       SURVEY_QUESTIONS.forEach(q => {
         answers[q.id] = document.getElementById(q.id).value;
       });
+      const uniqueId = `${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
       surveyData.push({
-        id: Date.now(),
+        id: uniqueId,
         prodId,
         researcher: document.getElementById('pesq-active-name').textContent,
         date: new Date().toLocaleDateString('pt-BR'),
@@ -3503,13 +3592,123 @@
       showToast(`✅ Entrevista (${prodId}) salva! Estatística atualizada.`);
     }
 
+    function buildSurveyPackageCode() {
+      const jsonStr = JSON.stringify(surveyData);
+      const b64 = btoa(unescape(encodeURIComponent(jsonStr)));
+      return `LP_PESQ:${b64}`;
+    }
+
+    function copySurveyPackage() {
+      if (surveyData.length === 0) {
+        showToast('Nenhuma entrevista salva para exportar.');
+        return;
+      }
+      const pkg = buildSurveyPackageCode();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(pkg).then(() => {
+          showToast(`📋 Código com ${surveyData.length} entrevista(s) copiado!`);
+        }).catch(() => {
+          document.getElementById('pesq-import-box').value = pkg;
+          showToast('Código gerado na caixa abaixo. Copie e envie!');
+        });
+      } else {
+        document.getElementById('pesq-import-box').value = pkg;
+        showToast('Código gerado na caixa abaixo. Copie e envie!');
+      }
+    }
+
+    function exportSurveysWhatsApp() {
+      if (surveyData.length === 0) {
+        showToast('Nenhuma entrevista salva para enviar.');
+        return;
+      }
+      const researcher = document.getElementById('pesq-active-name').textContent || 'Pesquisador';
+      const pkg = buildSurveyPackageCode();
+      const msg = `*📦 DADOS DE PESQUISA — LEITEPASS*\n` +
+        `Pesquisador: *${researcher}*\n` +
+        `Entrevistas coletadas: *${surveyData.length}*\n\n` +
+        `_Copie esta mensagem inteira e cole no botão "Juntar Estatísticas" do LeitePass:_\n\n` +
+        `${pkg}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    async function pasteFromClipboardAndMerge() {
+      try {
+        if (navigator.clipboard && navigator.clipboard.readText) {
+          const text = await navigator.clipboard.readText();
+          if (text) {
+            document.getElementById('pesq-import-box').value = text;
+            importAndMergeSurveys();
+            return;
+          }
+        }
+      } catch (e) {}
+      showToast('Cole o texto na caixa acima e toque em "Juntar e Somar Estatísticas".');
+    }
+
+    function importAndMergeSurveys() {
+      const rawInput = (document.getElementById('pesq-import-box').value || '').trim();
+      if (!rawInput) {
+        showToast('Cole primeiro o código ou a mensagem do WhatsApp.');
+        return;
+      }
+      const match = rawInput.match(/LP_PESQ:([A-Za-z0-9+/=]+)/);
+      if (!match) {
+        showToast('Código LP_PESQ não encontrado no texto colado.');
+        return;
+      }
+      try {
+        const decodedJson = decodeURIComponent(escape(atob(match[1])));
+        const incoming = JSON.parse(decodedJson);
+        if (!Array.isArray(incoming)) throw new Error('Formato inválido');
+
+        const existingIds = new Set(surveyData.map(item => String(item.id)));
+        let added = 0;
+        incoming.forEach(item => {
+          if (item && item.answers && !existingIds.has(String(item.id))) {
+            surveyData.push(item);
+            existingIds.add(String(item.id));
+            added++;
+          }
+        });
+
+        localStorage.setItem(SURVEY_STORAGE_KEY, JSON.stringify(surveyData));
+        document.getElementById('pesq-import-box').value = '';
+        renderSurveyStats();
+
+        if (added > 0) {
+          showToast(`🎉 +${added} entrevista(s) somada(s)! Total agora: ${surveyData.length}.`);
+        } else {
+          showToast('Essas entrevistas já estavam somadas na sua estatística.');
+        }
+      } catch (e) {
+        showToast('Erro ao ler o código. Verifique se copiou a mensagem completa.');
+      }
+    }
+
     function renderSurveyStats() {
       const total = surveyData.length;
       const badge = document.getElementById('pesq-count-badge');
       const meta = document.getElementById('pesq-stats-meta');
+      const breakdown = document.getElementById('pesq-researcher-breakdown');
       const box = document.getElementById('pesq-stats-container');
       if (badge) badge.textContent = total;
       if (meta) meta.textContent = `Total de produtores entrevistados: ${total} • Atualizado em ${new Date().toLocaleDateString('pt-BR')}`;
+
+      if (breakdown) {
+        if (total === 0) {
+          breakdown.textContent = '';
+        } else {
+          const byRes = {};
+          surveyData.forEach(item => {
+            const r = item.researcher || 'Pesquisador';
+            byRes[r] = (byRes[r] || 0) + 1;
+          });
+          const parts = Object.entries(byRes).map(([name, cnt]) => `${name}: ${cnt}`);
+          breakdown.textContent = `👥 Coletas por pesquisador: ${parts.join(' • ')}`;
+        }
+      }
+
       if (!box) return;
 
       if (total === 0) {
@@ -3565,9 +3764,9 @@
 
     function loadSampleSurveys() {
       surveyData = [
-        { id: 1, prodId: 'Produtor 01 - Campo Maior', researcher: 'Prof. Daniel', date: new Date().toLocaleDateString('pt-BR'), answers: { q1:'11 a 25 vacas', q2:'51 a 150 L/dia', q3:'Não sei calcular', q4:'Caderno de papel', q5:'Laticínio regional', q6:'Preço alto da ração', q7:'Às vezes', q8:'Apenas em emergências', q9:'Não possui resfriador', q10:'Sem sinal / Muito fraca', q11:'Sim, todos os dias', q12:'Parcialmente regularizado', q13:'Ouviu falar, mas tem dúvidas', q14:'Sim, muito interesse', q15:'Sim, com certeza' } },
-        { id: 2, prodId: 'Produtor 02 - Altos', researcher: 'Prof. Daniel', date: new Date().toLocaleDateString('pt-BR'), answers: { q1:'Até 10 vacas', q2:'Até 50 L/dia', q3:'Tenho apenas uma noção', q4:'De cabeça (não anota)', q5:'Cooperativa / Associação', q6:'Falta de reserva (silagem/palma)', q7:'Não faz', q8:'Não possui', q9:'Tanque comunitário', q10:'Sinal instável (só 3G/4G)', q11:'Sim, todos os dias', q12:'Pendente / Não possui', q13:'Não conhece', q14:'Sim, muito interesse', q15:'Sim, com ajuda inicial' } },
-        { id: 3, prodId: 'Produtor 03 - José de Freitas', researcher: 'Prof. Daniel', date: new Date().toLocaleDateString('pt-BR'), answers: { q1:'11 a 25 vacas', q2:'151 a 300 L/dia', q3:'Não sei calcular', q4:'Caderno de papel', q5:'Laticínio regional', q6:'Preço alto da ração', q7:'Sim, sempre', q8:'Sim, fixo/regular', q9:'Tanque próprio', q10:'Sem sinal / Muito fraca', q11:'Sim, todos os dias', q12:'Tudo em dia', q13:'Ouviu falar, mas tem dúvidas', q14:'Sim, muito interesse', q15:'Sim, com certeza' } }
+        { id: 'demo_1', prodId: 'Produtor 01 - Campo Maior', researcher: 'Prof. Daniel', date: new Date().toLocaleDateString('pt-BR'), answers: { q1:'11 a 25 vacas', q2:'51 a 150 L/dia', q3:'Não sei calcular', q4:'Caderno de papel', q5:'Laticínio regional', q6:'Preço alto da ração', q7:'Às vezes', q8:'Apenas em emergências', q9:'Não possui resfriador', q10:'Sem sinal / Muito fraca', q11:'Sim, todos os dias', q12:'Parcialmente regularizado', q13:'Ouviu falar, mas tem dúvidas', q14:'Sim, muito interesse', q15:'Sim, com certeza' } },
+        { id: 'demo_2', prodId: 'Produtor 02 - Altos', researcher: 'Lyanna Camila', date: new Date().toLocaleDateString('pt-BR'), answers: { q1:'Até 10 vacas', q2:'Até 50 L/dia', q3:'Tenho apenas uma noção', q4:'De cabeça (não anota)', q5:'Cooperativa / Associação', q6:'Falta de reserva (silagem/palma)', q7:'Não faz', q8:'Não possui', q9:'Tanque comunitário', q10:'Sinal instável (só 3G/4G)', q11:'Sim, todos os dias', q12:'Pendente / Não possui', q13:'Não conhece', q14:'Sim, muito interesse', q15:'Sim, com ajuda inicial' } },
+        { id: 'demo_3', prodId: 'Produtor 03 - José de Freitas', researcher: 'Pesquisador 3', date: new Date().toLocaleDateString('pt-BR'), answers: { q1:'11 a 25 vacas', q2:'151 a 300 L/dia', q3:'Não sei calcular', q4:'Caderno de papel', q5:'Laticínio regional', q6:'Preço alto da ração', q7:'Sim, sempre', q8:'Sim, fixo/regular', q9:'Tanque próprio', q10:'Sem sinal / Muito fraca', q11:'Sim, todos os dias', q12:'Tudo em dia', q13:'Ouviu falar, mas tem dúvidas', q14:'Sim, muito interesse', q15:'Sim, com certeza' } }
       ];
       localStorage.setItem(SURVEY_STORAGE_KEY, JSON.stringify(surveyData));
       renderSurveyStats();
