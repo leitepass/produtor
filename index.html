@@ -3467,20 +3467,20 @@
     function unlockResearch() {
       const code = (document.getElementById('pesq-code').value || '').trim().toUpperCase();
       const op = (document.getElementById('pesq-nome-op').value || 'Pesquisador LeitePass').trim();
-      if (code === 'PESQ2026' || code === 'LEITE2026') {
+      if (code === 'LATECPESQEQUIPE') {
         document.getElementById('pesq-active-name').textContent = op;
         document.getElementById('pesq-lock-card').style.display = 'none';
         document.getElementById('pesq-unlocked-area').style.display = 'block';
         renderSurveyStats();
         showToast('🔬 Área do Pesquisador liberada!');
       } else {
-        showToast('Código inválido. Para teste no Pitch, use: PESQ2026');
+        showToast('Código inválido. Verifique o código de acesso com a coordenação.');
       }
     }
 
     function unlockResearchDemo() {
       document.getElementById('pesq-nome-op').value = 'Prof. Daniel Carvalho';
-      document.getElementById('pesq-code').value = 'PESQ2026';
+      document.getElementById('pesq-code').value = 'LATECPESQEQUIPE';
       unlockResearch();
     }
 
