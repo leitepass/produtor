@@ -54,19 +54,14 @@
     }
 
     .header-top {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
+      display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 8px;
+      justify-content: center;
+      gap: 3px;
       max-width: 780px;
       margin: 0 auto;
-    }
-
-    .header-left {
-      justify-self: start;
-      display: flex;
-      align-items: center;
-      cursor: pointer;
+      text-align: center;
     }
 
     .brand-icon {
@@ -81,54 +76,38 @@
     }
 
     .header-title {
-      justify-self: center;
       text-align: center;
       cursor: pointer;
     }
 
     .header-title h1 {
-      font-size: 1.32rem;
+      font-size: 1.35rem;
       font-weight: 900;
       letter-spacing: -0.4px;
       line-height: 1.1;
       margin: 0;
     }
 
-    .header-right {
-      justify-self: end;
-      display: flex;
-      align-items: center;
-      max-width: 100%;
-    }
-
     .status-pill {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      padding: 5px 9px;
-      border-radius: 999px;
-      font-size: 0.68rem;
+      justify-content: center;
+      gap: 6px;
+      padding: 0;
+      border: none;
+      background: transparent;
+      font-size: 0.76rem;
       font-weight: 700;
       white-space: nowrap;
-      border: 1px solid rgba(255,255,255,0.25);
-      max-width: 100%;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    @media (min-width: 480px) {
-      .status-pill {
-        font-size: 0.74rem;
-        padding: 6px 10px;
-      }
     }
 
     .status-online {
-      background: rgba(22, 163, 74, 0.25);
+      background: transparent;
       color: #DCFCE7;
     }
 
     .status-offline {
-      background: rgba(202, 138, 4, 0.35);
+      background: transparent;
       color: #FEF9C3;
     }
 
@@ -784,9 +763,10 @@
 
     .lp-stats-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
       margin-bottom: 16px;
+      width: 100%;
     }
 
     .lp-stat {
@@ -794,10 +774,57 @@
       border: 1px solid rgba(255,255,255,0.22);
       border-radius: 12px;
       padding: 12px;
+      min-width: 0;
+      max-width: 100%;
+      overflow-wrap: break-word;
+      word-break: break-word;
     }
 
-    .lp-stat-label { font-size: 0.76rem; color: #DBEAFE; font-weight: 700; text-transform: uppercase; }
-    .lp-stat-val { font-size: 1.22rem; font-weight: 900; color: var(--white); margin-top: 3px; }
+    .lp-stat-label {
+      font-size: 0.76rem;
+      color: #DBEAFE;
+      font-weight: 700;
+      text-transform: uppercase;
+      line-height: 1.2;
+    }
+    .lp-stat-val {
+      font-size: 1.18rem;
+      font-weight: 900;
+      color: var(--white);
+      margin-top: 4px;
+      line-height: 1.2;
+      overflow-wrap: anywhere;
+    }
+
+    /* AJUSTE DE DIMENSÕES NO CELULAR (EVITA CORTE DOS QUADRADOS À DIREITA) */
+    @media (max-width: 480px) {
+      #leitepass-sheet,
+      #produtor-report-sheet {
+        padding: 16px 12px;
+        border-radius: 16px;
+        overflow: hidden;
+      }
+      .lp-title {
+        font-size: 1.28rem;
+      }
+      .lp-hero-number,
+      .lp-hero-prod-number {
+        font-size: 2rem;
+      }
+      .lp-stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .lp-stat {
+        padding: 10px 8px;
+      }
+      .lp-stat-label {
+        font-size: 0.68rem;
+      }
+      .lp-stat-val {
+        font-size: clamp(0.88rem, 3.8vw, 1.05rem);
+      }
+    }
 
     .lp-action-box {
       background: rgba(6, 24, 44, 0.75);
@@ -2638,23 +2665,12 @@
   <!-- CABEÇALHO FIXO COM SELO DE CONEXÃO -->
   <header>
     <div class="header-top">
-      <div class="header-left" onclick="goTab('tab-home')" title="Voltar ao Início">
-        <div class="brand-icon" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-            <path d="M12 2.5C12 2.5 6 9.5 6 14.5C6 17.8137 8.68629 20.5 12 20.5C15.3137 20.5 18 17.8137 18 14.5C18 9.5 12 2.5 12 2.5Z" fill="#0A2540"/>
-            <circle cx="16.5" cy="17.5" r="4.5" fill="#16A34A" stroke="#FFFFFF" stroke-width="1.5"/>
-            <path d="M14.7 17.5L16 18.8L18.4 16.2" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </div>
-      </div>
       <div class="header-title" onclick="goTab('tab-home')" title="Voltar ao Início">
         <h1>LeitePass</h1>
       </div>
-      <div class="header-right">
-        <div id="conn-badge" class="status-pill status-online">
-          <span class="dot"></span>
-          <span id="conn-text">Online (Voz ativada)</span>
-        </div>
+      <div id="conn-badge" class="status-pill status-online">
+        <span class="dot"></span>
+        <span id="conn-text">Online (Voz ativada)</span>
       </div>
     </div>
   </header>
