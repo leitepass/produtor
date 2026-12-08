@@ -2204,6 +2204,206 @@
       }
     }
 
+
+    /* TELA INICIAL PERSONALIZÁVEL (2 FIXOS + 4 PERSONALIZÁVEIS) E ÁREA DO PRODUTOR COMPACTA */
+    .home-grid-clean {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .square-tile {
+      position: relative;
+      background: var(--white);
+      border: 2px solid #DBEAFE;
+      border-radius: 16px;
+      padding: 18px 12px;
+      min-height: 122px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 10px;
+      box-shadow: var(--shadow);
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .square-tile:active {
+      transform: scale(0.97);
+    }
+    .square-tile-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      background: var(--blue-soft);
+      color: var(--blue-dark);
+      font-size: 1.65rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .square-tile-title {
+      font-size: 0.98rem;
+      font-weight: 900;
+      color: var(--blue-dark);
+      line-height: 1.2;
+    }
+    .square-tile.full-row {
+      grid-column: 1 / -1;
+      flex-direction: row;
+      min-height: 70px;
+      padding: 14px 16px;
+      justify-content: flex-start;
+      text-align: left;
+      gap: 14px;
+    }
+    .square-tile.tile-blue-grad {
+      background: linear-gradient(135deg, #06182C 0%, #104E8B 55%, #1E88E5 100%);
+      border-color: #60A5FA;
+      color: var(--white);
+    }
+    .square-tile.tile-blue-grad .square-tile-icon {
+      background: rgba(255, 255, 255, 0.18);
+      color: var(--white);
+    }
+    .square-tile.tile-blue-grad .square-tile-title {
+      color: var(--white);
+    }
+    .square-tile.tile-buyer-grad {
+      background: linear-gradient(135deg, #111827 0%, #1E3A8A 100%);
+      border-color: #F59E0B;
+      color: var(--white);
+    }
+    .square-tile.tile-buyer-grad .square-tile-icon {
+      background: rgba(245, 158, 11, 0.22);
+      color: #FDE68A;
+    }
+    .square-tile.tile-buyer-grad .square-tile-title {
+      color: #FDE68A;
+    }
+    .square-tile.tile-empty {
+      background: #F8FBFF;
+      border: 2px dashed #93C5FD;
+      box-shadow: none;
+    }
+    .square-tile.tile-empty .square-tile-icon {
+      background: #E0F2FE;
+      color: var(--blue-mid);
+      font-size: 1.5rem;
+    }
+    .square-tile.tile-empty .square-tile-title {
+      color: var(--blue-mid);
+      font-size: 0.88rem;
+    }
+    .slot-edit-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid rgba(10, 37, 64, 0.16);
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--blue-dark);
+      font-size: 0.78rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 2;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    }
+    .slot-edit-btn:active {
+      transform: scale(0.92);
+    }
+    .custom-section-label {
+      grid-column: 1 / -1;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--gray-mid);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-top: 2px;
+      margin-bottom: -4px;
+      padding-left: 2px;
+    }
+
+    /* MODAL DE ESCOLHA DE ATALHO PERSONALIZÁVEL */
+    .picker-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 37, 64, 0.62);
+      z-index: 250;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .picker-modal.open {
+      display: flex;
+    }
+    .picker-box {
+      background: var(--white);
+      width: 100%;
+      max-width: 520px;
+      max-height: 82vh;
+      overflow-y: auto;
+      border-radius: 20px 20px 0 0;
+      padding: 18px 16px 22px;
+      box-shadow: 0 -8px 28px rgba(0,0,0,0.25);
+    }
+    .picker-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .picker-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .picker-opt {
+      background: #F8FAFC;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 12px;
+      padding: 12px 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      text-align: left;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--blue-dark);
+    }
+    .picker-opt:active {
+      background: var(--blue-soft);
+      border-color: var(--blue-light);
+    }
+    .picker-opt-ico {
+      font-size: 1.35rem;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+    }
+    .picker-remove-btn {
+      width: 100%;
+      margin-top: 12px;
+      padding: 11px;
+      border-radius: 10px;
+      border: 1.5px solid #FCA5A5;
+      background: #FEF2F2;
+      color: #991B1B;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
     /* ESTILO DE IMPRESSÃO / PDF NATIVO 100% OFFLINE */
     @media print {
       body {
@@ -2360,76 +2560,24 @@
         </button>
       </div>
 
-      <div class="home-grid">
-        <button type="button" class="home-tile" onclick="goTab('tab-produtor')">
-          <div class="home-tile-icon">👨‍🌾</div>
-          <div>
-            <div class="home-tile-title">Quem é o Produtor</div>
-            <div class="home-tile-desc">Dados da fazenda, tamanho do rebanho e entrega do leite.</div>
-          </div>
+      <div class="home-grid-clean">
+        <!-- 2 BOTÕES FIXOS LADO A LADO (NÃO PODEM SER ALTERADOS) -->
+        <button type="button" class="square-tile tile-blue-grad" onclick="goTab('tab-area-produtor')">
+          <div class="square-tile-icon">👨‍🌾</div>
+          <div class="square-tile-title">Área do Produtor</div>
         </button>
 
-        <button type="button" class="home-tile" onclick="goTab('tab-calc')">
-          <div class="home-tile-icon">🧮</div>
-          <div>
-            <div class="home-tile-title">Calculadora do Leite</div>
-            <div class="home-tile-desc">Descubra quanto custa cada litro, seu lucro e metas.</div>
-          </div>
+        <button type="button" class="square-tile tile-buyer-grad" onclick="goTab('tab-parceiros')">
+          <div class="square-tile-icon">👑</div>
+          <div class="square-tile-title">Área do Comprador</div>
         </button>
 
-        <button type="button" class="home-tile" onclick="goTab('tab-fin')">
-          <div class="home-tile-icon">📒</div>
-          <div>
-            <div class="home-tile-title">Caixa da Fazenda</div>
-            <div class="home-tile-desc">Anote gastos e vendas e mande o resumo para seu WhatsApp.</div>
-          </div>
-        </button>
-
-        <button type="button" class="home-tile" onclick="goTab('tab-dicas')">
-          <div class="home-tile-icon">💡</div>
-          <div>
-            <div class="home-tile-title">Dicas de Manejo</div>
-            <div class="home-tile-desc">Alimentação, queda do leite e como entregar melhor.</div>
-          </div>
-        </button>
-
-        <button type="button" class="home-tile" onclick="goTab('tab-cpf')">
-          <div class="home-tile-icon">✅</div>
-          <div>
-            <div class="home-tile-title">CPF do Gado</div>
-            <div class="home-tile-desc">Passo a passo simples para deixar seu rebanho regularizado.</div>
-          </div>
-        </button>
-
-        <button type="button" class="home-tile featured" onclick="goTab('tab-leitepass')">
-          <div class="home-tile-icon">🪪</div>
-          <div>
-            <div class="home-tile-title">Meu LeitePass</div>
-            <div class="home-tile-desc">Carta de apresentação da fazenda em PDF ou WhatsApp.</div>
-          </div>
-        </button>
-        <button type="button" class="home-tile instaleite-tile" onclick="goTab('tab-instaleite')">
-          <div class="instaleite-badge-icon" aria-hidden="true">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
-              <path d="M12 2.5C12 2.5 6 9.5 6 14.5C6 17.8137 8.68629 20.5 12 20.5C15.3137 20.5 18 17.8137 18 14.5C18 9.5 12 2.5 12 2.5Z" fill="#0A2540"/>
-              <circle cx="16.5" cy="17.5" r="4.5" fill="#16A34A" stroke="#FFFFFF" stroke-width="1.5"/>
-              <path d="M14.7 17.5L16 18.8L18.4 16.2" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </div>
-          <div>
-            <div class="home-tile-title">InstaLeite — Acesse nossa rede social</div>
-            <div class="home-tile-desc">Mural de frases dos produtores: compartilhe novidades, apresentação ou desafios da sua fazenda.</div>
-          </div>
-        </button>
-
-        <button type="button" class="home-tile premium-tile" onclick="goTab('tab-parceiros')">
-          <div class="home-tile-icon">👑</div>
-          <div>
-            <div class="home-tile-title">Comprador, Governo ou Veterinário (Passe Premium)</div>
-            <div class="home-tile-desc">Laticínios, prefeituras, Estado e médicos veterinários (passe vitalício): acesse produtores, rotas e aval sanitário.</div>
-          </div>
-        </button>
-
+        <div class="custom-section-label">Meus Atalhos Personalizáveis</div>
+        <!-- 4 ESPAÇOS PERSONALIZÁVEIS (SALVOS OFFLINE) -->
+        <div id="custom-slot-0" style="display:contents;"></div>
+        <div id="custom-slot-1" style="display:contents;"></div>
+        <div id="custom-slot-2" style="display:contents;"></div>
+        <div id="custom-slot-3" style="display:contents;"></div>
       </div>
 
       <!-- INÍCIO BOTÃO DEMO (REMOVER ESTE BLOCO APÓS O PITCH, SE DESEJAR) -->
@@ -2440,6 +2588,58 @@
         </div>
       </div>
       <!-- FIM BOTÃO DEMO -->
+    </section>
+
+    <!-- NOVA ABA: ÁREA DO PRODUTOR (BOTÕES COMPACTOS SEM SUBTÍTULOS; LEITEPASS E CPF DO GADO EM DESTAQUE AZUL DEGRADÊ) -->
+    <section id="tab-area-produtor" class="tab-section">
+      <button type="button" class="back-home-btn no-print" onclick="goTab('tab-home')">← Voltar ao Início</button>
+
+      <div class="home-grid-clean">
+        <button type="button" class="square-tile full-row" onclick="goTab('tab-produtor')">
+          <div class="square-tile-icon">👨‍🌾</div>
+          <div class="square-tile-title">Quem é o Produtor</div>
+        </button>
+
+        <button type="button" class="square-tile" onclick="goTab('tab-calc')">
+          <div class="square-tile-icon">🧮</div>
+          <div class="square-tile-title">Calculadoras</div>
+        </button>
+
+        <button type="button" class="square-tile" onclick="goTab('tab-fin')">
+          <div class="square-tile-icon">📒</div>
+          <div class="square-tile-title">Caixa da Fazenda</div>
+        </button>
+
+        <button type="button" class="square-tile" onclick="goTab('tab-dicas')">
+          <div class="square-tile-icon">💡</div>
+          <div class="square-tile-title">Dicas de Manejo</div>
+        </button>
+
+        <button type="button" class="square-tile" onclick="goTab('tab-noticias')">
+          <div class="square-tile-icon">📰</div>
+          <div class="square-tile-title">Notícias</div>
+        </button>
+
+        <button type="button" class="square-tile" onclick="goTab('tab-lojinha')">
+          <div class="square-tile-icon">🛒</div>
+          <div class="square-tile-title">Lojinha</div>
+        </button>
+
+        <button type="button" class="square-tile" onclick="goTab('tab-duvidas')">
+          <div class="square-tile-icon">✨</div>
+          <div class="square-tile-title">Dúvidas</div>
+        </button>
+
+        <button type="button" class="square-tile tile-blue-grad" onclick="goTab('tab-leitepass')">
+          <div class="square-tile-icon">🪪</div>
+          <div class="square-tile-title">LeitePass</div>
+        </button>
+
+        <button type="button" class="square-tile tile-blue-grad" onclick="goTab('tab-cpf')">
+          <div class="square-tile-icon">✅</div>
+          <div class="square-tile-title">CPF do Gado</div>
+        </button>
+      </div>
     </section>
 
     <!-- ABA 1: PERFIL DO PRODUTOR -->
@@ -4191,6 +4391,23 @@
 
   </main>
 
+  <!-- MODAL DE PERSONALIZAÇÃO DOS 4 ATALHOS DA TELA INICIAL -->
+  <div id="slot-picker-modal" class="picker-modal no-print" onclick="if(event.target===this) closeSlotPicker()">
+    <div class="picker-box">
+      <div class="picker-header">
+        <strong id="picker-modal-title" style="color:var(--blue-dark); font-size:1.05rem;">Personalizar Atalho</strong>
+        <button type="button" onclick="closeSlotPicker()" style="border:none; background:none; font-size:1.3rem; font-weight:800; cursor:pointer;">✕</button>
+      </div>
+      <p style="font-size:0.82rem; color:var(--gray-mid); margin-bottom:12px;">
+        Escolha o atalho para este botão. Opções já usadas nos outros botões ficam ocultas automaticamente.
+      </p>
+      <div id="picker-options-grid" class="picker-grid"></div>
+      <button type="button" id="picker-remove-btn" class="picker-remove-btn" style="display:none;" onclick="clearActiveSlot()">
+        🗑️ Remover atalho deste botão
+      </button>
+    </div>
+  </div>
+
   <!-- MODAL TECLADO NUMÉRICO GRANDE (PARA USO RÁPIDO OFFLINE) -->
   <div id="numpad-modal" class="numpad-modal no-print">
     <div class="numpad-box">
@@ -5119,6 +5336,7 @@
 
     function clearAllData() {
       localStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem(CUSTOM_SLOTS_KEY);
       location.reload();
     }
     /* FIM FUNÇÕES DEMO */
@@ -6092,8 +6310,120 @@
       });
     }
 
+    // === TELA INICIAL PERSONALIZÁVEL (4 BOTÕES SALVOS OFFLINE E SEM REPETIÇÃO) ===
+    const CUSTOM_SLOTS_KEY = 'leitepass_custom_slots_v1';
+    const INSTALEITE_SVG = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 2.5C12 2.5 6 9.5 6 14.5C6 17.8137 8.68629 20.5 12 20.5C15.3137 20.5 18 17.8137 18 14.5C18 9.5 12 2.5 12 2.5Z" fill="#FFFFFF"/><circle cx="16.5" cy="17.5" r="4.5" fill="#16A34A" stroke="#06182C" stroke-width="1.5"/><path d="M14.7 17.5L16 18.8L18.4 16.2" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+    const CUSTOM_SHORTCUTS = [
+      { key: 'instaleite', title: 'InstaLeite', tab: 'tab-instaleite', iconHtml: INSTALEITE_SVG, pickerIcon: '💬', styleClass: 'tile-blue-grad' },
+      { key: 'leitepass', title: 'LeitePass', tab: 'tab-leitepass', iconHtml: '🪪', pickerIcon: '🪪', styleClass: 'tile-blue-grad' },
+      { key: 'cpf', title: 'CPF do Gado', tab: 'tab-cpf', iconHtml: '✅', pickerIcon: '✅', styleClass: 'tile-blue-grad' },
+      { key: 'produtor', title: 'Quem é o Produtor', tab: 'tab-produtor', iconHtml: '👨‍🌾', pickerIcon: '👨‍🌾', styleClass: '' },
+      { key: 'calc', title: 'Calculadoras', tab: 'tab-calc', iconHtml: '🧮', pickerIcon: '🧮', styleClass: '' },
+      { key: 'fin', title: 'Caixa da Fazenda', tab: 'tab-fin', iconHtml: '📒', pickerIcon: '📒', styleClass: '' },
+      { key: 'dicas', title: 'Dicas de Manejo', tab: 'tab-dicas', iconHtml: '💡', pickerIcon: '💡', styleClass: '' },
+      { key: 'noticias', title: 'Notícias', tab: 'tab-noticias', iconHtml: '📰', pickerIcon: '📰', styleClass: '' },
+      { key: 'lojinha', title: 'Lojinha', tab: 'tab-lojinha', iconHtml: '🛒', pickerIcon: '🛒', styleClass: '' },
+      { key: 'duvidas', title: 'Dúvidas', tab: 'tab-duvidas', iconHtml: '✨', pickerIcon: '✨', styleClass: '' },
+      { key: 'sobre', title: 'Sobre / Pesq.', tab: 'tab-sobre', iconHtml: 'ℹ️', pickerIcon: 'ℹ️', styleClass: '' }
+    ];
+
+    let customSlots = [null, null, null, null];
+    let activeSlotIndex = null;
+
+    function loadCustomSlots() {
+      const raw = localStorage.getItem(CUSTOM_SLOTS_KEY);
+      if (raw) {
+        try {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length === 4) {
+            customSlots = parsed;
+          }
+        } catch (e) {}
+      }
+      renderCustomSlots();
+    }
+
+    function saveCustomSlots() {
+      localStorage.setItem(CUSTOM_SLOTS_KEY, JSON.stringify(customSlots));
+    }
+
+    function renderCustomSlots() {
+      for (let i = 0; i < 4; i++) {
+        const container = document.getElementById(`custom-slot-${i}`);
+        if (!container) continue;
+        const key = customSlots[i];
+        const opt = CUSTOM_SHORTCUTS.find(o => o.key === key);
+
+        if (!opt) {
+          container.innerHTML = `
+            <button type="button" class="square-tile tile-empty" onclick="openSlotPicker(${i})">
+              <div class="square-tile-icon">➕</div>
+              <div class="square-tile-title">Personalizar</div>
+            </button>
+          `;
+        } else {
+          container.innerHTML = `
+            <button type="button" class="square-tile ${opt.styleClass}" onclick="goTab('${opt.tab}')">
+              <span class="slot-edit-btn" role="button" tabindex="0" onclick="event.stopPropagation(); openSlotPicker(${i})" title="Alterar atalho">✏️</span>
+              <div class="square-tile-icon">${opt.iconHtml}</div>
+              <div class="square-tile-title">${opt.title}</div>
+            </button>
+          `;
+        }
+      }
+    }
+
+    function openSlotPicker(slotIdx) {
+      activeSlotIndex = slotIdx;
+      const modal = document.getElementById('slot-picker-modal');
+      const titleEl = document.getElementById('picker-modal-title');
+      const grid = document.getElementById('picker-options-grid');
+      const rmBtn = document.getElementById('picker-remove-btn');
+
+      titleEl.textContent = `Personalizar Atalho ${slotIdx + 1}`;
+      const usedInOtherSlots = new Set(customSlots.filter((k, idx) => k && idx !== slotIdx));
+
+      const available = CUSTOM_SHORTCUTS.filter(o => !usedInOtherSlots.has(o.key));
+      grid.innerHTML = available.map(o => `
+        <button type="button" class="picker-opt" onclick="selectSlotOption('${o.key}')">
+          <span class="picker-opt-ico">${o.pickerIcon}</span>
+          <span>${o.title}</span>
+        </button>
+      `).join('');
+
+      rmBtn.style.display = customSlots[slotIdx] ? 'block' : 'none';
+      modal.classList.add('open');
+    }
+
+    function closeSlotPicker() {
+      const modal = document.getElementById('slot-picker-modal');
+      if (modal) modal.classList.remove('open');
+      activeSlotIndex = null;
+    }
+
+    function selectSlotOption(key) {
+      if (activeSlotIndex === null) return;
+      customSlots[activeSlotIndex] = key;
+      saveCustomSlots();
+      renderCustomSlots();
+      closeSlotPicker();
+      const opt = CUSTOM_SHORTCUTS.find(o => o.key === key);
+      showToast(`✅ Atalho "${opt ? opt.title : key}" salvo offline!`);
+    }
+
+    function clearActiveSlot() {
+      if (activeSlotIndex === null) return;
+      customSlots[activeSlotIndex] = null;
+      saveCustomSlots();
+      renderCustomSlots();
+      closeSlotPicker();
+      showToast('🗑️ Atalho removido.');
+    }
+
     updateOnlineStatus();
     loadAll();
+    loadCustomSlots();
     initSurveyForm();
     initVetAudit();
     loadMilkTimer();
