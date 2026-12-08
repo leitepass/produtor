@@ -2166,6 +2166,43 @@
       text-overflow: ellipsis;
       white-space: nowrap;
     }
+    .story-item.story-insta .story-ring {
+      background: linear-gradient(135deg, #16A34A 0%, #38BDF8 50%, #0A2540 100%);
+      box-shadow: 0 4px 14px rgba(30, 136, 229, 0.35);
+    }
+    .story-item.story-insta .story-circle {
+      background: linear-gradient(135deg, #06182C 0%, #104E8B 100%);
+      color: var(--white);
+    }
+    .story-item.story-insta .story-label {
+      color: var(--blue-mid);
+      font-weight: 900;
+    }
+    nav.bottom-nav,
+    .mobile-menu-bar,
+    .mobile-menu-backdrop {
+      display: none !important;
+    }
+    body {
+      padding-bottom: 28px !important;
+    }
+    /* NO COMPUTADOR: BOLINHAS ESTÁTICAS EM GRADE 6x2 (SEM ROLAGEM HORIZONTAL) */
+    @media (min-width: 720px) {
+      .stories-strip {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 14px 10px;
+        overflow-x: visible;
+        justify-items: center;
+        padding: 8px 4px 14px;
+      }
+      .story-item {
+        width: 100%;
+      }
+      .story-label {
+        max-width: 96px;
+      }
+    }
 
     /* ESTILO DE IMPRESSÃO / PDF NATIVO 100% OFFLINE */
     @media print {
@@ -2225,6 +2262,17 @@
     <section id="tab-home" class="tab-section active">
       <!-- BARRA DE STORIES ESTILO INSTAGRAM (ARRASTÁVEL HORIZONTALMENTE) -->
       <div class="stories-strip no-print" aria-label="Acesso rápido estilo Stories">
+        <button type="button" class="story-item story-insta" onclick="goTab('tab-instaleite')">
+          <span class="story-ring"><span class="story-circle">
+            <svg viewBox="0 0 24 24" fill="none" style="stroke:none;">
+              <path d="M12 2.5C12 2.5 6 9.5 6 14.5C6 17.8137 8.68629 20.5 12 20.5C15.3137 20.5 18 17.8137 18 14.5C18 9.5 12 2.5 12 2.5Z" fill="#FFFFFF"/>
+              <circle cx="16.5" cy="17.5" r="4.5" fill="#16A34A" stroke="#06182C" stroke-width="1.5"/>
+              <path d="M14.7 17.5L16 18.8L18.4 16.2" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span></span>
+          <span class="story-label">InstaLeite</span>
+        </button>
+
         <button type="button" class="story-item" onclick="goTab('tab-produtor')">
           <span class="story-ring"><span class="story-circle">
             <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg>
@@ -2253,11 +2301,11 @@
           <span class="story-label">Dicas</span>
         </button>
 
-        <button type="button" class="story-item" onclick="goTab('tab-duvidas')">
+        <button type="button" class="story-item" onclick="goTab('tab-noticias')">
           <span class="story-ring"><span class="story-circle">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M10 6h8M10 10h8M10 14h4"/></svg>
           </span></span>
-          <span class="story-label">Dúvidas</span>
+          <span class="story-label">Notícias</span>
         </button>
 
         <button type="button" class="story-item" onclick="goTab('tab-lojinha')">
@@ -2267,11 +2315,11 @@
           <span class="story-label">Lojinha</span>
         </button>
 
-        <button type="button" class="story-item" onclick="goTab('tab-noticias')">
+        <button type="button" class="story-item" onclick="goTab('tab-leitepass')">
           <span class="story-ring"><span class="story-circle">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M10 6h8M10 10h8M10 14h4"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h6M7 16h8"/></svg>
           </span></span>
-          <span class="story-label">Notícia</span>
+          <span class="story-label">Leite Pass</span>
         </button>
 
         <button type="button" class="story-item" onclick="goTab('tab-cpf')">
@@ -2281,18 +2329,25 @@
           <span class="story-label">CPF Gado</span>
         </button>
 
-        <button type="button" class="story-item" onclick="goTab('tab-leitepass')">
-          <span class="story-ring"><span class="story-circle">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h6M7 16h8"/></svg>
-          </span></span>
-          <span class="story-label">Leite Pass</span>
-        </button>
-
         <button type="button" class="story-item" onclick="goTab('tab-parceiros')">
           <span class="story-ring"><span class="story-circle">
             <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/><path d="M9 9v.01M9 12v.01M9 15v.01M9 18v.01"/></svg>
           </span></span>
           <span class="story-label">Parceiros</span>
+        </button>
+
+        <button type="button" class="story-item" onclick="goTab('tab-duvidas')">
+          <span class="story-ring"><span class="story-circle">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </span></span>
+          <span class="story-label">Dúvidas</span>
+        </button>
+
+        <button type="button" class="story-item" onclick="goTab('tab-sobre')">
+          <span class="story-ring"><span class="story-circle">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          </span></span>
+          <span class="story-label">Sobre / Pesq.</span>
         </button>
       </div>
 
@@ -2375,13 +2430,6 @@
           </div>
         </button>
 
-        <button type="button" class="home-tile about-tile" onclick="goTab('tab-sobre')">
-          <div class="home-tile-icon" style="background:#E2E8F0; color:#0A2540;">ℹ️</div>
-          <div>
-            <div class="home-tile-title">Sobre o LeitePass & Área do Pesquisador</div>
-            <div class="home-tile-desc">Equipe responsável, registro de propriedade privada e pesquisa estatística com produtores (acesso por código).</div>
-          </div>
-        </button>
       </div>
 
       <!-- INÍCIO BOTÃO DEMO (REMOVER ESTE BLOCO APÓS O PITCH, SE DESEJAR) -->
@@ -3986,9 +4034,14 @@
 
         <div class="team-grid">
           <div class="team-member">
-            <strong>Programação, Desenvolvimento e Responsáveis:</strong><br />
+            <strong>Programação e Desenvolvimento:</strong><br />
+            Daniel César Menêses de Carvalho
+          </div>
+          <div class="team-member">
+            <strong>Equipe LeitePass:</strong><br />
             Daniel César Menêses de Carvalho<br />
-            Lyanna Camila César Menêses de Carvalho
+            Lyanna Camila César Menêses de Carvalho<br />
+            Ana Angélica Fonseca Costa
           </div>
         </div>
 
@@ -4137,61 +4190,6 @@
     </section>
 
   </main>
-
-  <!-- BACKDROP DO MENU RETRÁTIL (CELULAR) -->
-  <div id="mobile-menu-backdrop" class="mobile-menu-backdrop no-print" onclick="closeMobileMenu()"></div>
-
-  <!-- NAVEGAÇÃO INFERIOR (GAVETA RETRÁTIL NO CELULAR E BARRA 10x1 NO COMPUTADOR) -->
-  <nav id="bottom-nav" class="bottom-nav no-print" aria-label="Menu principal">
-    <button type="button" class="nav-btn" data-tab="tab-produtor" onclick="goTab('tab-produtor')">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg>
-      Produtor
-    </button>
-    <button type="button" class="nav-btn" data-tab="tab-calc" onclick="goTab('tab-calc')">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h2M14 10h2M8 14h2M14 14h2M8 18h8"/></svg>
-      Calcular
-    </button>
-    <button type="button" class="nav-btn" data-tab="tab-fin" onclick="goTab('tab-fin')">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-      Caixa
-    </button>
-    <button type="button" class="nav-btn" data-tab="tab-dicas" onclick="goTab('tab-dicas')">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>
-      Dicas
-    </button>
-    <button type="button" class="nav-btn" data-tab="tab-duvidas" onclick="goTab('tab-duvidas')">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-      Dúvidas
-    </button>
-    <button type="button" class="nav-btn" data-tab="tab-lojinha" onclick="goTab('tab-lojinha')">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-      Lojinha
-    </button>
-    <button type="button" class="nav-btn" data-tab="tab-noticias" onclick="goTab('tab-noticias')">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M10 6h8M10 10h8M10 14h4"/></svg>
-      Notícias
-    </button>
-    <button type="button" class="nav-btn" data-tab="tab-cpf" onclick="goTab('tab-cpf')">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-      CPF Gado
-    </button>
-    <button type="button" class="nav-btn" data-tab="tab-leitepass" onclick="goTab('tab-leitepass')">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h6M7 16h8"/></svg>
-      LeitePass
-    </button>
-    <button type="button" class="nav-btn" data-tab="tab-parceiros" onclick="goTab('tab-parceiros')">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/><path d="M9 9v.01M9 12v.01M9 15v.01M9 18v.01"/></svg>
-      Parceiros
-    </button>
-  </nav>
-
-  <!-- BOTÃO FIXO DE MENU NO CELULAR (CLICA PARA SUBIR/DESCER A BARRA) -->
-  <div class="mobile-menu-bar no-print">
-    <button type="button" id="mobile-menu-toggle" class="mobile-menu-toggle" onclick="toggleMobileMenu()" aria-expanded="false" aria-controls="bottom-nav">
-      <span id="mobile-menu-label">☰ Menu</span>
-      <span class="menu-arrow">▲</span>
-    </button>
-  </div>
 
   <!-- MODAL TECLADO NUMÉRICO GRANDE (PARA USO RÁPIDO OFFLINE) -->
   <div id="numpad-modal" class="numpad-modal no-print">
