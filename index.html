@@ -2979,6 +2979,122 @@
     body.dark-mode .lp-hero-prod-sub { color: #BAE6FD; }
     body.dark-mode .lp-hero-cost div { color: #E2E8F0 !important; }
 
+
+    /* HOSPITAL VETERINÁRIO (CRUZ HOSPITALAR + SELEÇÃO DE VETERINÁRIOS PREMIUM) */
+    .hosp-cross-icon {
+      background: #FEF2F2 !important;
+      border: 1.5px solid #FECACA;
+      color: #DC2626 !important;
+    }
+    .hosp-hero {
+      background: linear-gradient(135deg, #06182C 0%, #0D3B66 58%, #1E88E5 100%);
+      color: var(--white);
+      border-radius: 16px;
+      padding: 18px 16px;
+      margin-bottom: 14px;
+      border: 2px solid #93C5FD;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .hosp-hero-cross {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+    }
+    .vet-select-card {
+      background: var(--white);
+      border: 2px solid #E2E8F0;
+      border-radius: 14px;
+      padding: 13px 14px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
+      box-shadow: var(--shadow);
+    }
+    .vet-select-card:active {
+      transform: scale(0.99);
+    }
+    .vet-select-card.selected {
+      border-color: var(--green);
+      background: #F0FDF4;
+      box-shadow: 0 4px 14px rgba(22, 163, 74, 0.18);
+    }
+    .vet-select-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .vet-select-name {
+      font-size: 0.98rem;
+      font-weight: 900;
+      color: var(--blue-dark);
+    }
+    .vet-select-check {
+      font-size: 0.76rem;
+      font-weight: 900;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #E2E8F0;
+      color: var(--gray-dark);
+      white-space: nowrap;
+    }
+    .vet-select-card.selected .vet-select-check {
+      background: var(--green);
+      color: var(--white);
+    }
+    .hosp-textarea {
+      width: 100%;
+      min-height: 92px;
+      padding: 12px 14px;
+      font-size: 1rem;
+      font-weight: 600;
+      font-family: inherit;
+      border: 2px solid var(--gray-border);
+      border-radius: 10px;
+      background: var(--white);
+      color: var(--black);
+      resize: vertical;
+      outline: none;
+    }
+    .hosp-textarea:focus {
+      border-color: var(--blue-light);
+      background: #F8FBFF;
+    }
+    body.dark-mode .hosp-cross-icon {
+      background: rgba(220, 38, 38, 0.18) !important;
+      border-color: #7F1D1D;
+    }
+    body.dark-mode .vet-select-card {
+      background: linear-gradient(150deg, #0B0F17 0%, #131A26 100%);
+      border-color: #243044;
+      color: #F1F5F9;
+    }
+    body.dark-mode .vet-select-card.selected {
+      background: linear-gradient(150deg, #071A12 0%, #0D291C 100%);
+      border-color: #16A34A;
+    }
+    body.dark-mode .vet-select-name {
+      color: #F8FAFC;
+    }
+    body.dark-mode .vet-select-check {
+      background: #1E293B;
+      color: #CBD5E1;
+    }
+    body.dark-mode .vet-select-card.selected .vet-select-check {
+      background: #16A34A;
+      color: #FFFFFF;
+    }
+
     /* ESTILO DE IMPRESSÃO / PDF NATIVO 100% OFFLINE */
     @media print {
       body {
@@ -3174,12 +3290,13 @@
       <!-- FIM BOTÃO DEMO -->
     </section>
 
-    <!-- NOVA ABA: ÁREA DO PRODUTOR (BOTÕES COMPACTOS SEM SUBTÍTULOS; LEITEPASS E CPF DO GADO EM DESTAQUE AZUL DEGRADÊ) -->
+    <!-- NOVA ABA: ÁREA DO PRODUTOR (GRADE SIMÉTRICA 2 COLUNAS + HOSPITAL VETERINÁRIO) -->
     <section id="tab-area-produtor" class="tab-section">
       <button type="button" class="back-home-btn no-print" onclick="goTab('tab-home')">← Voltar ao Início</button>
 
       <div class="home-grid-clean">
-        <button type="button" class="square-tile full-row" onclick="goTab('tab-produtor')">
+        <!-- Linha 1: Quem é o Produtor | Calculadoras -->
+        <button type="button" class="square-tile" onclick="goTab('tab-produtor')">
           <div class="square-tile-icon">👨‍🌾</div>
           <div class="square-tile-title">Quem é o Produtor</div>
         </button>
@@ -3189,6 +3306,7 @@
           <div class="square-tile-title">Calculadoras</div>
         </button>
 
+        <!-- Linha 2: Caixa da Fazenda | Dicas de Manejo -->
         <button type="button" class="square-tile" onclick="goTab('tab-fin')">
           <div class="square-tile-icon">📒</div>
           <div class="square-tile-title">Caixa da Fazenda</div>
@@ -3199,14 +3317,10 @@
           <div class="square-tile-title">Dicas de Manejo</div>
         </button>
 
+        <!-- Linha 3: Notícias | Dúvidas -->
         <button type="button" class="square-tile" onclick="goTab('tab-noticias')">
           <div class="square-tile-icon">📰</div>
           <div class="square-tile-title">Notícias</div>
-        </button>
-
-        <button type="button" class="square-tile" onclick="goTab('tab-lojinha')">
-          <div class="square-tile-icon">🛒</div>
-          <div class="square-tile-title">Lojinha</div>
         </button>
 
         <button type="button" class="square-tile" onclick="goTab('tab-duvidas')">
@@ -3214,6 +3328,23 @@
           <div class="square-tile-title">Dúvidas</div>
         </button>
 
+        <!-- Linha 4: Lojinha | Hospital Veterinário -->
+        <button type="button" class="square-tile" onclick="goTab('tab-lojinha')">
+          <div class="square-tile-icon">🛒</div>
+          <div class="square-tile-title">Lojinha</div>
+        </button>
+
+        <button type="button" class="square-tile" onclick="goTab('tab-hosp-vet')">
+          <div class="square-tile-icon hosp-cross-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+              <rect x="9.2" y="3" width="5.6" height="18" rx="1.6" fill="#DC2626"/>
+              <rect x="3" y="9.2" width="18" height="5.6" rx="1.6" fill="#DC2626"/>
+            </svg>
+          </div>
+          <div class="square-tile-title">Hospital Veterinário</div>
+        </button>
+
+        <!-- Linha 5: LeitePass | CPF do Gado (Destaque Azul Degradê) -->
         <button type="button" class="square-tile tile-blue-grad" onclick="goTab('tab-leitepass')">
           <div class="square-tile-icon">🪪</div>
           <div class="square-tile-title">LeitePass</div>
@@ -4406,17 +4537,17 @@
 
           <div class="form-group">
             <label for="vet-nome">Nome do Médico Veterinário (RT)</label>
-            <input type="text" id="vet-nome" placeholder="Ex.: Dr. Marcos Vinícius" oninput="saveAll()" />
+            <input type="text" id="vet-nome" placeholder="Ex.: Dr. Marcos Vinícius" oninput="saveAll(); saveVetProfile()" />
           </div>
 
           <div class="grid-2">
             <div class="form-group">
               <label for="vet-crmv">Registro Profissional (CRMV)</label>
-              <input type="text" id="vet-crmv" placeholder="Ex.: CRMV-PI 2451" oninput="saveAll()" />
+              <input type="text" id="vet-crmv" placeholder="Ex.: CRMV-PI 2451" oninput="saveAll(); saveVetProfile()" />
             </div>
             <div class="form-group">
               <label for="vet-raio">Raio de Recomendação (km)</label>
-              <input type="number" id="vet-raio" placeholder="Ex.: 60" oninput="saveAll()" />
+              <input type="number" id="vet-raio" placeholder="Ex.: 60" oninput="saveAll(); saveVetProfile()" />
             </div>
           </div>
 
@@ -4431,7 +4562,7 @@
             </div>
             <div class="form-group">
               <label for="vet-esp">Atuação Principal</label>
-              <select id="vet-esp">
+              <select id="vet-esp" onchange="saveVetProfile()">
                 <option value="Clínica e Sanidade Bovina (Leite)">Clínica e Sanidade Bovina (Leite)</option>
                 <option value="Gestão PQFL / IN 76 e 77">Gestão PQFL / IN 76 e 77</option>
                 <option value="Controle de Mastite (CMT) e Qualidade">Controle de Mastite (CMT) e Qualidade</option>
@@ -4439,9 +4570,15 @@
             </div>
           </div>
 
-          <div class="form-group">
-            <label for="vet-cidade">Cidade Base</label>
-            <input type="text" id="vet-cidade" placeholder="Ex.: Campo Maior - PI" />
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="vet-cidade">Cidade Base</label>
+              <input type="text" id="vet-cidade" placeholder="Ex.: Campo Maior - PI" oninput="saveVetProfile()" />
+            </div>
+            <div class="form-group">
+              <label for="vet-whats">WhatsApp para Chamados (com DDD)</label>
+              <input type="text" id="vet-whats" inputmode="tel" maxlength="16" placeholder="Ex.: (86) 99911-2233" oninput="saveVetProfile()" />
+            </div>
           </div>
 
           <button type="button" class="btn btn-whatsapp" onclick="submitPartner('Veterinário')">
@@ -5019,6 +5156,75 @@
       </div>
     </section>
 
+
+    <!-- ABA: HOSPITAL VETERINÁRIO — CHAMAR UM VETERINÁRIO (VINCULADO AO PASSE PREMIUM/VITALÍCIO) -->
+    <section id="tab-hosp-vet" class="tab-section">
+      <button type="button" class="back-home-btn no-print" onclick="goTab('tab-area-produtor')">← Voltar à Área do Produtor</button>
+
+      <div class="hosp-hero">
+        <div class="hosp-hero-cross" aria-hidden="true">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none">
+            <rect x="9.2" y="3" width="5.6" height="18" rx="1.6" fill="#DC2626"/>
+            <rect x="3" y="9.2" width="18" height="5.6" rx="1.6" fill="#DC2626"/>
+          </svg>
+        </div>
+        <div>
+          <h2 style="font-size:1.28rem; font-weight:900; line-height:1.15;">Hospital Veterinário</h2>
+          <p style="font-size:0.84rem; color:#DBEAFE; margin-top:4px;">
+            Chame um Médico Veterinário (Passe Premium / Vitalício) que atende dentro do raio da sua fazenda.
+          </p>
+        </div>
+      </div>
+
+      <!-- PASSO 1: DESCREVER O PROBLEMA (COM DIGITAÇÃO POR VOZ) -->
+      <div class="card">
+        <div class="card-title">📝 1. Qual é o problema ou motivo do chamado?</div>
+        <p class="card-sub">Escreva ou toque no microfone para narrar o problema. Esse relato será enviado automaticamente na mensagem para o veterinário escolhido.</p>
+
+        <div class="input-row" style="align-items:flex-start;">
+          <textarea id="hosp-problema" class="hosp-textarea" placeholder="Ex.: Vaca com teto inchado e leite com caroços no teste da caneca, ou preciso agendar vacina de brucelose..."></textarea>
+          <button type="button" class="btn-voice" style="margin-top:2px;" onclick="startVoice('hosp-problema', false)" title="Falar problema por voz">🎤</button>
+        </div>
+
+        <div class="ai-quick-tags" style="margin-top:10px; margin-bottom:0;">
+          <button type="button" class="ai-qtag" onclick="fillHospProblem('Suspeita de mastite (caroços no teste da caneca / úbere inchado).')">🩺 Mastite</button>
+          <button type="button" class="ai-qtag" onclick="fillHospProblem('Queda brusca na produção de leite em vacas em lactação.')">📉 Queda de leite</button>
+          <button type="button" class="ai-qtag" onclick="fillHospProblem('Agendamento de vacinação obrigatória (Brucelose / Raiva / Clostridioses).')">💉 Vacinação</button>
+          <button type="button" class="ai-qtag" onclick="fillHospProblem('Atendimento de urgência (parto difícil ou animal prostrado).')">🚨 Emergência</button>
+        </div>
+      </div>
+
+      <!-- PASSO 2: ESCOLHER VETERINÁRIO DENTRO DO RAIO DE ATUAÇÃO -->
+      <div class="card">
+        <div class="card-title">🩺 2. Escolha um Veterinário Disponível na Sua Região</div>
+        <p id="hosp-radius-info" class="card-sub">
+          Mostrando veterinários com Passe Premium / Vitalício cujo raio de atuação cobre a sua cidade.
+        </p>
+
+        <div id="hosp-vets-list"></div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:10px; flex-wrap:wrap;">
+          <label style="display:inline-flex; align-items:center; gap:6px; font-size:0.82rem; font-weight:700; cursor:pointer;">
+            <input type="checkbox" id="hosp-show-all" onchange="renderHospitalVets()" style="width:16px; height:16px; accent-color:var(--blue-dark);" />
+            Mostrar também veterinários fora do raio imediato
+          </label>
+          <button type="button" class="btn-demo" onclick="goTab('tab-parceiros'); switchRole('vet');">
+            🩺 Sou Veterinário (Cadastrar)
+          </button>
+        </div>
+      </div>
+
+      <!-- PASSO 3: BOTÃO DE ENVIO DIRETO NO WHATSAPP DO VETERINÁRIO SELECIONADO -->
+      <div id="hosp-send-card" class="card no-print" style="display:none; border:2px solid var(--green);">
+        <div style="font-size:0.84rem; font-weight:800; color:var(--green); margin-bottom:8px;" id="hosp-selected-summary">
+          ✅ Veterinário selecionado
+        </div>
+        <button type="button" class="btn btn-whatsapp" onclick="sendHospitalVetWhatsApp()">
+          📲 Enviar Chamado para o WhatsApp do Veterinário
+        </button>
+      </div>
+    </section>
+
   </main>
 
   <!-- MODAL DE PERSONALIZAÇÃO DOS 4 ATALHOS DA TELA INICIAL -->
@@ -5168,6 +5374,7 @@
       if (tabId === 'tab-leitepass') updateLeitePass();
       if (tabId === 'tab-instaleite') renderInstaLeite();
       if (tabId === 'tab-notificacoes') renderNotifications();
+      if (tabId === 'tab-hosp-vet') renderHospitalVets();
       if (tabId === 'tab-painel-premium') { renderMyFarmInPremium(); updateRouteSelection(); }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -6494,6 +6701,10 @@
 
       document.getElementById('vet-nome').value = 'Dr. Marcos Vinícius';
       document.getElementById('vet-crmv').value = 'CRMV-PI 2451';
+      document.getElementById('vet-raio').value = '60';
+      document.getElementById('vet-cidade').value = 'Campo Maior - PI';
+      if (document.getElementById('vet-whats')) document.getElementById('vet-whats').value = '(86) 99911-2233';
+      saveVetProfile(true);
       document.getElementById('vet-fazenda-aval').value = document.getElementById('p-fazenda').value || 'Fazenda Carnaúba Leiteira';
       document.getElementById('vac-bruc').value = fmtIso(diasAtras(90));
       document.getElementById('vac-raiva').value = fmtIso(diasAtras(60));
@@ -6638,18 +6849,21 @@
           `• Exigência documental: ${doc}\n\n` +
           `_Desejo receber a chave de acesso aos produtores regularizados e relatórios do LeitePass._`;
       } else if (tipo === 'Veterinário') {
+        saveVetProfile(true);
         const nome = document.getElementById('vet-nome').value || 'Não informado';
         const crmv = document.getElementById('vet-crmv').value || 'Não informado';
         const raio = document.getElementById('vet-raio').value || 'Não informado';
         const cid = document.getElementById('vet-cidade').value || 'Não informado';
+        const whats = document.getElementById('vet-whats') ? (document.getElementById('vet-whats').value || 'Não informado') : 'Não informado';
         const esp = document.getElementById('vet-esp').value;
         msg = `*🩺 SOLICITAÇÃO PASSE VITALÍCIO — VETERINÁRIO*\n` +
           `• Profissional: ${nome}\n` +
           `• Registro (CRMV): ${crmv}\n` +
           `• Cidade Base: ${cid}\n` +
+          `• WhatsApp para Chamados: ${whats}\n` +
           `• Raio de Recomendação: ${raio} km\n` +
           `• Especialidade: ${esp}\n\n` +
-          `_Desejo ativar meu Passe Vitalício no LeitePass para ser recomendado e emitir Aval Saudável às fazendas._`;
+          `_Desejo ativar meu Passe Vitalício no LeitePass para ser recomendado no Hospital Veterinário e emitir Aval Saudável às fazendas._`;
       } else {
         const orgao = document.getElementById('gov-orgao').value || 'Não informado';
         const prog = document.getElementById('gov-prog').value;
@@ -7009,6 +7223,7 @@
       { key: 'dicas', title: 'Dicas de Manejo', tab: 'tab-dicas', iconHtml: '💡', pickerIcon: '💡', styleClass: '' },
       { key: 'noticias', title: 'Notícias', tab: 'tab-noticias', iconHtml: '📰', pickerIcon: '📰', styleClass: '' },
       { key: 'lojinha', title: 'Lojinha', tab: 'tab-lojinha', iconHtml: '🛒', pickerIcon: '🛒', styleClass: '' },
+      { key: 'hospvet', title: 'Hospital Veterinário', tab: 'tab-hosp-vet', iconHtml: '➕', pickerIcon: '🏥', styleClass: '' },
       { key: 'duvidas', title: 'Dúvidas', tab: 'tab-duvidas', iconHtml: '✨', pickerIcon: '✨', styleClass: '' },
       { key: 'sobre', title: 'Sobre / Pesq.', tab: 'tab-sobre', iconHtml: 'ℹ️', pickerIcon: 'ℹ️', styleClass: '' }
     ];
@@ -7133,7 +7348,8 @@
         slots: safeParse(CUSTOM_SLOTS_KEY),
         fridge: safeParse(FRIDGE_KEY),
         vet: safeParse(VET_STORAGE_KEY),
-        darkMode: localStorage.getItem(DARK_MODE_KEY) === '1'
+        darkMode: localStorage.getItem(DARK_MODE_KEY) === '1',
+        vetProfile: safeParse(VET_PROFILE_KEY)
       };
     }
 
@@ -7203,6 +7419,7 @@
       if (obj.fridge) localStorage.setItem(FRIDGE_KEY, JSON.stringify(obj.fridge));
       if (obj.vet) localStorage.setItem(VET_STORAGE_KEY, JSON.stringify(obj.vet));
       if (typeof obj.darkMode === 'boolean') { localStorage.setItem(DARK_MODE_KEY, obj.darkMode ? '1' : '0'); applyDarkMode(obj.darkMode); }
+      if (obj.vetProfile) { localStorage.setItem(VET_PROFILE_KEY, JSON.stringify(obj.vetProfile)); loadVetProfileInputs(); }
 
       loadAll();
       loadCustomSlots();
@@ -7731,6 +7948,282 @@
       applyDarkMode(saved === '1');
     }
 
+    // === HOSPITAL VETERINÁRIO — VINCULADO AOS VETERINÁRIOS PREMIUM / VITALÍCIO POR RAIO ===
+    const VET_PROFILE_KEY = 'leitepass_vet_profile_v1';
+    let selectedHospitalVetId = null;
+
+    // Base demonstrativa de veterinários com Passe Premium / Vitalício ativo
+    const PREMIUM_VETS_BASE = [
+      {
+        id: 'vet_base_1',
+        nome: 'Dr. Marcos Vinícius',
+        crmv: 'CRMV-PI 2451',
+        cidade: 'Campo Maior - PI',
+        raio: 60,
+        whats: '(86) 99911-2233',
+        esp: 'Clínica e Sanidade Bovina (Leite)',
+        plano: 'Passe Vitalício'
+      },
+      {
+        id: 'vet_base_2',
+        nome: 'Dra. Ana Paula Nogueira',
+        crmv: 'CRMV-PI 1890',
+        cidade: 'Altos - PI',
+        raio: 45,
+        whats: '(86) 99822-3344',
+        esp: 'Controle de Mastite (CMT) e Qualidade',
+        plano: 'Passe Premium'
+      },
+      {
+        id: 'vet_base_3',
+        nome: 'Dr. Rafael Mendes',
+        crmv: 'CRMV-PI 3104',
+        cidade: 'Teresina - PI',
+        raio: 90,
+        whats: '(86) 99733-4455',
+        esp: 'Gestão PQFL / IN 76 e 77',
+        plano: 'Passe Premium'
+      },
+      {
+        id: 'vet_base_4',
+        nome: 'Dra. Camila Fontenele',
+        crmv: 'CRMV-PI 2788',
+        cidade: 'Parnaíba - PI',
+        raio: 70,
+        whats: '(86) 99644-5566',
+        esp: 'Clínica e Sanidade Bovina (Leite)',
+        plano: 'Passe Vitalício'
+      }
+    ];
+
+    // Coordenadas aproximadas de cidades do Piauí para estimar distância real no filtro de raio
+    const PI_CITY_COORDS = {
+      'teresina': [-5.0892, -42.8019],
+      'campo maior': [-4.8286, -42.1686],
+      'altos': [-5.0394, -42.4608],
+      'jose de freitas': [-4.7547, -42.5756],
+      'uniao': [-4.5861, -42.8639],
+      'parnaiba': [-2.9055, -41.7754],
+      'sao jose do divino': [-3.8122, -41.8339],
+      'piracuruca': [-3.9289, -41.7092],
+      'piripiri': [-4.2733, -41.7769],
+      'pedro ii': [-4.4247, -41.4586],
+      'floriano': [-6.7669, -43.0225],
+      'picos': [-7.0772, -41.4669],
+      'luis correia': [-2.8789, -41.6672],
+      'buriti dos lopes': [-3.1753, -41.8672],
+      'valenca': [-6.4072, -41.7456],
+      'simplicio mendes': [-7.8539, -41.9103],
+      'paulistana': [-8.1419, -41.1489]
+    };
+
+    function normCityKey(str) {
+      return (str || '')
+        .toLowerCase()
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .split('-')[0].split('/')[0].trim();
+    }
+
+    function estimateDistanceKm(cityA, cityB) {
+      const kA = normCityKey(cityA);
+      const kB = normCityKey(cityB);
+      if (!kA || !kB) return 18;
+      if (kA === kB) return 8;
+      const cA = PI_CITY_COORDS[kA];
+      const cB = PI_CITY_COORDS[kB];
+      if (!cA || !cB) return 35;
+      const toRad = (deg) => deg * Math.PI / 180;
+      const R = 6371;
+      const dLat = toRad(cB[0] - cA[0]);
+      const dLon = toRad(cB[1] - cA[1]);
+      const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(cA[0])) * Math.cos(toRad(cB[0])) * Math.sin(dLon / 2) ** 2;
+      const km = Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)) * 1.18);
+      return Math.max(5, km);
+    }
+
+    function saveVetProfile(forceActive) {
+      const prev = loadVetProfileRaw() || {};
+      const profile = {
+        nome: (document.getElementById('vet-nome') ? document.getElementById('vet-nome').value : '').trim(),
+        crmv: (document.getElementById('vet-crmv') ? document.getElementById('vet-crmv').value : '').trim(),
+        raio: parseFloat(document.getElementById('vet-raio') ? document.getElementById('vet-raio').value : '') || 50,
+        cidade: (document.getElementById('vet-cidade') ? document.getElementById('vet-cidade').value : '').trim(),
+        whats: (document.getElementById('vet-whats') ? document.getElementById('vet-whats').value : '').trim(),
+        esp: document.getElementById('vet-esp') ? document.getElementById('vet-esp').value : 'Clínica e Sanidade Bovina (Leite)',
+        active: forceActive ? true : (prev.active || vetPassUnlocked || false)
+      };
+      localStorage.setItem(VET_PROFILE_KEY, JSON.stringify(profile));
+    }
+
+    function loadVetProfileRaw() {
+      try {
+        const r = localStorage.getItem(VET_PROFILE_KEY);
+        return r ? JSON.parse(r) : null;
+      } catch (e) { return null; }
+    }
+
+    function loadVetProfileInputs() {
+      const p = loadVetProfileRaw();
+      if (!p) return;
+      const setIf = (id, v) => { const el = document.getElementById(id); if (el && v) el.value = v; };
+      setIf('vet-nome', p.nome);
+      setIf('vet-crmv', p.crmv);
+      setIf('vet-raio', p.raio);
+      setIf('vet-cidade', p.cidade);
+      setIf('vet-whats', p.whats);
+      setIf('vet-esp', p.esp);
+    }
+
+    function getAllPremiumVets() {
+      const list = [...PREMIUM_VETS_BASE];
+      const custom = loadVetProfileRaw();
+      if (custom && custom.nome && custom.whats) {
+        const existsIdx = list.findIndex(v =>
+          v.crmv.toLowerCase() === (custom.crmv || '').toLowerCase() ||
+          v.nome.toLowerCase() === custom.nome.toLowerCase()
+        );
+        const customObj = {
+          id: 'vet_custom_local',
+          nome: custom.nome,
+          crmv: custom.crmv || 'CRMV Ativo',
+          cidade: custom.cidade || 'Campo Maior - PI',
+          raio: Math.max(5, parseFloat(custom.raio) || 50),
+          whats: custom.whats,
+          esp: custom.esp || 'Clínica e Sanidade Bovina (Leite)',
+          plano: 'Passe Vitalício (Cadastrado)'
+        };
+        if (existsIdx >= 0) list[existsIdx] = customObj;
+        else list.unshift(customObj);
+      }
+      return list;
+    }
+
+    function fillHospProblem(text) {
+      const el = document.getElementById('hosp-problema');
+      if (!el) return;
+      el.value = text;
+      el.focus();
+      showToast('📝 Descrição preenchida! Escolha o veterinário abaixo.');
+    }
+
+    function selectHospitalVet(vetId) {
+      selectedHospitalVetId = vetId;
+      renderHospitalVets();
+    }
+
+    function renderHospitalVets() {
+      const listEl = document.getElementById('hosp-vets-list');
+      const infoEl = document.getElementById('hosp-radius-info');
+      const sendCard = document.getElementById('hosp-send-card');
+      const selSummary = document.getElementById('hosp-selected-summary');
+      const showAll = document.getElementById('hosp-show-all') ? document.getElementById('hosp-show-all').checked : false;
+      if (!listEl) return;
+
+      const prodCity = (document.getElementById('p-cidade') ? document.getElementById('p-cidade').value : '').trim() || 'Campo Maior - PI';
+      const allVets = getAllPremiumVets().map(v => {
+        const dist = estimateDistanceKm(prodCity, v.cidade);
+        return { ...v, dist, inRadius: dist <= v.raio };
+      }).sort((a, b) => a.dist - b.dist);
+
+      const visible = showAll ? allVets : allVets.filter(v => v.inRadius);
+
+      if (infoEl) {
+        infoEl.innerHTML = `Sua localização: <strong>${prodCity}</strong> • <strong>${visible.length}</strong> veterinário(s) com Passe Premium/Vitalício ${showAll ? 'cadastrado(s)' : 'dentro do raio de atendimento'}.`;
+      }
+
+      if (visible.length === 0) {
+        listEl.innerHTML = `
+          <div style="text-align:center; padding:16px 10px; border:1.5px dashed #93C5FD; border-radius:12px; font-size:0.86rem; color:var(--gray-mid);">
+            Nenhum veterinário encontrado dentro do raio imediato para <strong>${prodCity}</strong>.<br />
+            Marque a opção abaixo para ver todos os veterinários cadastrados.
+          </div>
+        `;
+        if (sendCard) sendCard.style.display = 'none';
+        return;
+      }
+
+      const selectedVet = visible.find(v => v.id === selectedHospitalVetId) || null;
+      if (!selectedVet) selectedHospitalVetId = null;
+
+      listEl.innerHTML = visible.map(v => {
+        const isSel = v.id === selectedHospitalVetId;
+        const radiusTag = v.inRadius
+          ? `<span class="ptag ptag-green">✅ Dentro do raio (~${v.dist} km / até ${v.raio} km)</span>`
+          : `<span class="ptag ptag-yellow">📍 ~${v.dist} km (Raio do Vet: ${v.raio} km)</span>`;
+        return `
+          <div class="vet-select-card ${isSel ? 'selected' : ''}" onclick="selectHospitalVet('${v.id}')">
+            <div class="vet-select-head">
+              <div>
+                <div class="vet-select-name">🩺 ${v.nome}</div>
+                <div style="font-size:0.8rem; opacity:0.85;">${v.crmv} • ${v.cidade} • 📱 ${v.whats}</div>
+              </div>
+              <span class="vet-select-check">${isSel ? '✓ Selecionado' : 'Escolher'}</span>
+            </div>
+            <div style="font-size:0.82rem; margin-top:4px; opacity:0.9;">${v.esp}</div>
+            <div class="producer-tags">
+              <span class="ptag ptag-vet">👑 ${v.plano}</span>
+              ${radiusTag}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      if (sendCard && selSummary) {
+        if (selectedVet) {
+          sendCard.style.display = 'block';
+          selSummary.textContent = `✅ Pronto para enviar para ${selectedVet.nome} (${selectedVet.crmv} • ${selectedVet.whats})`;
+        } else {
+          sendCard.style.display = 'none';
+        }
+      }
+    }
+
+    function sendHospitalVetWhatsApp() {
+      const vets = getAllPremiumVets();
+      const vet = vets.find(v => v.id === selectedHospitalVetId);
+      if (!vet) {
+        showToast('Selecione primeiro um veterinário da lista.');
+        return;
+      }
+      const problema = (document.getElementById('hosp-problema') ? document.getElementById('hosp-problema').value : '').trim();
+      if (!problema) {
+        showToast('Descreva ou fale o problema antes de enviar o chamado.');
+        const el = document.getElementById('hosp-problema');
+        if (el) el.focus();
+        return;
+      }
+
+      let digits = (vet.whats || '').replace(/\D/g, '');
+      if (digits.length === 10 || digits.length === 11) digits = '55' + digits;
+
+      const fazenda = (document.getElementById('p-fazenda').value || 'Propriedade Leiteira').trim();
+      const produtor = (document.getElementById('p-nome').value || 'Produtor Rural').trim();
+      const cidade = (document.getElementById('p-cidade').value || 'Não informada').trim();
+      const cep = (document.getElementById('p-cep').value || 'Não informado').trim();
+      const prodWhats = (document.getElementById('p-whats').value || 'Não informado').trim();
+      const hs = getHerdSummary();
+      const m = getMetrics();
+
+      const msg =
+        `*🏥 CHAMADO — HOSPITAL VETERINÁRIO (LEITEPASS)*\n` +
+        `Olá *${vet.nome}* (${vet.crmv}), encontrei seu contato pelo *LeitePass* dentro do seu raio de atendimento (${vet.raio} km) e preciso de atendimento veterinário.\n\n` +
+        `*📌 DADOS DA FAZENDA*\n` +
+        `• *Propriedade:* ${fazenda}\n` +
+        `• *Produtor:* ${produtor}\n` +
+        `• *Cidade / CEP:* ${cidade} (CEP: ${cep})\n` +
+        `• *WhatsApp do Produtor:* ${prodWhats}\n` +
+        `• *Rebanho:* ${hs.saldoFinal} cabeças (${m.vacas} vacas em lactação • ${m.litrosDia} L/dia)\n\n` +
+        `*🩺 RELATO DO PROBLEMA*\n` +
+        `"${problema}"\n\n` +
+        `_Chamado enviado diretamente pelo Hospital Veterinário do aplicativo LeitePass_`;
+
+      const url = digits
+        ? `https://wa.me/${digits}?text=${encodeURIComponent(msg)}`
+        : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+      window.open(url, '_blank');
+    }
+
+    loadVetProfileInputs();
     loadDarkMode();
     updateOnlineStatus();
     loadAll();
