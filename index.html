@@ -2452,6 +2452,146 @@
       line-height: 1.35;
     }
 
+
+    /* BOLINHA DESTACADA DE NOTIFICAÇÕES NOS STORIES + BADGE CONTADOR */
+    .story-item {
+      position: relative;
+    }
+    .story-item.story-notif .story-ring {
+      background: linear-gradient(135deg, #DC2626 0%, #F59E0B 52%, #0A2540 100%);
+      box-shadow: 0 4px 14px rgba(220, 38, 38, 0.28);
+    }
+    .story-item.story-notif .story-circle {
+      background: linear-gradient(135deg, #FEF2F2 0%, #FFFBEB 100%);
+      color: #B91C1C;
+    }
+    .story-item.story-notif .story-circle svg {
+      stroke: #B91C1C;
+    }
+    .story-item.story-notif .story-label {
+      color: #B91C1C;
+      font-weight: 900;
+    }
+    .notif-badge {
+      position: absolute;
+      top: -2px;
+      right: 2px;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: #DC2626;
+      color: #FFFFFF;
+      border: 2px solid #FFFFFF;
+      font-size: 0.7rem;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+      z-index: 5;
+      line-height: 1;
+    }
+    @media (min-width: 720px) {
+      .stories-strip {
+        grid-template-columns: repeat(7, 1fr) !important;
+      }
+      .notif-badge {
+        right: calc(50% - 34px);
+      }
+    }
+
+    /* CENTRAL DE NOTIFICAÇÕES E ALERTAS INTELIGENTES */
+    .notif-hero {
+      background: linear-gradient(135deg, #06182C 0%, #104E8B 60%, #1E88E5 100%);
+      color: var(--white);
+      border-radius: 16px;
+      padding: 18px 16px;
+      margin-bottom: 14px;
+      border: 2px solid #93C5FD;
+      box-shadow: var(--shadow);
+    }
+    .notif-perm-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      margin-top: 8px;
+      background: rgba(255, 255, 255, 0.16);
+      color: #E0F2FE;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+    .notif-group-title {
+      font-size: 0.84rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--blue-dark);
+      margin: 14px 0 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .notif-card {
+      background: var(--white);
+      border: 1px solid #E5E7EB;
+      border-left: 5px solid var(--blue-light);
+      border-radius: 12px;
+      padding: 13px 14px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow);
+    }
+    .notif-card.notif-urgente {
+      border-left-color: var(--red);
+      background: #FFFBFB;
+    }
+    .notif-card.notif-prazo {
+      border-left-color: var(--yellow);
+      background: #FFFEF7;
+    }
+    .notif-card.notif-dica {
+      border-left-color: var(--blue-light);
+      background: #F8FBFF;
+    }
+    .notif-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .notif-card h4 {
+      font-size: 0.96rem;
+      color: var(--black);
+      line-height: 1.25;
+    }
+    .notif-tag {
+      font-size: 0.68rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .ntag-urg { background: var(--red-bg); color: #991B1B; }
+    .ntag-prz { background: var(--yellow-bg); color: #854D0E; }
+    .ntag-dic { background: var(--blue-soft); color: var(--blue-dark); }
+    .notif-card p {
+      font-size: 0.85rem;
+      color: var(--gray-dark);
+      line-height: 1.38;
+      margin-bottom: 10px;
+    }
+    .notif-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
     /* ESTILO DE IMPRESSÃO / PDF NATIVO 100% OFFLINE */
     @media print {
       body {
@@ -2519,6 +2659,14 @@
             </svg>
           </span></span>
           <span class="story-label">InstaLeite</span>
+        </button>
+
+        <button type="button" class="story-item story-notif" onclick="goTab('tab-notificacoes')" aria-label="Notificações e Alertas">
+          <span id="story-notif-badge" class="notif-badge" style="display:none;">0</span>
+          <span class="story-ring"><span class="story-circle">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          </span></span>
+          <span class="story-label">Alertas</span>
         </button>
 
         <button type="button" class="story-item" onclick="goTab('tab-produtor')">
@@ -4444,6 +4592,52 @@
       <div id="instaleite-feed"></div>
     </section>
 
+
+    <!-- ABA: CENTRAL DE NOTIFICAÇÕES E ALERTAS INTELIGENTES -->
+    <section id="tab-notificacoes" class="tab-section">
+      <button type="button" class="back-home-btn no-print" onclick="goTab('tab-home')">← Voltar ao Início</button>
+
+      <div class="notif-hero">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+          <div>
+            <h2 style="font-size:1.3rem; font-weight:900; line-height:1.15;">🔔 Central de Alertas</h2>
+            <p style="font-size:0.84rem; color:#DBEAFE; margin-top:4px;">
+              Prazos de vacinas, carência de medicamentos, conservação do leite, CPF do Gado e dicas de manejo calculados automaticamente.
+            </p>
+          </div>
+          <div id="notif-hero-count" style="background:rgba(0,0,0,0.3); border:1px solid rgba(255,255,255,0.3); border-radius:10px; padding:6px 10px; font-weight:900; font-size:1rem; white-space:nowrap;">
+            0 alertas
+          </div>
+        </div>
+        <div id="notif-perm-status" class="notif-perm-pill">
+          🔔 Notificações na barra superior: aguardando ativação
+        </div>
+      </div>
+
+      <div class="card no-print">
+        <div class="card-title">📲 Notificações na Barra Superior do Celular / Navegador</div>
+        <p class="card-sub">
+          Ative para receber os avisos mais urgentes (carência, vacinas vencendo, prazo do leite e CPF do Gado) direto na barra superior quando estiver online ou ao abrir o aplicativo.
+        </p>
+        <div class="grid-2">
+          <button type="button" id="btn-enable-browser-notif" class="btn btn-primary" style="padding:11px 10px; font-size:0.88rem;" onclick="requestBrowserNotifPermission()">
+            🔔 Ativar Notificações
+          </button>
+          <button type="button" class="btn btn-whatsapp" style="padding:11px 10px; font-size:0.88rem;" onclick="testBrowserNotification()">
+            ⚡ Testar na Barra (Pitch)
+          </button>
+        </div>
+      </div>
+
+      <div id="notif-list-container"></div>
+
+      <div id="notif-restore-wrap" class="card no-print" style="display:none; padding:12px 14px; text-align:center;">
+        <button type="button" class="btn-demo" style="font-weight:800; color:var(--blue-dark);" onclick="restoreDismissedNotifs()">
+          🔄 Restaurar dicas dispensadas
+        </button>
+      </div>
+    </section>
+
   </main>
 
   <!-- MODAL DE PERSONALIZAÇÃO DOS 4 ATALHOS DA TELA INICIAL -->
@@ -4592,6 +4786,7 @@
       });
       if (tabId === 'tab-leitepass') updateLeitePass();
       if (tabId === 'tab-instaleite') renderInstaLeite();
+      if (tabId === 'tab-notificacoes') renderNotifications();
       if (tabId === 'tab-painel-premium') { renderMyFarmInPremium(); updateRouteSelection(); }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -4622,7 +4817,7 @@
       }
       if (document.getElementById('lp-vet-check-badge')) updateLeitePass();
     }
-    window.addEventListener('online', updateOnlineStatus);
+    window.addEventListener('online', () => { updateOnlineStatus(); updateNotifBadge(); maybeSendAutoOnlineNotification(); });
     window.addEventListener('offline', updateOnlineStatus);
 
     function startVoice(inputId, isNumeric) {
@@ -5348,6 +5543,7 @@
         pVisivel: document.getElementById('p-visivel').checked
       };
       localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      if (typeof updateNotifBadge === 'function') updateNotifBadge();
     }
 
     function loadAll() {
@@ -5439,6 +5635,8 @@
     function clearAllData() {
       localStorage.removeItem(STORAGE_KEY);
       localStorage.removeItem(CUSTOM_SLOTS_KEY);
+      localStorage.removeItem('leitepass_dismissed_notifs_v1');
+      localStorage.removeItem('leitepass_last_backup_v1');
       location.reload();
     }
     /* FIM FUNÇÕES DEMO */
@@ -5614,6 +5812,7 @@
         document.getElementById('fridge-deadline-msg').textContent = info.deadlineMsg;
       }
       localStorage.setItem(FRIDGE_KEY, JSON.stringify({ tipo: info.tipo, temp: info.temp, dtVal: info.dtVal }));
+      if (typeof updateNotifBadge === 'function') updateNotifBadge();
     }
 
     function loadMilkTimer() {
@@ -5800,6 +5999,7 @@
         answers
       };
       localStorage.setItem(VET_STORAGE_KEY, JSON.stringify(data));
+      if (typeof updateNotifBadge === 'function') updateNotifBadge();
     }
 
     function loadVetData() {
@@ -6418,6 +6618,7 @@
 
     const CUSTOM_SHORTCUTS = [
       { key: 'instaleite', title: 'InstaLeite', tab: 'tab-instaleite', iconHtml: INSTALEITE_SVG, pickerIcon: '💬', styleClass: 'tile-blue-grad' },
+      { key: 'notificacoes', title: 'Alertas', tab: 'tab-notificacoes', iconHtml: '🔔', pickerIcon: '🔔', styleClass: 'tile-blue-grad' },
       { key: 'leitepass', title: 'LeitePass', tab: 'tab-leitepass', iconHtml: '🪪', pickerIcon: '🪪', styleClass: 'tile-blue-grad' },
       { key: 'cpf', title: 'CPF do Gado', tab: 'tab-cpf', iconHtml: '✅', pickerIcon: '✅', styleClass: 'tile-blue-grad' },
       { key: 'produtor', title: 'Quem é o Produtor', tab: 'tab-produtor', iconHtml: '👨‍🌾', pickerIcon: '👨‍🌾', styleClass: '' },
@@ -6572,6 +6773,8 @@
 
 ` +
         `${code}`;
+      localStorage.setItem('leitepass_last_backup_v1', String(Date.now()));
+      updateNotifBadge();
       window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
     }
 
@@ -6602,6 +6805,8 @@
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
+      localStorage.setItem('leitepass_last_backup_v1', String(Date.now()));
+      updateNotifBadge();
       showToast('📥 Arquivo de backup salvo no celular!');
     }
 
@@ -6685,12 +6890,441 @@
       reader.readAsText(file, 'UTF-8');
     }
 
+    // === CENTRAL DE ALERTAS INTELIGENTES & NOTIFICAÇÕES NATIVAS DE NAVEGADOR ===
+    const DISMISSED_NOTIFS_KEY = 'leitepass_dismissed_notifs_v1';
+    const LAST_BACKUP_KEY = 'leitepass_last_backup_v1';
+    const NOTIF_SESSION_SENT_KEY = 'leitepass_browser_notif_sent_v1';
+
+    function getDismissedNotifs() {
+      try {
+        const raw = localStorage.getItem(DISMISSED_NOTIFS_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) { return []; }
+    }
+
+    function dismissNotif(id) {
+      const list = getDismissedNotifs();
+      if (!list.includes(id)) {
+        list.push(id);
+        localStorage.setItem(DISMISSED_NOTIFS_KEY, JSON.stringify(list));
+      }
+      renderNotifications();
+      showToast('✅ Aviso dispensado.');
+    }
+
+    function restoreDismissedNotifs() {
+      localStorage.removeItem(DISMISSED_NOTIFS_KEY);
+      renderNotifications();
+      showToast('🔄 Dicas restauradas!');
+    }
+
+    function computeNotifications() {
+      const alerts = [];
+      const dismissed = new Set(getDismissedNotifs());
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+
+      // 1. URGENTE: Período de Carência de Medicamentos
+      const car = getCarenciaStatus();
+      if (car && car.active) {
+        alerts.push({
+          id: 'urg_carencia',
+          level: 'urgente',
+          tag: 'Carência',
+          title: '🚫 Leite em Período de Carência!',
+          msg: car.text.replace(/^🚫\s*/, ''),
+          actionLabel: 'Ver Carência',
+          actionFn: 'openVetLinkFromLeitePass()',
+          dismissible: false
+        });
+      }
+
+      // 2. URGENTE / PRAZO: Conservação do Leite (Temperatura & Cronômetro)
+      const fr = getMilkTimerInfo();
+      if (fr) {
+        if (fr.expired || fr.state === 'danger') {
+          alerts.push({
+            id: 'urg_leite_temp',
+            level: 'urgente',
+            tag: 'Conservação',
+            title: fr.expired ? '⚠️ Prazo do Leite Vencido!' : '❄️ Alerta de Temperatura / Prazo do Leite',
+            msg: `${fr.clockText} — ${fr.deadlineMsg}`,
+            actionLabel: 'Abrir Cronômetro',
+            actionFn: "goTab('tab-calc'); switchCalcMode('rebanho');",
+            dismissible: false
+          });
+        } else if (fr.state === 'warn') {
+          alerts.push({
+            id: 'prz_leite_temp',
+            level: 'prazo',
+            tag: 'Conservação',
+            title: '🟡 Atenção à Refrigeração do Leite',
+            msg: `${fr.tempLabel}. ${fr.deadlineMsg}`,
+            actionLabel: 'Ver Conservação',
+            actionFn: "goTab('tab-calc'); switchCalcMode('rebanho');",
+            dismissible: false
+          });
+        }
+      }
+
+      // 3. URGENTE / ATENÇÃO: Semáforo de Custos
+      const m = getMetrics();
+      if (m.litrosDia > 0 && m.preco > 0) {
+        if (m.status === 'vermelho') {
+          alerts.push({
+            id: 'urg_custo_critico',
+            level: 'urgente',
+            tag: 'Custos',
+            title: `🔴 Custo Crítico: ${fmtBRL(m.custoLitro)}/L (${m.pctCusto.toFixed(0)}% da venda)`,
+            msg: 'Seu custo ultrapassou 80% do valor de venda do leite. Revise imediatamente a ração por lote e gastos mensais.',
+            actionLabel: 'Abrir Calculadora',
+            actionFn: "goTab('tab-calc'); switchCalcMode('leite');",
+            dismissible: false
+          });
+        } else if (m.status === 'amarelo') {
+          alerts.push({
+            id: 'prz_custo_alerta',
+            level: 'prazo',
+            tag: 'Custos',
+            title: `🟡 Alerta de Margem: ${m.pctCusto.toFixed(0)}% do valor de venda`,
+            msg: `Custo atual em ${fmtBRL(m.custoLitro)}/L. Avalie compra coletiva de insumos ou ajuste de dieta para voltar abaixo de 65%.`,
+            actionLabel: 'Revisar Custos',
+            actionFn: "goTab('tab-calc'); switchCalcMode('leite');",
+            dismissible: false
+          });
+        }
+      }
+
+      // 4. PRAZOS DE VACINAS (Calendário Sanitário)
+      const vacSpecs = [
+        { id: 'vac-lepto', name: 'Leptospirose', cycleDays: 180 },
+        { id: 'vac-raiva', name: 'Raiva dos Herbívoros', cycleDays: 365 },
+        { id: 'vac-clost', name: 'Clostridioses', cycleDays: 365 },
+        { id: 'vac-ibr', name: 'IBR e BVD', cycleDays: 365 },
+        { id: 'vac-bot', name: 'Botulismo', cycleDays: 365 }
+      ];
+      vacSpecs.forEach(v => {
+        const el = document.getElementById(v.id);
+        if (el && el.value) {
+          const lastDt = new Date(el.value + 'T12:00:00');
+          const dueDt = new Date(lastDt.getTime() + v.cycleDays * 86400000);
+          const daysLeft = Math.ceil((dueDt.getTime() - today.getTime()) / 86400000);
+          const dueStr = dueDt.toLocaleDateString('pt-BR');
+          if (daysLeft < 0) {
+            alerts.push({
+              id: `urg_${v.id}`,
+              level: 'urgente',
+              tag: 'Vacina Vencida',
+              title: `💉 Reforço de ${v.name} Vencido!`,
+              msg: `O reforço venceu em ${dueStr} (há ${Math.abs(daysLeft)} dia${Math.abs(daysLeft) === 1 ? '' : 's'}). Agende a vacinação para proteger o rebanho.`,
+              actionLabel: 'Ver Vacinas',
+              actionFn: 'openVetLinkFromLeitePass()',
+              dismissible: false
+            });
+          } else if (daysLeft <= 30) {
+            alerts.push({
+              id: `prz_${v.id}`,
+              level: 'prazo',
+              tag: 'Vacina',
+              title: `💉 Vacina ${v.name} vence em ${daysLeft} dia${daysLeft === 1 ? '' : 's'}`,
+              msg: `Próximo reforço previsto para ${dueStr}. Programe a compra das doses com antecedência.`,
+              actionLabel: 'Ver Vacinas',
+              actionFn: 'openVetLinkFromLeitePass()',
+              dismissible: false
+            });
+          }
+        }
+      });
+
+      const brucEl = document.getElementById('vac-bruc');
+      if (brucEl && !brucEl.value && !dismissed.has('prz_brucelose_reg')) {
+        alerts.push({
+          id: 'prz_brucelose_reg',
+          level: 'prazo',
+          tag: 'Vacina Obrigatória',
+          title: '💉 Brucelose (B19/RB51): sem data registrada',
+          msg: 'Vacina obrigatória em fêmeas de 3 a 8 meses (PNCEBT). Registre a data com seu veterinário para manter o rebanho regular na ADAPI/AGED.',
+          actionLabel: 'Abrir Vacinas',
+          actionFn: 'openVetLinkFromLeitePass()',
+          dismissible: true
+        });
+      }
+
+      // 5. PRAZO: CPF do Gado (PNIB — Portaria MAPA 1.331/2025)
+      const cpf = getCPFProgress();
+      if (cpf.pct < 100) {
+        const faltam = cpf.total - cpf.done;
+        alerts.push({
+          id: 'prz_cpf_gado',
+          level: 'prazo',
+          tag: 'CPF do Gado',
+          title: `✅ CPF do Gado em ${cpf.pct}% (faltam ${faltam} passo${faltam === 1 ? '' : 's'})`,
+          msg: 'A etapa voluntária do PNIB inicia em 2027, com obrigatoriedade progressiva até 2033. Conclua o checklist para valorizar seu rebanho.',
+          actionLabel: 'Abrir CPF do Gado',
+          actionFn: "goTab('tab-cpf')",
+          dismissible: false
+        });
+      }
+
+      // 6. DICAS INTELIGENTES DE MANEJO, CLIMA E BACKUP (podem ser dispensadas)
+      const clima = document.getElementById('p-clima') ? document.getElementById('p-clima').value : '';
+      if (clima.includes('Seca') && !dismissed.has('dica_seca')) {
+        alerts.push({
+          id: 'dica_seca',
+          level: 'dica',
+          tag: 'Manejo na Seca',
+          title: '☀️ Alerta de Estiagem: proteja a produção de leite',
+          msg: 'Sua fazenda está em Tempo de Seca. Garanta 60 a 100 L de água limpa por vaca/dia e reserve volumoso (silagem, capiaçu ou palma).',
+          actionLabel: 'Ver Dicas',
+          actionFn: "goTab('tab-dicas')",
+          dismissible: true
+        });
+      }
+
+      if (!dismissed.has('dica_cmt_mensal')) {
+        alerts.push({
+          id: 'dica_cmt_mensal',
+          level: 'dica',
+          tag: 'Qualidade',
+          title: '🧪 Lembrete Mensal: Teste da Plaquinha (CMT)',
+          msg: 'Faça o teste CMT todo mês para detectar mastite subclínica cedo e evitar perda de produção e tetos.',
+          actionLabel: 'Ver Dica / Kit',
+          actionFn: "goTab('tab-dicas')",
+          dismissible: true
+        });
+      }
+
+      const vetInfo = (document.getElementById('p-vet') ? document.getElementById('p-vet').value : '').trim();
+      if (!vetInfo && !dismissed.has('dica_vet_rt')) {
+        alerts.push({
+          id: 'dica_vet_rt',
+          level: 'dica',
+          tag: 'Sanidade',
+          title: '🩺 Vincule um Veterinário (RT) ao seu LeitePass',
+          msg: 'Fazendas com check sanitário veterinário têm mais confiança junto a laticínios e programas públicos (PAA / PNAE).',
+          actionLabel: 'Ver Parceiros',
+          actionFn: "goTab('tab-parceiros'); switchRole('vet');",
+          dismissible: true
+        });
+      }
+
+      const lastBackupMs = parseInt(localStorage.getItem(LAST_BACKUP_KEY) || '0', 10);
+      const backupOld = !lastBackupMs || (Date.now() - lastBackupMs) > (15 * 86400000);
+      if (backupOld && !dismissed.has('dica_backup_wa')) {
+        alerts.push({
+          id: 'dica_backup_wa',
+          level: 'dica',
+          tag: 'Segurança',
+          title: '💾 Salve um Backup no seu WhatsApp',
+          msg: 'Envie o backup das suas contas, rebanho e atalhos para o seu WhatsApp para não perder nada se trocar de celular.',
+          actionLabel: 'Fazer Backup',
+          actionFn: 'openBackupModal()',
+          dismissible: true
+        });
+      }
+
+      return alerts;
+    }
+
+    function updateNotifBadge() {
+      const alerts = computeNotifications();
+      const count = alerts.length;
+      const badge = document.getElementById('story-notif-badge');
+      if (badge) {
+        if (count <= 0) {
+          badge.style.display = 'none';
+        } else {
+          badge.style.display = 'inline-flex';
+          badge.textContent = count >= 4 ? '4+' : String(count);
+        }
+      }
+      const heroCount = document.getElementById('notif-hero-count');
+      if (heroCount) {
+        heroCount.textContent = `${count} alerta${count === 1 ? '' : 's'}`;
+      }
+      updateBrowserNotifPermissionUI();
+      return alerts;
+    }
+
+    function updateBrowserNotifPermissionUI() {
+      const pill = document.getElementById('notif-perm-status');
+      const btn = document.getElementById('btn-enable-browser-notif');
+      if (!pill) return;
+
+      if (!('Notification' in window)) {
+        pill.textContent = '⚠️ Navegador sem suporte a notificações na barra superior';
+        if (btn) btn.disabled = true;
+        return;
+      }
+
+      const perm = Notification.permission;
+      const onlineStr = navigator.onLine ? 'Online' : 'Offline';
+      if (perm === 'granted') {
+        pill.textContent = `✅ Notificações na barra ativadas (${onlineStr})`;
+        pill.style.background = 'rgba(22, 163, 74, 0.35)';
+        pill.style.color = '#DCFCE7';
+        if (btn) btn.textContent = '✅ Notificações Ativas';
+      } else if (perm === 'denied') {
+        pill.textContent = '🚫 Bloqueadas no navegador (libere nas configurações do site)';
+        pill.style.background = 'rgba(220, 38, 38, 0.35)';
+        pill.style.color = '#FEE2E2';
+        if (btn) btn.textContent = '🔒 Bloqueadas no Navegador';
+      } else {
+        pill.textContent = `🔔 Barra superior: toque em Ativar (${onlineStr})`;
+        pill.style.background = 'rgba(255, 255, 255, 0.16)';
+        pill.style.color = '#E0F2FE';
+        if (btn) btn.textContent = '🔔 Ativar Notificações';
+      }
+    }
+
+    function renderNotifications() {
+      const alerts = updateNotifBadge();
+      const container = document.getElementById('notif-list-container');
+      const restoreWrap = document.getElementById('notif-restore-wrap');
+      if (!container) return;
+
+      const dismissed = getDismissedNotifs();
+      if (restoreWrap) restoreWrap.style.display = dismissed.length > 0 ? 'block' : 'none';
+
+      if (alerts.length === 0) {
+        container.innerHTML = `
+          <div class="card" style="text-align:center; padding:24px 16px;">
+            <div style="font-size:2rem; margin-bottom:6px;">🎉</div>
+            <strong style="color:var(--green); font-size:1.05rem;">Tudo em dia na fazenda!</strong>
+            <p style="font-size:0.86rem; color:var(--gray-mid); margin-top:4px;">Nenhum prazo urgente ou alerta pendente no momento.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const groups = [
+        { key: 'urgente', label: '🔴 Urgentes — Ação Imediata', tagClass: 'ntag-urg' },
+        { key: 'prazo', label: '🟡 Prazos — Vacinas, Custos e CPF do Gado', tagClass: 'ntag-prz' },
+        { key: 'dica', label: '🔵 Dicas de Manejo & Segurança', tagClass: 'ntag-dic' }
+      ];
+
+      let htmlOut = '';
+      groups.forEach(g => {
+        const items = alerts.filter(a => a.level === g.key);
+        if (items.length === 0) return;
+        htmlOut += `<div class="notif-group-title">${g.label} (${items.length})</div>`;
+        htmlOut += items.map(a => `
+          <div class="notif-card notif-${a.level}">
+            <div class="notif-card-head">
+              <h4>${a.title}</h4>
+              <span class="notif-tag ${g.tagClass}">${a.tag}</span>
+            </div>
+            <p>${a.msg}</p>
+            <div class="notif-actions no-print">
+              <button type="button" class="btn-map-sm" onclick="${a.actionFn}">${a.actionLabel} →</button>
+              ${a.dismissible ? `<button type="button" class="btn-demo" style="padding:5px 10px; font-size:0.76rem;" onclick="dismissNotif('${a.id}')">Dispensar</button>` : ''}
+            </div>
+          </div>
+        `).join('');
+      });
+
+      container.innerHTML = htmlOut;
+    }
+
+    async function fireNativeNotification(title, body) {
+      if (!('Notification' in window) || Notification.permission !== 'granted') return false;
+      const options = {
+        body,
+        icon: 'icon-192.png',
+        badge: 'icon-192.png',
+        tag: 'leitepass-alerta',
+        renotify: true
+      };
+      try {
+        if ('serviceWorker' in navigator) {
+          const reg = await navigator.serviceWorker.ready;
+          if (reg && reg.showNotification) {
+            await reg.showNotification(title, options);
+            return true;
+          }
+        }
+      } catch (e) {}
+      try {
+        new Notification(title, options);
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    async function requestBrowserNotifPermission() {
+      if (!('Notification' in window)) {
+        showToast('Este navegador não suporta notificações na barra superior.');
+        return;
+      }
+      if (Notification.permission === 'denied') {
+        showToast('Notificações bloqueadas. Libere nas configurações do navegador.');
+        updateBrowserNotifPermissionUI();
+        return;
+      }
+      try {
+        const result = await Notification.requestPermission();
+        updateBrowserNotifPermissionUI();
+        if (result === 'granted') {
+          showToast('🔔 Notificações ativadas com sucesso!');
+          const alerts = computeNotifications();
+          const top = alerts[0];
+          await fireNativeNotification(
+            top ? `LeitePass (${alerts.length} alerta${alerts.length === 1 ? '' : 's'})` : 'LeitePass — Alertas Ativos',
+            top ? `${top.title} — ${top.msg}` : 'Você receberá avisos de vacinas, carência e CPF do Gado por aqui.'
+          );
+        } else {
+          showToast('Permissão não concedida.');
+        }
+      } catch (e) {
+        showToast('Não foi possível solicitar permissão de notificação.');
+      }
+    }
+
+    async function testBrowserNotification() {
+      if (!('Notification' in window)) {
+        showToast('Navegador sem suporte a notificações nativas.');
+        return;
+      }
+      if (Notification.permission !== 'granted') {
+        await requestBrowserNotifPermission();
+        return;
+      }
+      const alerts = computeNotifications();
+      const top = alerts[0];
+      const title = top
+        ? `LeitePass • ${alerts.length >= 4 ? '4+' : alerts.length} alerta${alerts.length === 1 ? '' : 's'} pendente${alerts.length === 1 ? '' : 's'}`
+        : 'LeitePass • Tudo em dia!';
+      const body = top
+        ? `${top.title}: ${top.msg}`
+        : 'Seus prazos de vacinas, carência e CPF do Gado estão em dia.';
+      const ok = await fireNativeNotification(title, body);
+      showToast(ok ? '🔔 Notificação enviada para a barra superior!' : 'Confira a permissão de notificações do navegador.');
+    }
+
+    function maybeSendAutoOnlineNotification() {
+      if (!navigator.onLine) return;
+      if (!('Notification' in window) || Notification.permission !== 'granted') return;
+      if (sessionStorage.getItem(NOTIF_SESSION_SENT_KEY)) return;
+      const alerts = computeNotifications();
+      const priority = alerts.find(a => a.level === 'urgente' || a.level === 'prazo');
+      if (priority) {
+        sessionStorage.setItem(NOTIF_SESSION_SENT_KEY, '1');
+        fireNativeNotification(
+          `LeitePass • ${alerts.length >= 4 ? '4+' : alerts.length} alerta${alerts.length === 1 ? '' : 's'}`,
+          `${priority.title} — ${priority.msg}`
+        );
+      }
+    }
+
     updateOnlineStatus();
     loadAll();
     loadCustomSlots();
     initSurveyForm();
     initVetAudit();
     loadMilkTimer();
+    updateNotifBadge();
+    maybeSendAutoOnlineNotification();
   </script>
 </body>
 </html>
