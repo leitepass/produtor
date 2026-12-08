@@ -2404,6 +2404,54 @@
       cursor: pointer;
     }
 
+
+    /* BOTÃO DISCRETO DE BACKUP / RESTAURAÇÃO NA TELA INICIAL */
+    .backup-subtle-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 2px 0 12px;
+    }
+    .btn-backup-subtle {
+      width: 100%;
+      background: var(--white);
+      border: 1.5px solid #CBD5E1;
+      color: var(--gray-dark);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+    }
+    .btn-backup-subtle:active,
+    .btn-backup-subtle:hover {
+      border-color: var(--blue-light);
+      background: var(--blue-soft);
+      color: var(--blue-dark);
+    }
+    .backup-section-box {
+      background: #F8FAFC;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .backup-section-box h4 {
+      font-size: 0.92rem;
+      color: var(--blue-dark);
+      margin-bottom: 4px;
+    }
+    .backup-section-box p {
+      font-size: 0.8rem;
+      color: var(--gray-mid);
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+
     /* ESTILO DE IMPRESSÃO / PDF NATIVO 100% OFFLINE */
     @media print {
       body {
@@ -2578,6 +2626,13 @@
         <div id="custom-slot-1" style="display:contents;"></div>
         <div id="custom-slot-2" style="display:contents;"></div>
         <div id="custom-slot-3" style="display:contents;"></div>
+      </div>
+
+      <!-- BOTÃO DISCRETO DE BACKUP / RESTAURAÇÃO (WHATSAPP OU ARQUIVO) -->
+      <div class="backup-subtle-wrap no-print">
+        <button type="button" class="btn-backup-subtle" onclick="openBackupModal()">
+          💾 Salvar ou Restaurar Backup (WhatsApp)
+        </button>
       </div>
 
       <!-- INÍCIO BOTÃO DEMO (REMOVER ESTE BLOCO APÓS O PITCH, SE DESEJAR) -->
@@ -4405,6 +4460,53 @@
       <button type="button" id="picker-remove-btn" class="picker-remove-btn" style="display:none;" onclick="clearActiveSlot()">
         🗑️ Remover atalho deste botão
       </button>
+    </div>
+  </div>
+
+  <!-- MODAL DE BACKUP E RESTAURAÇÃO (WHATSAPP / ARQUIVO OFFLINE) -->
+  <div id="backup-modal" class="picker-modal no-print" onclick="if(event.target===this) closeBackupModal()">
+    <div class="picker-box">
+      <div class="picker-header">
+        <strong style="color:var(--blue-dark); font-size:1.05rem;">💾 Backup &amp; Restauração</strong>
+        <button type="button" onclick="closeBackupModal()" style="border:none; background:none; font-size:1.3rem; font-weight:800; cursor:pointer;">✕</button>
+      </div>
+      <p style="font-size:0.82rem; color:var(--gray-dark); margin-bottom:12px;">
+        Salva <strong>todas as suas configurações</strong>: perfil da fazenda, atalhos personalizados, calculadora, caixa, rebanho, CPF do Gado e dados sanitários.
+      </p>
+
+      <div class="backup-section-box">
+        <h4>1. Salvar Backup (Troca de Celular)</h4>
+        <p>Envie para o seu próprio WhatsApp (conversa "Você") ou baixe um arquivo no celular.</p>
+        <button type="button" class="btn btn-whatsapp" style="padding:12px; font-size:0.92rem; margin-bottom:8px;" onclick="sendBackupWhatsApp()">
+          📲 Enviar Backup para Meu WhatsApp
+        </button>
+        <div class="grid-2">
+          <button type="button" class="btn btn-primary" style="padding:10px; font-size:0.84rem;" onclick="copyBackupCode()">
+            📋 Copiar Código
+          </button>
+          <button type="button" class="btn btn-demo" style="width:100%; padding:10px; font-size:0.84rem; font-weight:800; color:var(--blue-dark); border-color:#93C5FD;" onclick="downloadBackupFile()">
+            📥 Baixar Arquivo (.json)
+          </button>
+        </div>
+      </div>
+
+      <div class="backup-section-box" style="margin-bottom:0;">
+        <h4>2. Restaurar Backup no Celular Novo</h4>
+        <p>Cole a mensagem recebida no WhatsApp (ou o código <code>LP_BACKUP:...</code>) abaixo, ou abra o arquivo salvo:</p>
+        <textarea id="backup-restore-input" class="sync-textarea" placeholder="Cole aqui a mensagem do WhatsApp ou código LP_BACKUP:..."></textarea>
+        <div class="grid-2" style="margin-bottom:8px;">
+          <button type="button" class="btn btn-primary" style="padding:10px; font-size:0.85rem;" onclick="restoreBackupFromText()">
+            🔄 Restaurar Agora
+          </button>
+          <button type="button" class="btn btn-demo" style="width:100%; padding:10px; font-size:0.85rem; font-weight:800;" onclick="pasteBackupAndRestore()">
+            📥 Colar e Restaurar
+          </button>
+        </div>
+        <input type="file" id="backup-file-input" accept=".json,.txt,application/json,text/plain" style="display:none;" onchange="restoreBackupFromFile(event)" />
+        <button type="button" class="btn btn-demo" style="width:100%; padding:9px; font-size:0.82rem; font-weight:800; color:var(--blue-dark);" onclick="document.getElementById('backup-file-input').click()">
+          📂 Carregar Arquivo de Backup (.json)
+        </button>
+      </div>
     </div>
   </div>
 
@@ -6419,6 +6521,168 @@
       renderCustomSlots();
       closeSlotPicker();
       showToast('🗑️ Atalho removido.');
+    }
+
+    // === BACKUP E RESTAURAÇÃO COMPLETA (WHATSAPP + ARQUIVO OFFLINE) ===
+    function openBackupModal() {
+      saveAll();
+      saveCustomSlots();
+      const modal = document.getElementById('backup-modal');
+      if (modal) modal.classList.add('open');
+    }
+
+    function closeBackupModal() {
+      const modal = document.getElementById('backup-modal');
+      if (modal) modal.classList.remove('open');
+    }
+
+    function buildFullBackupObject() {
+      saveAll();
+      saveCustomSlots();
+      const safeParse = (k) => {
+        try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : null; } catch (e) { return null; }
+      };
+      return {
+        v: 1,
+        app: 'LeitePass',
+        savedAt: new Date().toISOString(),
+        data: safeParse(STORAGE_KEY),
+        slots: safeParse(CUSTOM_SLOTS_KEY),
+        fridge: safeParse(FRIDGE_KEY),
+        vet: safeParse(VET_STORAGE_KEY)
+      };
+    }
+
+    function buildFullBackupCode() {
+      const jsonStr = JSON.stringify(buildFullBackupObject());
+      const b64 = btoa(unescape(encodeURIComponent(jsonStr)));
+      return `LP_BACKUP:${b64}`;
+    }
+
+    function sendBackupWhatsApp() {
+      const fazenda = (document.getElementById('p-fazenda').value || 'Minha Fazenda').trim();
+      const dataHoje = new Date().toLocaleDateString('pt-BR');
+      const code = buildFullBackupCode();
+      const msg =
+        `*💾 BACKUP LEITEPASS — ${fazenda}*
+` +
+        `Data: ${dataHoje}
+` +
+        `_Guarde esta mensagem no seu WhatsApp. Se trocar de celular ou reinstalar o app, copie esta mensagem inteira e cole em "Salvar ou Restaurar Backup" na tela inicial do LeitePass._
+
+` +
+        `${code}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    function copyBackupCode() {
+      const code = buildFullBackupCode();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(() => {
+          showToast('📋 Código de backup copiado! Cole no seu WhatsApp.');
+        }).catch(() => {
+          document.getElementById('backup-restore-input').value = code;
+          showToast('Código exibido abaixo. Copie e salve no WhatsApp.');
+        });
+      } else {
+        document.getElementById('backup-restore-input').value = code;
+        showToast('Código exibido abaixo. Copie e salve no WhatsApp.');
+      }
+    }
+
+    function downloadBackupFile() {
+      const obj = buildFullBackupObject();
+      const blob = new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const dateTag = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = `LeitePass_Backup_${dateTag}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('📥 Arquivo de backup salvo no celular!');
+    }
+
+    function applyFullBackupObject(obj) {
+      if (!obj || obj.app !== 'LeitePass') {
+        showToast('Backup inválido. Verifique se copiou a mensagem completa.');
+        return false;
+      }
+      if (obj.data) localStorage.setItem(STORAGE_KEY, JSON.stringify(obj.data));
+      if (Array.isArray(obj.slots)) localStorage.setItem(CUSTOM_SLOTS_KEY, JSON.stringify(obj.slots));
+      if (obj.fridge) localStorage.setItem(FRIDGE_KEY, JSON.stringify(obj.fridge));
+      if (obj.vet) localStorage.setItem(VET_STORAGE_KEY, JSON.stringify(obj.vet));
+
+      loadAll();
+      loadCustomSlots();
+      loadMilkTimer();
+      loadVetData();
+      updateLeitePass();
+      closeBackupModal();
+      const inp = document.getElementById('backup-restore-input');
+      if (inp) inp.value = '';
+      showToast('✅ Backup restaurado com sucesso!');
+      return true;
+    }
+
+    function restoreBackupFromText() {
+      const rawInput = (document.getElementById('backup-restore-input').value || '').trim();
+      if (!rawInput) {
+        showToast('Cole primeiro a mensagem do WhatsApp ou o código LP_BACKUP.');
+        return;
+      }
+      try {
+        const match = rawInput.match(/LP_BACKUP:([A-Za-z0-9+/=]+)/);
+        let parsed = null;
+        if (match) {
+          const decoded = decodeURIComponent(escape(atob(match[1])));
+          parsed = JSON.parse(decoded);
+        } else if (rawInput.startsWith('{')) {
+          parsed = JSON.parse(rawInput);
+        } else {
+          showToast('Código LP_BACKUP não encontrado no texto colado.');
+          return;
+        }
+        applyFullBackupObject(parsed);
+      } catch (e) {
+        showToast('Erro ao ler o backup. Copie a mensagem completa.');
+      }
+    }
+
+    async function pasteBackupAndRestore() {
+      try {
+        if (navigator.clipboard && navigator.clipboard.readText) {
+          const text = await navigator.clipboard.readText();
+          if (text) {
+            document.getElementById('backup-restore-input').value = text;
+            restoreBackupFromText();
+            return;
+          }
+        }
+      } catch (e) {}
+      showToast('Cole o texto na caixa acima e toque em "Restaurar Agora".');
+    }
+
+    function restoreBackupFromFile(ev) {
+      const file = ev.target && ev.target.files && ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const txt = String(e.target.result || '').trim();
+          const match = txt.match(/LP_BACKUP:([A-Za-z0-9+/=]+)/);
+          const parsed = match
+            ? JSON.parse(decodeURIComponent(escape(atob(match[1]))))
+            : JSON.parse(txt);
+          applyFullBackupObject(parsed);
+        } catch (err) {
+          showToast('Arquivo de backup inválido.');
+        }
+        ev.target.value = '';
+      };
+      reader.readAsText(file, 'UTF-8');
     }
 
     updateOnlineStatus();
