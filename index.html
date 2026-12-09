@@ -3095,6 +3095,66 @@
       color: #FFFFFF;
     }
 
+
+    /* CHECKBOXES DE MÚLTIPLA ESCOLHA (TIPO DE REBANHO E PESQUISADOR) */
+    .multi-check-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 4px;
+    }
+    @media (max-width: 420px) {
+      .multi-check-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .multi-check-opt {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 11px;
+      border: 1.5px solid var(--gray-border);
+      border-radius: 10px;
+      background: var(--white);
+      color: var(--black);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .multi-check-opt:has(input:checked) {
+      border-color: var(--blue-light);
+      background: var(--blue-soft);
+      color: var(--blue-dark);
+    }
+    .multi-check-opt input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--blue-dark);
+      flex-shrink: 0;
+      margin: 0;
+    }
+    .multi-hint {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--blue-mid);
+      margin-bottom: 6px;
+      display: block;
+    }
+    body.dark-mode .multi-check-opt {
+      background: #070B12;
+      border-color: #334155;
+      color: #E2E8F0;
+    }
+    body.dark-mode .multi-check-opt:has(input:checked) {
+      background: #0F1E36;
+      border-color: #60A5FA;
+      color: #FFFFFF;
+    }
+    body.dark-mode .multi-hint {
+      color: #93C5FD;
+    }
+
     /* ESTILO DE IMPRESSÃO / PDF NATIVO 100% OFFLINE */
     @media print {
       body {
@@ -3405,8 +3465,22 @@
             </div>
           </div>
 
+          <div class="form-group" style="grid-column: 1 / -1;">
+            <label>Tipo de Rebanho Leiteiro <small style="font-weight:600; color:var(--gray-mid);">(pode marcar mais de um)</small></label>
+            <div class="multi-check-grid" id="p-rebanho-tipos-wrap">
+              <label class="multi-check-opt"><input type="checkbox" name="p-rebanho-tipo" value="Bovinos (Vacas)" checked onchange="onHerdTypeChange()" /> 🐄 Bovinos (Vacas)</label>
+              <label class="multi-check-opt"><input type="checkbox" name="p-rebanho-tipo" value="Caprinos (Cabras)" onchange="onHerdTypeChange()" /> 🐐 Caprinos (Cabras)</label>
+              <label class="multi-check-opt"><input type="checkbox" name="p-rebanho-tipo" value="Bubalinos (Búfalas)" onchange="onHerdTypeChange()" /> 🐃 Bubalinos (Búfalas)</label>
+              <label class="multi-check-opt"><input type="checkbox" name="p-rebanho-tipo" value="Ovinos (Ovelhas)" onchange="onHerdTypeChange()" /> 🐑 Ovinos (Ovelhas)</label>
+              <label class="multi-check-opt"><input type="checkbox" id="p-rebanho-tipo-outros-cb" name="p-rebanho-tipo" value="Outros" onchange="onHerdTypeChange()" /> ➕ Outros</label>
+            </div>
+            <div id="p-rebanho-outros-wrap" style="display:none; margin-top:8px;">
+              <input type="text" id="p-rebanho-outros" placeholder="Qual outro rebanho? (Ex.: Jumentas / Asininos)" oninput="saveAll()" />
+            </div>
+          </div>
+
           <div class="form-group">
-            <label for="p-rebanho">Total de Cabeças de Gado</label>
+            <label for="p-rebanho">Total de Cabeças do Rebanho</label>
             <div class="input-row">
               <input type="number" id="p-rebanho" inputmode="numeric" placeholder="Ex.: 35" oninput="saveAll()" />
               <button type="button" class="btn-voice" onclick="startVoice('p-rebanho', true)" title="Falar número">🎤</button>
@@ -3500,7 +3574,7 @@
 
         <div class="grid-2">
           <div class="form-group">
-            <label for="c-vacas">Quantas vacas estão dando leite?</label>
+            <label for="c-vacas">Quantas fêmeas (matrizes) estão dando leite?</label>
             <div class="input-row">
               <input type="number" id="c-vacas" inputmode="numeric" value="15" oninput="calcAll()" />
               <button type="button" class="btn-voice" onclick="startVoice('c-vacas', true)">🎤</button>
@@ -3509,7 +3583,7 @@
               <button type="button" class="qbtn" onclick="stepVal('c-vacas', -1)">-1</button>
               <button type="button" class="qbtn" onclick="stepVal('c-vacas', 1)">+1</button>
               <button type="button" class="qbtn" onclick="stepVal('c-vacas', 5)">+5</button>
-              <button type="button" class="qbtn" onclick="openNumpad('c-vacas', 'Vacas dando leite')">🔢</button>
+              <button type="button" class="qbtn" onclick="openNumpad('c-vacas', 'Matrizes dando leite')">🔢</button>
             </div>
           </div>
 
@@ -3590,9 +3664,9 @@
           <div id="out-margem-pct" class="kpi-sub">Margem: 0%</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label">Lucro por Vaca</div>
+          <div class="kpi-label">Lucro por Matriz</div>
           <div id="out-lucro-vaca" class="kpi-val">R$ 0,00/mês</div>
-          <div id="out-media-vaca" class="kpi-sub">Média: 0 litros por vaca/dia</div>
+          <div id="out-media-vaca" class="kpi-sub">Média: 0 litros por matriz/dia</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-label">Venda no Mês</div>
@@ -3625,7 +3699,7 @@
         <div class="card-title">🎯 Simulador de Metas</div>
         <p class="card-sub">Veja quanto dinheiro a mais entra na fazenda se cada vaca der um pouco mais de leite por dia:</p>
         <div class="form-group">
-          <label for="c-meta-extra">Aumentar quantos litros por vaca ao dia? (<strong id="meta-extra-lbl">+2 litros/vaca</strong>)</label>
+          <label for="c-meta-extra">Aumentar quantos litros por matriz ao dia? (<strong id="meta-extra-lbl">+2 litros/matriz</strong>)</label>
           <input type="range" id="c-meta-extra" min="1" max="10" step="1" value="2" style="width:100%;" oninput="calcAll()" />
         </div>
         <div class="kpi-grid" style="margin-bottom:0;">
@@ -3645,7 +3719,7 @@
       <div id="calc-panel-rebanho" class="calc-subpanel">
         <div class="card">
           <div class="card-title">🐄 Controle do Rebanho (ADAPI / CPF do Gado)</div>
-          <p class="card-sub">Registre nascimentos, mortes, compras e vendas de cabeças de gado. O saldo atualizado vai direto para o seu <strong>LeitePass</strong> para facilitar a declaração ao órgão do estado.</p>
+          <p class="card-sub">Registre nascimentos, mortes, compras e vendas de cabeças do rebanho. O saldo atualizado vai direto para o seu <strong>LeitePass</strong> para facilitar a declaração ao órgão do estado.</p>
 
           <div class="grid-2">
             <div class="form-group">
@@ -4978,7 +5052,7 @@
       <!-- BLOCO 2: ÁREA DO PESQUISADOR (ACESSO POR CÓDIGO ESPECIAL) -->
       <div class="card no-print" id="pesq-lock-card">
         <div class="card-title">🔬 Área do Pesquisador (Sondagem de Produtores)</div>
-        <p class="card-sub">Acesso exclusivo por código especial para aplicar o questionário objetivo (15 perguntas) com vários produtores e gerar análise estatística automática.</p>
+        <p class="card-sub">Acesso exclusivo por código especial para aplicar o questionário objetivo (16 perguntas, com múltipla escolha) com vários produtores e gerar análise estatística automática.</p>
 
         <div class="grid-2">
           <div class="form-group">
@@ -5002,7 +5076,7 @@
       <div id="pesq-unlocked-area" style="display:none;">
         <div class="card no-print">
           <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
-            <div class="card-title">📝 Nova Entrevista com Produtor (15 Perguntas Objetivas)</div>
+            <div class="card-title">📝 Nova Entrevista com Produtor (16 Perguntas Objetivas)</div>
             <button type="button" class="btn-demo" onclick="lockResearch()" title="Trocar pesquisador ou bloquear">🔒 Trocar</button>
           </div>
           <p class="card-sub">Pesquisador ativo: <strong id="pesq-active-name">Equipe LeitePass</strong> • Entrevistas neste aparelho: <strong id="pesq-count-badge">0</strong></p>
@@ -5487,6 +5561,27 @@
       closeNumpad();
     }
 
+    function onHerdTypeChange() {
+      const outrosCb = document.getElementById('p-rebanho-tipo-outros-cb');
+      const outrosWrap = document.getElementById('p-rebanho-outros-wrap');
+      if (outrosWrap && outrosCb) {
+        outrosWrap.style.display = outrosCb.checked ? 'block' : 'none';
+      }
+      saveAll();
+    }
+
+    function getSelectedHerdTypes() {
+      const cbs = Array.from(document.querySelectorAll('input[name="p-rebanho-tipo"]:checked'));
+      return cbs.map(cb => cb.value);
+    }
+
+    function getHerdTypesLabel() {
+      const tipos = getSelectedHerdTypes();
+      if (tipos.length === 0) return 'Bovinos (Vacas)';
+      const outrosTxt = (document.getElementById('p-rebanho-outros') ? document.getElementById('p-rebanho-outros').value : '').trim();
+      return tipos.map(t => (t === 'Outros' && outrosTxt) ? `Outros (${outrosTxt})` : t).join(', ');
+    }
+
     function getMetrics() {
       const vacas = Math.max(1, parseFloat(document.getElementById('c-vacas').value) || 0);
       const litrosDia = Math.max(0, parseFloat(document.getElementById('c-litros').value) || 0);
@@ -5927,7 +6022,7 @@
       document.getElementById('lp-fazenda').textContent = fazenda;
       const whatsLp = (document.getElementById('p-whats').value || '').trim();
       document.getElementById('lp-produtor').textContent = `Produtor: ${nome} • ${cidade}${whatsLp ? ' • 📱 ' + whatsLp : ''}`;
-      document.getElementById('lp-territorio').textContent = `Venda: ${canal} • CEP: ${cep}`;
+      document.getElementById('lp-territorio').textContent = `Rebanho: ${getHerdTypesLabel()} • Venda: ${canal} • CEP: ${cep}`;
 
       // Destaque principal: Produção de Leite
       document.getElementById('lp-hero-litros-dia').textContent = `${m.litrosDia} Litros/dia`;
@@ -5989,7 +6084,7 @@
       document.getElementById('rp-date').textContent = todayStr;
       document.getElementById('rp-fazenda').textContent = fazenda;
       document.getElementById('rp-produtor').textContent = `Produtor: ${nome} • ${cidade}`;
-      document.getElementById('rp-territorio').textContent = `Venda: ${canal} (${dist} km) • ${clima}`;
+      document.getElementById('rp-territorio').textContent = `Rebanho: ${getHerdTypesLabel()} • Venda: ${canal} (${dist} km) • ${clima}`;
 
       document.getElementById('lp-custo-litro').textContent = fmtBRL(m.custoLitro);
       document.getElementById('lp-preco-venda').textContent = fmtBRL(m.preco);
@@ -6056,6 +6151,7 @@
         `*🪪 LEITEPASS — APRESENTAÇÃO DA FAZENDA (COMPRADOR / GOVERNO)*\n` +
         `*Propriedade:* ${fazenda}\n` +
         `*Produtor:* ${nome} (${cidade} • CEP ${cep})\n` +
+        `*Tipo de rebanho:* ${getHerdTypesLabel()}\n` +
         `*Canal de venda:* ${canal}\n\n` +
         `*🥛 PRODUÇÃO DE LEITE EM DESTAQUE*\n` +
         `• *Produção diária:* ${m.litrosDia} litros/dia\n` +
@@ -6114,6 +6210,8 @@
         pCidade: document.getElementById('p-cidade').value,
         pCep: document.getElementById('p-cep').value,
         pRebanho: document.getElementById('p-rebanho').value,
+        pRebanhoTipos: getSelectedHerdTypes(),
+        pRebanhoOutros: document.getElementById('p-rebanho-outros') ? document.getElementById('p-rebanho-outros').value : '',
         pCanal: document.getElementById('p-canal').value,
         pClima: document.getElementById('p-clima').value,
         pDistancia: document.getElementById('p-distancia').value,
@@ -6145,6 +6243,15 @@
           document.getElementById('p-cidade').value = d.pCidade || '';
           document.getElementById('p-cep').value = d.pCep || '';
           document.getElementById('p-rebanho').value = d.pRebanho || '';
+          if (Array.isArray(d.pRebanhoTipos) && d.pRebanhoTipos.length > 0) {
+            document.querySelectorAll('input[name="p-rebanho-tipo"]').forEach(cb => {
+              cb.checked = d.pRebanhoTipos.includes(cb.value);
+            });
+          }
+          if (document.getElementById('p-rebanho-outros')) {
+            document.getElementById('p-rebanho-outros').value = d.pRebanhoOutros || '';
+          }
+          onHerdTypeChange();
           if (d.pCanal) document.getElementById('p-canal').value = d.pCanal;
           if (d.pClima) document.getElementById('p-clima').value = d.pClima;
           document.getElementById('p-distancia').value = d.pDistancia || '';
@@ -6267,7 +6374,8 @@
         `• *Fazenda:* ${fazenda}\n` +
         `• *Produtor:* ${nome} (${cidade})\n` +
         `• *WhatsApp:* ${document.getElementById('p-whats').value || 'Não informado'}\n` +
-        `• *Produção:* ${m.litrosDia} L/dia (${m.vacas} vacas dando leite)\n` +
+        `• *Tipo de Rebanho:* ${getHerdTypesLabel()}\n` +
+        `• *Produção:* ${m.litrosDia} L/dia (${m.vacas} matrizes dando leite)\n` +
         `• *Custo/Litro:* ${fmtBRL(m.custoLitro)} (${m.pctCusto.toFixed(0)}% da venda)\n` +
         `• *Distância até entrega:* ${dist} km\n` +
         `• *CPF do Gado:* ${cpf.pct}% (${cpf.done}/10 passos)\n\n` +
@@ -6913,21 +7021,22 @@
     const SURVEY_STORAGE_KEY = 'leitepass_surveys_v1';
     const SURVEY_AUTH_KEY = 'leitepass_researcher_auth_v1';
     const SURVEY_QUESTIONS = [
-      { id: 'q1', text: '1. Tamanho do rebanho em lactação:', opts: ['Até 10 vacas', '11 a 25 vacas', '26 a 50 vacas', 'Acima de 50 vacas'] },
-      { id: 'q2', text: '2. Produção média diária da fazenda:', opts: ['Até 50 L/dia', '51 a 150 L/dia', '151 a 300 L/dia', 'Acima de 300 L/dia'] },
-      { id: 'q3', text: '3. Você sabe hoje quanto custa produzir 1 litro de leite?', opts: ['Sim, com precisão', 'Tenho apenas uma noção', 'Não sei calcular'] },
-      { id: 'q4', text: '4. Como controla os gastos e vendas atualmente?', opts: ['De cabeça (não anota)', 'Caderno de papel', 'Planilha ou aplicativo'] },
-      { id: 'q5', text: '5. Principal destino da venda do leite:', opts: ['Laticínio regional', 'Cooperativa / Associação', 'Venda direta / Queijaria', 'PAA / PNAE (Governo)'] },
-      { id: 'q6', text: '6. Maior dificuldade na alimentação na seca:', opts: ['Preço alto da ração', 'Falta de reserva (silagem/palma)', 'Falta de água', 'Não tem dificuldade'] },
-      { id: 'q7', text: '7. Faz o Teste da Caneca contra mastite antes da ordenha?', opts: ['Sim, sempre', 'Às vezes', 'Não faz'] },
-      { id: 'q8', text: '8. Possui acompanhamento de Médico Veterinário?', opts: ['Sim, fixo/regular', 'Apenas em emergências', 'Não possui'] },
-      { id: 'q9', text: '9. Possui tanque de resfriamento ou acesso a tanque comunitário?', opts: ['Tanque próprio', 'Tanque comunitário', 'Não possui resfriador'] },
-      { id: 'q10', text: '10. Qualidade da internet na propriedade rural:', opts: ['Sem sinal / Muito fraca', 'Sinal instável (só 3G/4G)', 'Boa (Wi-Fi / Fibra)'] },
-      { id: 'q11', text: '11. Usa WhatsApp no dia a dia para negócios?', opts: ['Sim, todos os dias', 'Às vezes', 'Não usa'] },
-      { id: 'q12', text: '12. Situação da documentação (CAR / ADAPI / CAF):', opts: ['Tudo em dia', 'Parcialmente regularizado', 'Pendente / Não possui'] },
-      { id: 'q13', text: '13. Conhece o cronograma do CPF do Gado (PNIB até 2033)?', opts: ['Sim, já está se preparando', 'Ouviu falar, mas tem dúvidas', 'Não conhece'] },
-      { id: 'q14', text: '14. Tem interesse em vender para Laticínios ou PAA/PNAE?', opts: ['Sim, muito interesse', 'Talvez no futuro', 'Não tem interesse'] },
-      { id: 'q15', text: '15. Usaria um app gratuito e offline como o LeitePass?', opts: ['Sim, com certeza', 'Sim, com ajuda inicial', 'Não usaria'] }
+      { id: 'q0', multi: true, text: '1. Tipo de rebanho leiteiro com que trabalha:', opts: ['Bovinos (Vacas)', 'Caprinos (Cabras)', 'Bubalinos (Búfalas)', 'Ovinos (Ovelhas)', 'Outros'] },
+      { id: 'q1', text: '2. Tamanho do rebanho em lactação (matrizes):', opts: ['Até 10 matrizes', '11 a 25 matrizes', '26 a 50 matrizes', 'Acima de 50 matrizes'] },
+      { id: 'q2', text: '3. Produção média diária da fazenda:', opts: ['Até 50 L/dia', '51 a 150 L/dia', '151 a 300 L/dia', 'Acima de 300 L/dia'] },
+      { id: 'q3', text: '4. Você sabe hoje quanto custa produzir 1 litro de leite?', opts: ['Sim, com precisão', 'Tenho apenas uma noção', 'Não sei calcular'] },
+      { id: 'q4', text: '5. Como controla os gastos e vendas atualmente?', opts: ['De cabeça (não anota)', 'Caderno de papel', 'Planilha ou aplicativo'] },
+      { id: 'q5', multi: true, text: '6. Destino(s) da venda do leite:', opts: ['Laticínio regional', 'Cooperativa / Associação', 'Venda direta / Queijaria', 'PAA / PNAE (Governo)'] },
+      { id: 'q6', multi: true, text: '7. Principais dificuldades na alimentação na seca:', opts: ['Preço alto da ração', 'Falta de reserva (silagem/palma)', 'Falta de água', 'Não tem dificuldade'] },
+      { id: 'q7', text: '8. Faz o Teste da Caneca contra mastite antes da ordenha?', opts: ['Sim, sempre', 'Às vezes', 'Não faz'] },
+      { id: 'q8', text: '9. Possui acompanhamento de Médico Veterinário?', opts: ['Sim, fixo/regular', 'Apenas em emergências', 'Não possui'] },
+      { id: 'q9', text: '10. Possui tanque de resfriamento ou acesso a tanque comunitário?', opts: ['Tanque próprio', 'Tanque comunitário', 'Não possui resfriador'] },
+      { id: 'q10', text: '11. Qualidade da internet na propriedade rural:', opts: ['Sem sinal / Muito fraca', 'Sinal instável (só 3G/4G)', 'Boa (Wi-Fi / Fibra)'] },
+      { id: 'q11', text: '12. Usa WhatsApp no dia a dia para negócios?', opts: ['Sim, todos os dias', 'Às vezes', 'Não usa'] },
+      { id: 'q12', text: '13. Situação da documentação (CAR / ADAPI / CAF):', opts: ['Tudo em dia', 'Parcialmente regularizado', 'Pendente / Não possui'] },
+      { id: 'q13', text: '14. Conhece o cronograma do CPF do Gado (PNIB até 2033)?', opts: ['Sim, já está se preparando', 'Ouviu falar, mas tem dúvidas', 'Não conhece'] },
+      { id: 'q14', text: '15. Tem interesse em vender para Laticínios ou PAA/PNAE?', opts: ['Sim, muito interesse', 'Talvez no futuro', 'Não tem interesse'] },
+      { id: 'q15', text: '16. Usaria um app gratuito e offline como o LeitePass?', opts: ['Sim, com certeza', 'Sim, com ajuda inicial', 'Não usaria'] }
     ];
 
     let surveyData = [];
@@ -6935,14 +7044,32 @@
     function initSurveyForm() {
       const container = document.getElementById('survey-questions-container');
       if (!container) return;
-      container.innerHTML = SURVEY_QUESTIONS.map(q => `
-        <div class="q-item">
-          <label for="${q.id}">${q.text}</label>
-          <select id="${q.id}">
-            ${q.opts.map(o => `<option value="${o}">${o}</option>`).join('')}
-          </select>
-        </div>
-      `).join('');
+      container.innerHTML = SURVEY_QUESTIONS.map(q => {
+        if (q.multi) {
+          return `
+            <div class="q-item">
+              <label>${q.text}</label>
+              <span class="multi-hint">☑️ Pode selecionar mais de uma opção</span>
+              <div class="multi-check-grid">
+                ${q.opts.map((o, i) => `
+                  <label class="multi-check-opt">
+                    <input type="checkbox" name="sq_${q.id}" value="${o}" ${i === 0 ? 'checked' : ''} />
+                    <span>${o}</span>
+                  </label>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        }
+        return `
+          <div class="q-item">
+            <label for="${q.id}">${q.text}</label>
+            <select id="${q.id}">
+              ${q.opts.map(o => `<option value="${o}">${o}</option>`).join('')}
+            </select>
+          </div>
+        `;
+      }).join('');
 
       const raw = localStorage.getItem(SURVEY_STORAGE_KEY);
       if (raw) {
@@ -6997,9 +7124,18 @@
     function saveSurveyResponse() {
       const prodId = (document.getElementById('q-prod-id').value || `Produtor #${surveyData.length + 1}`).trim();
       const answers = {};
-      SURVEY_QUESTIONS.forEach(q => {
-        answers[q.id] = document.getElementById(q.id).value;
-      });
+      for (const q of SURVEY_QUESTIONS) {
+        if (q.multi) {
+          const checked = Array.from(document.querySelectorAll(`input[name="sq_${q.id}"]:checked`)).map(el => el.value);
+          if (checked.length === 0) {
+            showToast(`Marque pelo menos uma opção em: "${q.text}"`);
+            return;
+          }
+          answers[q.id] = checked;
+        } else {
+          answers[q.id] = document.getElementById(q.id).value;
+        }
+      }
       const uniqueId = `${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
       surveyData.push({
         id: uniqueId,
@@ -7143,7 +7279,11 @@
         q.opts.forEach(o => counts[o] = 0);
         surveyData.forEach(item => {
           const ans = item.answers[q.id];
-          if (counts[ans] !== undefined) counts[ans]++;
+          if (Array.isArray(ans)) {
+            ans.forEach(a => { if (counts[a] !== undefined) counts[a]++; });
+          } else if (counts[ans] !== undefined) {
+            counts[ans]++;
+          }
         });
         const bars = q.opts.map(o => {
           const c = counts[o];
@@ -7173,7 +7313,11 @@
         q.opts.forEach(o => counts[o] = 0);
         surveyData.forEach(item => {
           const ans = item.answers[q.id];
-          if (counts[ans] !== undefined) counts[ans]++;
+          if (Array.isArray(ans)) {
+            ans.forEach(a => { if (counts[a] !== undefined) counts[a]++; });
+          } else if (counts[ans] !== undefined) {
+            counts[ans]++;
+          }
         });
         let topOpt = q.opts[0], topVal = -1;
         q.opts.forEach(o => { if (counts[o] > topVal) { topVal = counts[o]; topOpt = o; } });
@@ -7186,9 +7330,9 @@
 
     function loadSampleSurveys() {
       surveyData = [
-        { id: 'demo_1', prodId: 'Produtor 01 - Campo Maior', researcher: 'Prof. Daniel', date: new Date().toLocaleDateString('pt-BR'), answers: { q1:'11 a 25 vacas', q2:'51 a 150 L/dia', q3:'Não sei calcular', q4:'Caderno de papel', q5:'Laticínio regional', q6:'Preço alto da ração', q7:'Às vezes', q8:'Apenas em emergências', q9:'Não possui resfriador', q10:'Sem sinal / Muito fraca', q11:'Sim, todos os dias', q12:'Parcialmente regularizado', q13:'Ouviu falar, mas tem dúvidas', q14:'Sim, muito interesse', q15:'Sim, com certeza' } },
-        { id: 'demo_2', prodId: 'Produtor 02 - Altos', researcher: 'Lyanna Camila', date: new Date().toLocaleDateString('pt-BR'), answers: { q1:'Até 10 vacas', q2:'Até 50 L/dia', q3:'Tenho apenas uma noção', q4:'De cabeça (não anota)', q5:'Cooperativa / Associação', q6:'Falta de reserva (silagem/palma)', q7:'Não faz', q8:'Não possui', q9:'Tanque comunitário', q10:'Sinal instável (só 3G/4G)', q11:'Sim, todos os dias', q12:'Pendente / Não possui', q13:'Não conhece', q14:'Sim, muito interesse', q15:'Sim, com ajuda inicial' } },
-        { id: 'demo_3', prodId: 'Produtor 03 - José de Freitas', researcher: 'Pesquisador 3', date: new Date().toLocaleDateString('pt-BR'), answers: { q1:'11 a 25 vacas', q2:'151 a 300 L/dia', q3:'Não sei calcular', q4:'Caderno de papel', q5:'Laticínio regional', q6:'Preço alto da ração', q7:'Sim, sempre', q8:'Sim, fixo/regular', q9:'Tanque próprio', q10:'Sem sinal / Muito fraca', q11:'Sim, todos os dias', q12:'Tudo em dia', q13:'Ouviu falar, mas tem dúvidas', q14:'Sim, muito interesse', q15:'Sim, com certeza' } }
+        { id: 'demo_1', prodId: 'Produtor 01 - Campo Maior', researcher: 'Prof. Daniel', date: new Date().toLocaleDateString('pt-BR'), answers: { q0:['Bovinos (Vacas)', 'Caprinos (Cabras)'], q1:'11 a 25 matrizes', q2:'51 a 150 L/dia', q3:'Não sei calcular', q4:'Caderno de papel', q5:'Laticínio regional', q6:'Preço alto da ração', q7:'Às vezes', q8:'Apenas em emergências', q9:'Não possui resfriador', q10:'Sem sinal / Muito fraca', q11:'Sim, todos os dias', q12:'Parcialmente regularizado', q13:'Ouviu falar, mas tem dúvidas', q14:'Sim, muito interesse', q15:'Sim, com certeza' } },
+        { id: 'demo_2', prodId: 'Produtor 02 - Altos', researcher: 'Lyanna Camila', date: new Date().toLocaleDateString('pt-BR'), answers: { q0:['Caprinos (Cabras)'], q1:'Até 10 matrizes', q2:'Até 50 L/dia', q3:'Tenho apenas uma noção', q4:'De cabeça (não anota)', q5:'Cooperativa / Associação', q6:'Falta de reserva (silagem/palma)', q7:'Não faz', q8:'Não possui', q9:'Tanque comunitário', q10:'Sinal instável (só 3G/4G)', q11:'Sim, todos os dias', q12:'Pendente / Não possui', q13:'Não conhece', q14:'Sim, muito interesse', q15:'Sim, com ajuda inicial' } },
+        { id: 'demo_3', prodId: 'Produtor 03 - José de Freitas', researcher: 'Pesquisador 3', date: new Date().toLocaleDateString('pt-BR'), answers: { q0:['Bovinos (Vacas)', 'Bubalinos (Búfalas)'], q1:'11 a 25 matrizes', q2:'151 a 300 L/dia', q3:'Não sei calcular', q4:'Caderno de papel', q5:'Laticínio regional', q6:'Preço alto da ração', q7:'Sim, sempre', q8:'Sim, fixo/regular', q9:'Tanque próprio', q10:'Sem sinal / Muito fraca', q11:'Sim, todos os dias', q12:'Tudo em dia', q13:'Ouviu falar, mas tem dúvidas', q14:'Sim, muito interesse', q15:'Sim, com certeza' } }
       ];
       localStorage.setItem(SURVEY_STORAGE_KEY, JSON.stringify(surveyData));
       renderSurveyStats();
@@ -8212,7 +8356,8 @@
         `• *Produtor:* ${produtor}\n` +
         `• *Cidade / CEP:* ${cidade} (CEP: ${cep})\n` +
         `• *WhatsApp do Produtor:* ${prodWhats}\n` +
-        `• *Rebanho:* ${hs.saldoFinal} cabeças (${m.vacas} vacas em lactação • ${m.litrosDia} L/dia)\n\n` +
+        `• *Tipo de Rebanho:* ${getHerdTypesLabel()}\n` +
+        `• *Rebanho:* ${hs.saldoFinal} cabeças (${m.vacas} matrizes em lactação • ${m.litrosDia} L/dia)\n\n` +
         `*🩺 RELATO DO PROBLEMA*\n` +
         `"${problema}"\n\n` +
         `_Chamado enviado diretamente pelo Hospital Veterinário do aplicativo LeitePass_`;
