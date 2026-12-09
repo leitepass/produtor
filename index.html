@@ -63,32 +63,51 @@
       max-width: 780px;
       margin: 0 auto;
       text-align: center;
-      padding: 0 44px;
+      padding: 0 76px;
     }
 
-    .theme-toggle-btn {
+    .header-side-tools {
       position: absolute;
-      right: 0;
       top: 50%;
       transform: translateY(-50%);
-      width: 36px;
-      height: 36px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .header-side-left { left: 0; }
+    .header-side-right { right: 0; }
+
+    .header-circle-btn,
+    .theme-toggle-btn {
+      width: 33px;
+      height: 33px;
       border-radius: 50%;
       border: 1.5px solid rgba(255, 255, 255, 0.28);
       background: rgba(255, 255, 255, 0.12);
       color: #FFFFFF;
+      font-size: 0.72rem;
+      font-weight: 900;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       transition: transform 0.14s ease, background 0.2s ease, border-color 0.2s ease;
+      padding: 0;
+      line-height: 1;
     }
+    .header-circle-btn:active,
     .theme-toggle-btn:active {
-      transform: translateY(-50%) scale(0.92);
+      transform: scale(0.92);
     }
+    .header-circle-btn svg,
     .theme-toggle-btn svg {
-      width: 18px;
-      height: 18px;
+      width: 17px;
+      height: 17px;
+    }
+    @media (min-width: 480px) {
+      .header-top { padding: 0 88px; }
+      .header-circle-btn,
+      .theme-toggle-btn { width: 36px; height: 36px; font-size: 0.76rem; }
     }
 
     .brand-icon {
@@ -3155,6 +3174,177 @@
       color: #93C5FD;
     }
 
+
+    /* QUANTIDADE SEPARADA POR TIPO DE REBANHO */
+    .herd-type-card-box {
+      background: #F8FBFF;
+      border: 1.5px solid #BFDBFE;
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 10px;
+    }
+    .herd-type-card-box label {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--blue-dark);
+      margin-bottom: 6px;
+      display: block;
+    }
+    .herd-total-pill {
+      background: var(--blue-soft);
+      border: 1.5px solid #93C5FD;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--blue-dark);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 4px;
+    }
+    .herd-type-breakdown-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .herd-type-breakdown-item {
+      background: var(--blue-soft);
+      border: 1px solid #BFDBFE;
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-size: 0.84rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .sq-sub-box {
+      background: var(--white);
+      border: 1px solid #CBD5E1;
+      border-radius: 10px;
+      padding: 9px 10px;
+      margin-top: 8px;
+    }
+    .sq-sub-box label {
+      font-size: 0.82rem !important;
+      margin-bottom: 5px !important;
+      color: var(--blue-mid) !important;
+    }
+    body.dark-mode .herd-type-card-box,
+    body.dark-mode .sq-sub-box {
+      background: #0B1220 !important;
+      border-color: #243044 !important;
+    }
+    body.dark-mode .herd-type-card-box label,
+    body.dark-mode .sq-sub-box label {
+      color: #93C5FD !important;
+    }
+    body.dark-mode .herd-total-pill,
+    body.dark-mode .herd-type-breakdown-item {
+      background: #0F1D33 !important;
+      border-color: #2B4C7E !important;
+      color: #E2E8F0 !important;
+    }
+
+
+    /* BOLINHA COMPRADOR INTERNACIONAL NOS STORIES + MODAL IDIOMA + PÁGINA INTERNACIONAL */
+    .story-item.story-intl .story-ring {
+      background: linear-gradient(135deg, #F59E0B 0%, #1E88E5 55%, #06182C 100%);
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.3);
+    }
+    .story-item.story-intl .story-circle {
+      background: linear-gradient(135deg, #111827 0%, #1E3A8A 100%);
+      color: #FDE68A;
+    }
+    .story-item.story-intl .story-circle svg {
+      stroke: #FDE68A;
+    }
+    .story-item.story-intl .story-label {
+      color: #1E3A8A;
+      font-weight: 900;
+    }
+    body.dark-mode .story-item.story-intl .story-label {
+      color: #FDE68A;
+    }
+    .lang-bar-inline {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .lang-chip-btn {
+      padding: 8px 4px;
+      border-radius: 10px;
+      border: 1.5px solid #BFDBFE;
+      background: var(--white);
+      color: var(--blue-dark);
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+    }
+    .lang-chip-btn.active {
+      background: var(--blue-dark);
+      border-color: var(--blue-light);
+      color: var(--white);
+    }
+    .intl-stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin: 12px 0;
+    }
+    .intl-stat-card {
+      background: var(--blue-soft);
+      border: 1px solid #BFDBFE;
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .intl-stat-num {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--blue-dark);
+    }
+    .intl-stat-lbl {
+      font-size: 0.76rem;
+      color: var(--gray-dark);
+      font-weight: 700;
+      margin-top: 2px;
+    }
+    .intl-polo-box {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-left: 4px solid var(--blue-light);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      font-size: 0.86rem;
+      color: var(--gray-dark);
+    }
+    .intl-polo-box strong { color: var(--blue-dark); }
+    body.dark-mode .lang-chip-btn:not(.active) {
+      background: #0D131F;
+      border-color: #334155;
+      color: #E2E8F0;
+    }
+    body.dark-mode .lang-chip-btn.active {
+      background: #104E8B;
+      border-color: #60A5FA;
+      color: #FFFFFF;
+    }
+    body.dark-mode .intl-stat-card,
+    body.dark-mode .intl-polo-box {
+      background: #0D131F;
+      border-color: #243044;
+      color: #CBD5E1;
+    }
+    body.dark-mode .intl-stat-num,
+    body.dark-mode .intl-polo-box strong { color: #93C5FD; }
+    body.dark-mode .intl-stat-lbl { color: #CBD5E1; }
+
     /* ESTILO DE IMPRESSÃO / PDF NATIVO 100% OFFLINE */
     @media print {
       body {
@@ -3185,6 +3375,11 @@
   <!-- CABEÇALHO FIXO COM SELO DE CONEXÃO -->
   <header>
     <div class="header-top">
+      <div class="header-side-tools header-side-left no-print">
+        <button type="button" id="font-dec-btn" class="header-circle-btn" onclick="changeFontScale(-1)" aria-label="Diminuir letras" title="Diminuir letras">A-</button>
+        <button type="button" id="font-inc-btn" class="header-circle-btn" onclick="changeFontScale(1)" aria-label="Aumentar letras" title="Aumentar letras">A+</button>
+      </div>
+
       <div class="header-title" onclick="goTab('tab-home')" title="Voltar ao Início">
         <h1>LeitePass</h1>
       </div>
@@ -3192,10 +3387,14 @@
         <span class="dot"></span>
         <span id="conn-text">Online (Voz ativada)</span>
       </div>
-      <button type="button" id="theme-toggle-btn" class="theme-toggle-btn no-print" onclick="toggleDarkMode()" aria-label="Alternar Modo Escuro" title="Modo Escuro">
-        <svg id="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        <svg id="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-      </button>
+
+      <div class="header-side-tools header-side-right no-print">
+        <button type="button" id="lang-toggle-btn" class="header-circle-btn" onclick="openLangModal()" aria-label="Traduzir aplicativo" title="Idioma / Language">PT</button>
+        <button type="button" id="theme-toggle-btn" class="theme-toggle-btn" onclick="toggleDarkMode()" aria-label="Alternar Modo Escuro" title="Modo Escuro">
+          <svg id="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg id="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -3287,6 +3486,13 @@
             <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/><path d="M9 9v.01M9 12v.01M9 15v.01M9 18v.01"/></svg>
           </span></span>
           <span class="story-label">Parceiros</span>
+        </button>
+
+        <button type="button" class="story-item story-intl" onclick="goTab('tab-intl-buyer')">
+          <span class="story-ring"><span class="story-circle">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          </span></span>
+          <span class="story-label">Global Intl.</span>
         </button>
 
         <button type="button" class="story-item" onclick="goTab('tab-duvidas')">
@@ -3475,21 +3681,17 @@
               <label class="multi-check-opt"><input type="checkbox" id="p-rebanho-tipo-outros-cb" name="p-rebanho-tipo" value="Outros" onchange="onHerdTypeChange()" /> ➕ Outros</label>
             </div>
             <div id="p-rebanho-outros-wrap" style="display:none; margin-top:8px;">
-              <input type="text" id="p-rebanho-outros" placeholder="Qual outro rebanho? (Ex.: Jumentas / Asininos)" oninput="saveAll()" />
+              <input type="text" id="p-rebanho-outros" placeholder="Qual outro rebanho? (Ex.: Jumentas / Asininos)" oninput="onHerdTypeChange()" />
             </div>
           </div>
 
-          <div class="form-group">
-            <label for="p-rebanho">Total de Cabeças do Rebanho</label>
-            <div class="input-row">
-              <input type="number" id="p-rebanho" inputmode="numeric" placeholder="Ex.: 35" oninput="saveAll()" />
-              <button type="button" class="btn-voice" onclick="startVoice('p-rebanho', true)" title="Falar número">🎤</button>
-            </div>
-            <div class="quick-btns">
-              <button type="button" class="qbtn" onclick="stepVal('p-rebanho', -5)">-5</button>
-              <button type="button" class="qbtn" onclick="stepVal('p-rebanho', 5)">+5</button>
-              <button type="button" class="qbtn" onclick="stepVal('p-rebanho', 10)">+10</button>
-              <button type="button" class="qbtn" onclick="openNumpad('p-rebanho', 'Total de Cabeças')">🔢</button>
+          <div class="form-group" style="grid-column: 1 / -1;">
+            <label>Quantidade de Cabeças por Tipo de Rebanho</label>
+            <div id="p-rebanho-por-tipo-container"></div>
+            <input type="hidden" id="p-rebanho" value="0" />
+            <div class="herd-total-pill">
+              <span>Total Geral do Rebanho:</span>
+              <strong id="p-rebanho-total-display">0 cabeças</strong>
             </div>
           </div>
         </div>
@@ -3572,21 +3774,17 @@
         <div class="card-title">🧮 Calculadora do Leite</div>
         <p class="card-sub">Use o microfone (com internet) ou os botões rápidos e o teclado grande (sem internet) para fazer as contas.</p>
 
-        <div class="grid-2">
-          <div class="form-group">
-            <label for="c-vacas">Quantas fêmeas (matrizes) estão dando leite?</label>
-            <div class="input-row">
-              <input type="number" id="c-vacas" inputmode="numeric" value="15" oninput="calcAll()" />
-              <button type="button" class="btn-voice" onclick="startVoice('c-vacas', true)">🎤</button>
-            </div>
-            <div class="quick-btns">
-              <button type="button" class="qbtn" onclick="stepVal('c-vacas', -1)">-1</button>
-              <button type="button" class="qbtn" onclick="stepVal('c-vacas', 1)">+1</button>
-              <button type="button" class="qbtn" onclick="stepVal('c-vacas', 5)">+5</button>
-              <button type="button" class="qbtn" onclick="openNumpad('c-vacas', 'Matrizes dando leite')">🔢</button>
-            </div>
+        <div class="form-group">
+          <label>Quantas fêmeas (matrizes) estão dando leite por tipo de rebanho?</label>
+          <div id="c-matrizes-por-tipo-container"></div>
+          <input type="hidden" id="c-vacas" value="15" />
+          <div class="herd-total-pill">
+            <span>Total de Matrizes em Lactação:</span>
+            <strong id="c-vacas-total-display">15 matrizes</strong>
           </div>
+        </div>
 
+        <div class="grid-2">
           <div class="form-group">
             <label for="c-litros">Quantos litros de leite por dia (total)?</label>
             <div class="input-row">
@@ -3721,6 +3919,11 @@
           <div class="card-title">🐄 Controle do Rebanho (ADAPI / CPF do Gado)</div>
           <p class="card-sub">Registre nascimentos, mortes, compras e vendas de cabeças do rebanho. O saldo atualizado vai direto para o seu <strong>LeitePass</strong> para facilitar a declaração ao órgão do estado.</p>
 
+          <div class="form-group">
+            <label for="h-rebanho-tipo">Qual tipo de rebanho?</label>
+            <select id="h-rebanho-tipo"></select>
+          </div>
+
           <div class="grid-2">
             <div class="form-group">
               <label for="h-tipo">Movimentação</label>
@@ -3784,6 +3987,7 @@
             <div id="h-saldo-final" class="kpi-val" style="color:#4ADE80; font-size:1.6rem;">0 cabeças</div>
             <div id="h-saldo-base-info" class="kpi-sub" style="color:#E0F2FE;">Base informada no perfil: 0 cabeças</div>
           </div>
+          <div id="h-saldo-por-tipo-list" class="herd-type-breakdown-list"></div>
         </div>
 
         <!-- CONSERVAÇÃO DO LEITE: GELADEIRA / TANQUE & CRONÔMETRO DE VALIDADE -->
@@ -4319,6 +4523,7 @@
             <div id="lp-herd-saldo" style="font-size:0.86rem; color:#86EFAC; font-weight:800; margin-top:3px;">
               Saldo atualizado no pasto: 0 cabeças
             </div>
+            <div id="lp-herd-by-type" style="font-size:0.82rem; color:#E0F2FE; margin-top:6px; line-height:1.45;"></div>
           </div>
 
           <!-- REGULARIZAÇÃO CPF DO GADO -->
@@ -5299,6 +5504,87 @@
       </div>
     </section>
 
+
+    <!-- ABA: ÁREA DO COMPRADOR INTERNACIONAL & INVESTIDORES (PASSE PREMIUM) -->
+    <section id="tab-intl-buyer" class="tab-section">
+      <button type="button" class="back-home-btn no-print" onclick="goTab('tab-home')" id="intl-back-btn">← Voltar ao Início</button>
+
+      <!-- SELETOR RÁPIDO DE IDIOMA NA PÁGINA INTERNACIONAL -->
+      <div class="lang-bar-inline no-print" aria-label="Selecionar idioma">
+        <button type="button" class="lang-chip-btn" data-lang-chip="pt" onclick="setAppLang('pt')">🇧🇷 PT</button>
+        <button type="button" class="lang-chip-btn" data-lang-chip="en" onclick="setAppLang('en')">🇺🇸 EN</button>
+        <button type="button" class="lang-chip-btn" data-lang-chip="es" onclick="setAppLang('es')">🇪🇸 ES</button>
+        <button type="button" class="lang-chip-btn" data-lang-chip="zh" onclick="setAppLang('zh')">🇨🇳 中文</button>
+      </div>
+
+      <div class="premium-banner">
+        <span class="premium-tag" id="intl-tag">🌍 Passe Premium • Comprador Internacional &amp; Investidores</span>
+        <h2 id="intl-title" style="font-size:1.3rem; font-weight:900; margin-bottom:6px;">Área do Comprador Internacional</h2>
+        <p id="intl-subtitle" style="font-size:0.88rem; color:#E0F2FE;">
+          Conecte-se à bacia leiteira do Brasil e do Piauí com inteligência territorial, dados de produção, rastreabilidade e curadoria técnica.
+        </p>
+      </div>
+
+      <!-- ACESSO AO PASSE PREMIUM (MESMA CHAVE E PAINEL DOS DEMAIS COMPRADORES) -->
+      <div class="lock-box">
+        <h4 id="intl-key-title">🔑 Acesso ao Painel Premium (Chave Ativa)</h4>
+        <p id="intl-key-desc">Já possui sua chave do Passe Premium? Digite abaixo para abrir o Painel de Compradores com mapa por CEP, volume disponível, custos e rotas.</p>
+        <div class="input-row">
+          <input type="text" id="intl-premium-key" placeholder="Chave (Ex.: LEITE2026 / GLOBAL2026)" />
+          <button type="button" id="intl-key-btn" class="btn btn-primary" style="width:auto; padding:12px 16px;" onclick="unlockIntlPremium()">Entrar</button>
+        </div>
+        <div class="demo-bar no-print" style="margin-top:10px; padding-top:10px;">
+          <button type="button" id="intl-demo-btn" class="btn-demo" style="width:100%; font-weight:800; color:var(--blue-dark); border-color:#93C5FD; background:#EFF6FF;" onclick="openPremiumDemo('comprador')">
+            ⚡ Abrir Painel de Compradores (Demo Pitch)
+          </button>
+        </div>
+      </div>
+
+      <!-- INFORMATIVO: BACIA LEITEIRA DO BRASIL E DO PIAUÍ -->
+      <div class="card">
+        <div class="card-title" id="intl-br-title">🇧🇷 A Bacia Leiteira do Brasil e o Potencial do Piauí</div>
+        <div id="intl-br-body" style="font-size:0.9rem; line-height:1.55;"></div>
+      </div>
+
+      <!-- SOLICITAR PASSE PREMIUM INTERNACIONAL -->
+      <div class="card">
+        <div class="card-title" id="intl-form-title">👑 Adquirir Passe Premium Internacional</div>
+        <p class="card-sub" id="intl-form-sub">
+          Preencha seus dados para ativar o Passe Premium e ter acesso completo à estrutura de produtores, rotas, relatórios e conexões no Brasil e no Piauí.
+        </p>
+
+        <div class="form-group">
+          <label for="intl-empresa" id="intl-lbl-empresa">Empresa, Importadora ou Fundo de Investimento</label>
+          <input type="text" id="intl-empresa" placeholder="Ex.: Global Dairy Partners / Agrotech Fund" />
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="intl-pais" id="intl-lbl-pais">País de Origem</label>
+            <input type="text" id="intl-pais" placeholder="Ex.: USA / Spain / China" />
+          </div>
+          <div class="form-group">
+            <label for="intl-perfil" id="intl-lbl-perfil">Perfil de Atuação</label>
+            <select id="intl-perfil">
+              <option value="Comprador Internacional / Importador">Comprador Internacional / Importador</option>
+              <option value="Investidor / Fundo Agro">Investidor / Fundo Agro</option>
+              <option value="Indústria de Laticínios / Derivados">Indústria de Laticínios / Derivados</option>
+              <option value="Parceiro Institucional / Missão Comercial">Parceiro Institucional / Missão Comercial</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="intl-interesse" id="intl-lbl-interesse">Interesse principal (volume, derivados, caprinos/bovinos ou investimento)</label>
+          <input type="text" id="intl-interesse" placeholder="Ex.: Parceria com produtores do Piauí / Lácteos caprinos e bovinos" />
+        </div>
+
+        <button type="button" id="intl-submit-btn" class="btn btn-whatsapp" onclick="submitIntlPartner()">
+          🌍 Solicitar Passe Premium Internacional (WhatsApp)
+        </button>
+      </div>
+    </section>
+
   </main>
 
   <!-- MODAL DE PERSONALIZAÇÃO DOS 4 ATALHOS DA TELA INICIAL -->
@@ -5365,6 +5651,35 @@
     </div>
   </div>
 
+
+  <!-- MODAL DE SELEÇÃO DE IDIOMA (PT / EN / ES / ZH) -->
+  <div id="lang-modal" class="picker-modal no-print" onclick="if(event.target===this) closeLangModal()">
+    <div class="picker-box">
+      <div class="picker-header">
+        <strong style="color:var(--blue-dark); font-size:1.05rem;">🌐 Idioma / Language / Idioma / 语言</strong>
+        <button type="button" onclick="closeLangModal()" style="border:none; background:none; font-size:1.3rem; font-weight:800; cursor:pointer;">✕</button>
+      </div>
+      <div class="picker-grid">
+        <button type="button" class="picker-opt" onclick="setAppLang('pt'); closeLangModal();">
+          <span class="picker-opt-ico">🇧🇷</span>
+          <span>Português</span>
+        </button>
+        <button type="button" class="picker-opt" onclick="setAppLang('en'); closeLangModal();">
+          <span class="picker-opt-ico">🇺🇸</span>
+          <span>English</span>
+        </button>
+        <button type="button" class="picker-opt" onclick="setAppLang('es'); closeLangModal();">
+          <span class="picker-opt-ico">🇪🇸</span>
+          <span>Español</span>
+        </button>
+        <button type="button" class="picker-opt" onclick="setAppLang('zh'); closeLangModal();">
+          <span class="picker-opt-ico">🇨🇳</span>
+          <span>中文 (Mandarim)</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL TECLADO NUMÉRICO GRANDE (PARA USO RÁPIDO OFFLINE) -->
   <div id="numpad-modal" class="numpad-modal no-print">
     <div class="numpad-box">
@@ -5396,6 +5711,8 @@
     const STORAGE_KEY = 'leitepass_data_v1';
     let transactions = [];
     let herdEvents = [];
+    let herdHeadsByType = { 'Bovinos (Vacas)': 35 };
+    let lactatingByType = { 'Bovinos (Vacas)': 15 };
     let activeNumpadTarget = null;
     let numpadBuffer = '';
 
@@ -5477,6 +5794,7 @@
         if (aiWarn) aiWarn.style.display = 'block';
         if (aiBtn) aiBtn.disabled = true;
       }
+      if (typeof translateUiElements === 'function' && currentLang !== 'pt') translateUiElements(currentLang);
       if (document.getElementById('lp-vet-check-badge')) updateLeitePass();
     }
     window.addEventListener('online', () => { updateOnlineStatus(); updateNotifBadge(); maybeSendAutoOnlineNotification(); });
@@ -5561,25 +5879,155 @@
       closeNumpad();
     }
 
-    function onHerdTypeChange() {
-      const outrosCb = document.getElementById('p-rebanho-tipo-outros-cb');
-      const outrosWrap = document.getElementById('p-rebanho-outros-wrap');
-      if (outrosWrap && outrosCb) {
-        outrosWrap.style.display = outrosCb.checked ? 'block' : 'none';
+    const HERD_TYPE_META = {
+      'Bovinos (Vacas)': { icon: '🐄', short: 'Bovinos', female: 'vacas' },
+      'Caprinos (Cabras)': { icon: '🐐', short: 'Caprinos', female: 'cabras' },
+      'Bubalinos (Búfalas)': { icon: '🐃', short: 'Bubalinos', female: 'búfalas' },
+      'Ovinos (Ovelhas)': { icon: '🐑', short: 'Ovinos', female: 'ovelhas' },
+      'Outros': { icon: '🐾', short: 'Outros', female: 'matrizes' }
+    };
+
+    function getHerdTypeDisplayName(tipo) {
+      if (tipo === 'Outros') {
+        const custom = (document.getElementById('p-rebanho-outros') ? document.getElementById('p-rebanho-outros').value : '').trim();
+        return custom ? `Outros (${custom})` : 'Outros';
       }
-      saveAll();
+      return tipo;
+    }
+
+    function getHerdTypeSlug(tipo) {
+      return tipo.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '_');
     }
 
     function getSelectedHerdTypes() {
       const cbs = Array.from(document.querySelectorAll('input[name="p-rebanho-tipo"]:checked'));
+      if (cbs.length === 0) return ['Bovinos (Vacas)'];
       return cbs.map(cb => cb.value);
     }
 
     function getHerdTypesLabel() {
       const tipos = getSelectedHerdTypes();
-      if (tipos.length === 0) return 'Bovinos (Vacas)';
-      const outrosTxt = (document.getElementById('p-rebanho-outros') ? document.getElementById('p-rebanho-outros').value : '').trim();
-      return tipos.map(t => (t === 'Outros' && outrosTxt) ? `Outros (${outrosTxt})` : t).join(', ');
+      return tipos.map(t => getHerdTypeDisplayName(t)).join(', ');
+    }
+
+    function syncHerdTotals() {
+      const tipos = getSelectedHerdTypes();
+      let totalHeads = 0;
+      let totalLact = 0;
+      tipos.forEach(t => {
+        totalHeads += Math.max(0, parseInt(herdHeadsByType[t], 10) || 0);
+        totalLact += Math.max(0, parseInt(lactatingByType[t], 10) || 0);
+      });
+      const pReb = document.getElementById('p-rebanho');
+      if (pReb) pReb.value = totalHeads;
+      const pDisp = document.getElementById('p-rebanho-total-display');
+      if (pDisp) pDisp.textContent = `${totalHeads} cabeça${totalHeads === 1 ? '' : 's'}`;
+
+      const cVac = document.getElementById('c-vacas');
+      if (cVac) cVac.value = totalLact;
+      const cDisp = document.getElementById('c-vacas-total-display');
+      if (cDisp) cDisp.textContent = `${totalLact} matriz${totalLact === 1 ? '' : 'es'}`;
+    }
+
+    function updateHeadCountByType(tipo, val) {
+      herdHeadsByType[tipo] = Math.max(0, parseInt(val, 10) || 0);
+      syncHerdTotals();
+      renderHerdEvents();
+      saveAll();
+    }
+
+    function updateLactatingByType(tipo, val) {
+      lactatingByType[tipo] = Math.max(0, parseInt(val, 10) || 0);
+      syncHerdTotals();
+      calcAll();
+    }
+
+    function renderHerdTypeInputs() {
+      const tipos = getSelectedHerdTypes();
+
+      // 1. Perfil do Produtor: Total de cabeças por tipo
+      const pWrap = document.getElementById('p-rebanho-por-tipo-container');
+      if (pWrap) {
+        pWrap.innerHTML = tipos.map(t => {
+          const meta = HERD_TYPE_META[t] || HERD_TYPE_META['Outros'];
+          const slug = getHerdTypeSlug(t);
+          const inpId = `p-reb-tipo-${slug}`;
+          const val = herdHeadsByType[t] !== undefined ? herdHeadsByType[t] : 0;
+          const dispName = getHerdTypeDisplayName(t);
+          const safeTipo = t.replace(/'/g, "\\'");
+          return `
+            <div class="herd-type-card-box">
+              <label for="${inpId}">${meta.icon} Cabeças de ${dispName}</label>
+              <div class="input-row">
+                <input type="number" id="${inpId}" inputmode="numeric" value="${val}" min="0" oninput="updateHeadCountByType('${safeTipo}', this.value)" />
+                <button type="button" class="btn-voice" onclick="startVoice('${inpId}', true)" title="Falar quantidade">🎤</button>
+              </div>
+              <div class="quick-btns">
+                <button type="button" class="qbtn" onclick="stepVal('${inpId}', -5)">-5</button>
+                <button type="button" class="qbtn" onclick="stepVal('${inpId}', 5)">+5</button>
+                <button type="button" class="qbtn" onclick="stepVal('${inpId}', 10)">+10</button>
+                <button type="button" class="qbtn" onclick="openNumpad('${inpId}', 'Cabeças de ${dispName.replace(/'/g, '')}')">🔢</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // 2. Calculadora: Matrizes em lactação por tipo
+      const cWrap = document.getElementById('c-matrizes-por-tipo-container');
+      if (cWrap) {
+        cWrap.innerHTML = tipos.map(t => {
+          const meta = HERD_TYPE_META[t] || HERD_TYPE_META['Outros'];
+          const slug = getHerdTypeSlug(t);
+          const inpId = `c-lac-tipo-${slug}`;
+          const val = lactatingByType[t] !== undefined ? lactatingByType[t] : 0;
+          const dispName = getHerdTypeDisplayName(t);
+          const safeTipo = t.replace(/'/g, "\\'");
+          return `
+            <div class="herd-type-card-box">
+              <label for="${inpId}">${meta.icon} Matrizes leiteiras (${dispName})</label>
+              <div class="input-row">
+                <input type="number" id="${inpId}" inputmode="numeric" value="${val}" min="0" oninput="updateLactatingByType('${safeTipo}', this.value)" />
+                <button type="button" class="btn-voice" onclick="startVoice('${inpId}', true)" title="Falar quantidade">🎤</button>
+              </div>
+              <div class="quick-btns">
+                <button type="button" class="qbtn" onclick="stepVal('${inpId}', -1)">-1</button>
+                <button type="button" class="qbtn" onclick="stepVal('${inpId}', 1)">+1</button>
+                <button type="button" class="qbtn" onclick="stepVal('${inpId}', 5)">+5</button>
+                <button type="button" class="qbtn" onclick="openNumpad('${inpId}', 'Matrizes de ${dispName.replace(/'/g, '')}')">🔢</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // 3. Controle do Rebanho: Dropdown com apenas os tipos escolhidos
+      const hSel = document.getElementById('h-rebanho-tipo');
+      if (hSel) {
+        const prev = hSel.value;
+        hSel.innerHTML = tipos.map(t => {
+          const meta = HERD_TYPE_META[t] || HERD_TYPE_META['Outros'];
+          return `<option value="${t}">${meta.icon} ${getHerdTypeDisplayName(t)}</option>`;
+        }).join('');
+        if (tipos.includes(prev)) hSel.value = prev;
+      }
+
+      syncHerdTotals();
+      updateOnlineStatus();
+    }
+
+    function onHerdTypeChange(silent) {
+      const outrosCb = document.getElementById('p-rebanho-tipo-outros-cb');
+      const outrosWrap = document.getElementById('p-rebanho-outros-wrap');
+      if (outrosWrap && outrosCb) {
+        outrosWrap.style.display = outrosCb.checked ? 'block' : 'none';
+      }
+      renderHerdTypeInputs();
+      renderHerdEvents();
+      if (!silent) {
+        calcAll();
+        saveAll();
+      }
     }
 
     function getMetrics() {
@@ -5671,21 +6119,40 @@
     }
 
     function getHerdSummary() {
-      const base = Math.max(0, parseInt(document.getElementById('p-rebanho').value, 10) || parseInt(document.getElementById('c-vacas').value, 10) || 0);
+      const tipos = getSelectedHerdTypes();
+      const byType = tipos.map(t => {
+        const meta = HERD_TYPE_META[t] || HERD_TYPE_META['Outros'];
+        const b = Math.max(0, parseInt(herdHeadsByType[t], 10) || 0);
+        const lact = Math.max(0, parseInt(lactatingByType[t], 10) || 0);
+        return { tipo: t, icon: meta.icon, label: getHerdTypeDisplayName(t), base: b, lact, nasc: 0, comp: 0, vend: 0, mort: 0, saldo: b };
+      });
+      const mapByType = {};
+      byType.forEach(item => mapByType[item.tipo] = item);
+
       let nasc = 0, comp = 0, vend = 0, mort = 0;
       herdEvents.forEach(e => {
         const q = parseInt(e.qtd, 10) || 0;
-        if (e.tipo === 'nascimento') nasc += q;
-        else if (e.tipo === 'compra') comp += q;
-        else if (e.tipo === 'venda') vend += q;
-        else if (e.tipo === 'morte') mort += q;
+        const rTipo = (e.rebanhoTipo && mapByType[e.rebanhoTipo]) ? e.rebanhoTipo : tipos[0];
+        const bucket = mapByType[rTipo];
+        if (e.tipo === 'nascimento') { nasc += q; if (bucket) bucket.nasc += q; }
+        else if (e.tipo === 'compra') { comp += q; if (bucket) bucket.comp += q; }
+        else if (e.tipo === 'venda') { vend += q; if (bucket) bucket.vend += q; }
+        else if (e.tipo === 'morte') { mort += q; if (bucket) bucket.mort += q; }
       });
-      const saldoFinal = Math.max(0, base + nasc + comp - vend - mort);
-      return { base, nasc, comp, vend, mort, saldoFinal };
+
+      let base = 0;
+      let saldoFinal = 0;
+      byType.forEach(item => {
+        item.saldo = Math.max(0, item.base + item.nasc + item.comp - item.vend - item.mort);
+        base += item.base;
+        saldoFinal += item.saldo;
+      });
+      return { base, nasc, comp, vend, mort, saldoFinal, byType };
     }
 
     function addHerdEvent() {
       const tipo = document.getElementById('h-tipo').value;
+      const rebanhoTipo = document.getElementById('h-rebanho-tipo') ? document.getElementById('h-rebanho-tipo').value : getSelectedHerdTypes()[0];
       const qtd = parseInt(document.getElementById('h-qtd').value, 10);
       const obs = (document.getElementById('h-obs').value || '').trim();
       if (!qtd || qtd <= 0) {
@@ -5695,6 +6162,7 @@
       herdEvents.unshift({
         id: Date.now(),
         tipo,
+        rebanhoTipo,
         qtd,
         obs,
         data: new Date().toLocaleDateString('pt-BR')
@@ -5722,6 +6190,16 @@
       setTxt('h-saldo-final', `${hs.saldoFinal} cabeças`);
       setTxt('h-saldo-base-info', `Base informada no perfil: ${hs.base} cabeças`);
 
+      const byTypeEl = document.getElementById('h-saldo-por-tipo-list');
+      if (byTypeEl) {
+        byTypeEl.innerHTML = hs.byType.map(item => `
+          <div class="herd-type-breakdown-item">
+            <strong>${item.icon} ${item.label}</strong>
+            <span><strong>${item.saldo} cab.</strong> <small style="opacity:0.8;">(${item.lact} em lactação • +${item.nasc + item.comp} / -${item.vend + item.mort})</small></span>
+          </div>
+        `).join('');
+      }
+
       const list = document.getElementById('herd-list');
       if (!list) return;
       if (herdEvents.length === 0) {
@@ -5736,10 +6214,12 @@
       };
       list.innerHTML = herdEvents.map(e => {
         const meta = labels[e.tipo] || labels.nascimento;
+        const rName = e.rebanhoTipo ? getHerdTypeDisplayName(e.rebanhoTipo) : getHerdTypeDisplayName(getSelectedHerdTypes()[0]);
         return `
           <li class="tx-item">
             <div>
               <span class="tx-badge ${meta.cls}">${meta.txt}</span>
+              <span class="ptag" style="margin-left:4px;">${rName}</span>
               <strong style="margin-left:6px;">${meta.sign}${e.qtd} cab.</strong>
               <div style="font-size:0.8rem; color:var(--gray-mid);">${e.data}${e.obs ? ' • ' + e.obs : ''}</div>
             </div>
@@ -6037,16 +6517,23 @@
           ? '🟡 PRODUÇÃO ATIVA (CUSTO EM ALERTA)'
           : '🔴 PRODUÇÃO ATIVA (REVISAR CUSTOS)';
 
-      document.getElementById('lp-rebanho').textContent = `${hs.saldoFinal} cab. (${m.vacas} em lactação)`;
+      const rebanhoLines = hs.byType.map(it => `${it.icon} ${it.label}: ${it.saldo} cab. (${it.lact} em lactação)`);
+      document.getElementById('lp-rebanho').innerHTML = hs.byType.length === 1
+        ? `${hs.saldoFinal} cab. (${m.vacas} em lactação)`
+        : `${hs.saldoFinal} cab. (${m.vacas} lact.)<div style="font-size:0.74rem; font-weight:700; color:#DBEAFE; margin-top:4px; line-height:1.3;">${hs.byType.map(it => `${it.icon} ${it.label.split(' ')[0]}: ${it.saldo} (${it.lact} lact.)`).join('<br />')}</div>`;
       document.getElementById('lp-logistica').textContent = `${dist} km • ${clima}`;
 
       const lpHerdSum = document.getElementById('lp-herd-summary');
       const lpHerdSaldo = document.getElementById('lp-herd-saldo');
+      const lpHerdByType = document.getElementById('lp-herd-by-type');
       if (lpHerdSum) {
         lpHerdSum.textContent = `Nascimentos: +${hs.nasc} • Compras: +${hs.comp} • Vendas: -${hs.vend} • Mortes: -${hs.mort}`;
       }
       if (lpHerdSaldo) {
-        lpHerdSaldo.textContent = `Saldo atualizado no pasto: ${hs.saldoFinal} cabeças (Base inicial: ${hs.base})`;
+        lpHerdSaldo.textContent = `Saldo total atualizado: ${hs.saldoFinal} cabeças (Base inicial: ${hs.base})`;
+      }
+      if (lpHerdByType) {
+        lpHerdByType.innerHTML = rebanhoLines.join('<br />');
       }
 
       document.getElementById('lp-cpf-status').textContent = `${cpf.done} de ${cpf.total} passos concluídos`;
@@ -6104,7 +6591,11 @@
       document.getElementById('lp-lucro-mes').textContent = `${fmtBRL(m.lucroMes)}/mês`;
       document.getElementById('lp-proj-ano').textContent = `${fmtBRL(m.projAnoReceita)}/ano`;
       const rpHerd = document.getElementById('rp-herd-saldo');
-      if (rpHerd) rpHerd.textContent = `${hs.saldoFinal} cabeças`;
+      if (rpHerd) {
+        rpHerd.innerHTML = hs.byType.length === 1
+          ? `${hs.saldoFinal} cabeças`
+          : `${hs.saldoFinal} cab.<div style="font-size:0.72rem; font-weight:700; color:#DBEAFE; margin-top:3px; line-height:1.25;">${hs.byType.map(it => `${it.icon} ${it.label.split(' ')[0]}: ${it.saldo} (${it.lact} lact.)`).join('<br />')}</div>`;
+      }
 
       const tips = [];
       if (m.status === 'vermelho') {
@@ -6160,7 +6651,8 @@
         `*🐄 CONTROLE DO REBANHO (ADAPI / GOVERNO)*\n` +
         `• Nascimentos: +${hs.nasc} | Compras: +${hs.comp}\n` +
         `• Vendas: -${hs.vend} | Mortes: -${hs.mort}\n` +
-        `• *Saldo atual no pasto:* ${hs.saldoFinal} cabeças\n\n` +
+        `• *Saldo atual no pasto:* ${hs.saldoFinal} cabeças\n` +
+        hs.byType.map(it => `  - ${it.label}: ${it.saldo} cab. (${it.lact} em lactação)`).join('\n') + `\n\n` +
         `*✅ Regularização (CPF do Gado):* ${cpf.done}/10 passos (${cpf.pct}%)\n` +
         `${vetLine}\n\n` +
         `_Currículo gerado pelo aplicativo LeitePass_`;
@@ -6211,6 +6703,8 @@
         pCep: document.getElementById('p-cep').value,
         pRebanho: document.getElementById('p-rebanho').value,
         pRebanhoTipos: getSelectedHerdTypes(),
+        herdHeadsByType,
+        lactatingByType,
         pRebanhoOutros: document.getElementById('p-rebanho-outros') ? document.getElementById('p-rebanho-outros').value : '',
         pCanal: document.getElementById('p-canal').value,
         pClima: document.getElementById('p-clima').value,
@@ -6251,7 +6745,19 @@
           if (document.getElementById('p-rebanho-outros')) {
             document.getElementById('p-rebanho-outros').value = d.pRebanhoOutros || '';
           }
-          onHerdTypeChange();
+          if (d.herdHeadsByType && typeof d.herdHeadsByType === 'object') {
+            herdHeadsByType = d.herdHeadsByType;
+          } else if (d.pRebanho) {
+            const firstType = getSelectedHerdTypes()[0];
+            herdHeadsByType[firstType] = parseInt(d.pRebanho, 10) || 0;
+          }
+          if (d.lactatingByType && typeof d.lactatingByType === 'object') {
+            lactatingByType = d.lactatingByType;
+          } else if (d.cVacas !== undefined) {
+            const firstType = getSelectedHerdTypes()[0];
+            lactatingByType[firstType] = parseInt(d.cVacas, 10) || 0;
+          }
+          onHerdTypeChange(true);
           if (d.pCanal) document.getElementById('p-canal').value = d.pCanal;
           if (d.pClima) document.getElementById('p-clima').value = d.pClima;
           document.getElementById('p-distancia').value = d.pDistancia || '';
@@ -6274,6 +6780,7 @@
           if (typeof d.pVisivel === 'boolean') document.getElementById('p-visivel').checked = d.pVisivel;
         } catch (e) {}
       }
+      renderHerdTypeInputs();
       renderTransactions();
       renderHerdEvents();
       updateCPF();
@@ -6288,7 +6795,12 @@
       document.getElementById('p-fazenda').value = 'Fazenda Carnaúba Leiteira';
       document.getElementById('p-cidade').value = 'Campo Maior - PI';
       document.getElementById('p-cep').value = '64280-000';
-      document.getElementById('p-rebanho').value = '42';
+      document.querySelectorAll('input[name="p-rebanho-tipo"]').forEach(cb => {
+        cb.checked = (cb.value === 'Bovinos (Vacas)' || cb.value === 'Caprinos (Cabras)');
+      });
+      herdHeadsByType = { 'Bovinos (Vacas)': 30, 'Caprinos (Cabras)': 12 };
+      lactatingByType = { 'Bovinos (Vacas)': 12, 'Caprinos (Cabras)': 6 };
+      onHerdTypeChange(true);
       document.getElementById('p-canal').value = 'Cooperativa de Leite';
       document.getElementById('p-clima').value = 'Tempo de Seca';
       document.getElementById('p-distancia').value = '22';
@@ -6312,11 +6824,11 @@
       ];
 
       herdEvents = [
-        { id: 101, tipo: 'nascimento', qtd: 3, obs: '3 bezerras fêmeas', data: new Date().toLocaleDateString('pt-BR') },
-        { id: 102, tipo: 'compra', qtd: 2, obs: 'Novilhas leiteiras (GTA)', data: new Date().toLocaleDateString('pt-BR') },
-        { id: 103, tipo: 'venda', qtd: 1, obs: 'Vaca de descarte', data: new Date().toLocaleDateString('pt-BR') },
-        { id: 104, tipo: 'morte', qtd: 0, obs: 'Sem baixas no período', data: new Date().toLocaleDateString('pt-BR') }
-      ].filter(e => e.qtd > 0);
+        { id: 101, tipo: 'nascimento', rebanhoTipo: 'Bovinos (Vacas)', qtd: 2, obs: '2 bezerras fêmeas', data: new Date().toLocaleDateString('pt-BR') },
+        { id: 102, tipo: 'nascimento', rebanhoTipo: 'Caprinos (Cabras)', qtd: 2, obs: '2 cabritas leiteiras', data: new Date().toLocaleDateString('pt-BR') },
+        { id: 103, tipo: 'compra', rebanhoTipo: 'Bovinos (Vacas)', qtd: 1, obs: 'Novilha leiteira (GTA)', data: new Date().toLocaleDateString('pt-BR') },
+        { id: 104, tipo: 'venda', rebanhoTipo: 'Bovinos (Vacas)', qtd: 1, obs: 'Vaca de descarte', data: new Date().toLocaleDateString('pt-BR') }
+      ];
 
       renderTransactions();
       renderHerdEvents();
@@ -6333,6 +6845,8 @@
       localStorage.removeItem('leitepass_dismissed_notifs_v1');
       localStorage.removeItem('leitepass_last_backup_v1');
       localStorage.removeItem(DARK_MODE_KEY);
+      localStorage.removeItem(FONT_SCALE_KEY);
+      localStorage.removeItem(LANG_KEY);
       location.reload();
     }
     /* FIM FUNÇÕES DEMO */
@@ -6419,7 +6933,7 @@
             <strong style="color:var(--blue-dark); font-size:0.95rem;">📍 ${dist} km</strong>
           </div>
           <div style="font-size:0.86rem; color:var(--black);">
-            🥛 <strong>${m.litrosDia} L/dia</strong> (${m.vacas} vacas) • Custo: <strong>${fmtBRL(m.custoLitro)}/L</strong> (${m.pctCusto.toFixed(0)}% da venda)
+            🥛 <strong>${m.litrosDia} L/dia</strong> (${m.vacas} matrizes • ${getHerdTypesLabel()}) • Custo: <strong>${fmtBRL(m.custoLitro)}/L</strong> (${m.pctCusto.toFixed(0)}% da venda)
           </div>
           <div class="producer-tags">
             ${statusTag}
@@ -7022,7 +7536,7 @@
     const SURVEY_AUTH_KEY = 'leitepass_researcher_auth_v1';
     const SURVEY_QUESTIONS = [
       { id: 'q0', multi: true, text: '1. Tipo de rebanho leiteiro com que trabalha:', opts: ['Bovinos (Vacas)', 'Caprinos (Cabras)', 'Bubalinos (Búfalas)', 'Ovinos (Ovelhas)', 'Outros'] },
-      { id: 'q1', text: '2. Tamanho do rebanho em lactação (matrizes):', opts: ['Até 10 matrizes', '11 a 25 matrizes', '26 a 50 matrizes', 'Acima de 50 matrizes'] },
+      { id: 'q1', perHerdType: true, text: '2. Tamanho do rebanho em lactação por tipo escolhido:', opts: ['Até 10 matrizes', '11 a 25 matrizes', '26 a 50 matrizes', 'Acima de 50 matrizes'] },
       { id: 'q2', text: '3. Produção média diária da fazenda:', opts: ['Até 50 L/dia', '51 a 150 L/dia', '151 a 300 L/dia', 'Acima de 300 L/dia'] },
       { id: 'q3', text: '4. Você sabe hoje quanto custa produzir 1 litro de leite?', opts: ['Sim, com precisão', 'Tenho apenas uma noção', 'Não sei calcular'] },
       { id: 'q4', text: '5. Como controla os gastos e vendas atualmente?', opts: ['De cabeça (não anota)', 'Caderno de papel', 'Planilha ou aplicativo'] },
@@ -7046,6 +7560,7 @@
       if (!container) return;
       container.innerHTML = SURVEY_QUESTIONS.map(q => {
         if (q.multi) {
+          const onChg = q.id === 'q0' ? 'onchange="renderSurveyQ1ByHerdType()"' : '';
           return `
             <div class="q-item">
               <label>${q.text}</label>
@@ -7053,11 +7568,20 @@
               <div class="multi-check-grid">
                 ${q.opts.map((o, i) => `
                   <label class="multi-check-opt">
-                    <input type="checkbox" name="sq_${q.id}" value="${o}" ${i === 0 ? 'checked' : ''} />
+                    <input type="checkbox" name="sq_${q.id}" value="${o}" ${i === 0 ? 'checked' : ''} ${onChg} />
                     <span>${o}</span>
                   </label>
                 `).join('')}
               </div>
+            </div>
+          `;
+        }
+        if (q.perHerdType) {
+          return `
+            <div class="q-item">
+              <label>${q.text}</label>
+              <span class="multi-hint">📋 Separado conforme os tipos marcados na Pergunta 1</span>
+              <div id="sq-q1-dynamic-wrap"></div>
             </div>
           `;
         }
@@ -7070,6 +7594,7 @@
           </div>
         `;
       }).join('');
+      renderSurveyQ1ByHerdType();
 
       const raw = localStorage.getItem(SURVEY_STORAGE_KEY);
       if (raw) {
@@ -7090,6 +7615,34 @@
       }
 
       renderSurveyStats();
+    }
+
+    function renderSurveyQ1ByHerdType() {
+      const wrap = document.getElementById('sq-q1-dynamic-wrap');
+      if (!wrap) return;
+      const q1Def = SURVEY_QUESTIONS.find(q => q.id === 'q1');
+      const selected = Array.from(document.querySelectorAll('input[name="sq_q0"]:checked')).map(el => el.value);
+      if (selected.length === 0) {
+        wrap.innerHTML = '<div style="font-size:0.82rem; color:var(--gray-mid); padding:6px 0;">Marque pelo menos um tipo de rebanho na Pergunta 1 acima.</div>';
+        return;
+      }
+      const prevVals = {};
+      wrap.querySelectorAll('select[data-herd-type]').forEach(s => { prevVals[s.dataset.herdType] = s.value; });
+
+      wrap.innerHTML = selected.map(ht => {
+        const meta = HERD_TYPE_META[ht] || HERD_TYPE_META['Outros'];
+        const slug = getHerdTypeSlug(ht);
+        const selId = `sq_q1_${slug}`;
+        const prev = prevVals[ht];
+        return `
+          <div class="sq-sub-box">
+            <label for="${selId}">${meta.icon} Matrizes em lactação — ${ht}:</label>
+            <select id="${selId}" data-herd-type="${ht}">
+              ${q1Def.opts.map(o => `<option value="${o}" ${prev === o ? 'selected' : ''}>${o}</option>`).join('')}
+            </select>
+          </div>
+        `;
+      }).join('');
     }
 
     function unlockResearch() {
@@ -7132,6 +7685,12 @@
             return;
           }
           answers[q.id] = checked;
+        } else if (q.perHerdType) {
+          const mapAns = {};
+          document.querySelectorAll('#sq-q1-dynamic-wrap select[data-herd-type]').forEach(sel => {
+            mapAns[sel.dataset.herdType] = sel.value;
+          });
+          answers[q.id] = mapAns;
         } else {
           answers[q.id] = document.getElementById(q.id).value;
         }
@@ -7275,6 +7834,55 @@
       }
 
       box.innerHTML = SURVEY_QUESTIONS.map(q => {
+        if (q.perHerdType) {
+          const byTypeCounts = {};
+          const byTypeTotals = {};
+          surveyData.forEach(item => {
+            const ans = item.answers[q.id];
+            if (ans && typeof ans === 'object' && !Array.isArray(ans)) {
+              Object.entries(ans).forEach(([ht, val]) => {
+                if (!byTypeCounts[ht]) {
+                  byTypeCounts[ht] = {};
+                  q.opts.forEach(o => byTypeCounts[ht][o] = 0);
+                  byTypeTotals[ht] = 0;
+                }
+                if (byTypeCounts[ht][val] !== undefined) {
+                  byTypeCounts[ht][val]++;
+                  byTypeTotals[ht]++;
+                }
+              });
+            } else if (typeof ans === 'string') {
+              const ht = 'Geral';
+              if (!byTypeCounts[ht]) {
+                byTypeCounts[ht] = {};
+                q.opts.forEach(o => byTypeCounts[ht][o] = 0);
+                byTypeTotals[ht] = 0;
+              }
+              if (byTypeCounts[ht][ans] !== undefined) {
+                byTypeCounts[ht][ans]++;
+                byTypeTotals[ht]++;
+              }
+            }
+          });
+          const subBlocks = Object.keys(byTypeCounts).map(ht => {
+            const subTotal = byTypeTotals[ht] || 1;
+            const meta = HERD_TYPE_META[ht] || { icon: '🐄' };
+            const bars = q.opts.map(o => {
+              const c = byTypeCounts[ht][o];
+              const pct = Math.round((c / subTotal) * 100);
+              return `
+                <div style="display:flex; justify-content:space-between; font-size:0.78rem;">
+                  <span>${o}</span>
+                  <strong>${c} (${pct}%)</strong>
+                </div>
+                <div class="stat-bar-bg"><div class="stat-bar-fill" style="width:${pct}%;"></div></div>
+              `;
+            }).join('');
+            return `<div style="margin-top:8px; padding-top:6px; border-top:1px dashed #CBD5E1;"><div style="font-size:0.8rem; font-weight:800; color:var(--blue-mid); margin-bottom:4px;">${meta.icon} ${ht} (${subTotal} resp.)</div>${bars}</div>`;
+          }).join('');
+          return `<div class="stat-block"><strong style="font-size:0.86rem; color:var(--blue-dark); display:block; margin-bottom:4px;">${q.text}</strong>${subBlocks || '<span style="font-size:0.8rem; color:var(--gray-mid);">Sem respostas.</span>'}</div>`;
+        }
+
         const counts = {};
         q.opts.forEach(o => counts[o] = 0);
         surveyData.forEach(item => {
@@ -7309,6 +7917,26 @@
       let resumo = `*🔬 RELATÓRIO ESTATÍSTICO — PESQUISA LEITEPASS*\n` +
         `Total de produtores entrevistados: *${total}*\n\n`;
       SURVEY_QUESTIONS.forEach(q => {
+        if (q.perHerdType) {
+          const byType = {};
+          surveyData.forEach(item => {
+            const ans = item.answers[q.id];
+            if (ans && typeof ans === 'object' && !Array.isArray(ans)) {
+              Object.entries(ans).forEach(([ht, val]) => {
+                if (!byType[ht]) byType[ht] = {};
+                byType[ht][val] = (byType[ht][val] || 0) + 1;
+              });
+            }
+          });
+          const parts = Object.entries(byType).map(([ht, mapC]) => {
+            const entries = Object.entries(mapC).sort((a, b) => b[1] - a[1]);
+            const top = entries[0];
+            const subTot = Object.values(mapC).reduce((s, v) => s + v, 0) || 1;
+            return `${ht}: ${top[0]} (${Math.round((top[1] / subTot) * 100)}%)`;
+          });
+          resumo += `• ${q.text} *${parts.join(' | ') || 'Sem dados'}*\n`;
+          return;
+        }
         const counts = {};
         q.opts.forEach(o => counts[o] = 0);
         surveyData.forEach(item => {
@@ -7330,9 +7958,9 @@
 
     function loadSampleSurveys() {
       surveyData = [
-        { id: 'demo_1', prodId: 'Produtor 01 - Campo Maior', researcher: 'Prof. Daniel', date: new Date().toLocaleDateString('pt-BR'), answers: { q0:['Bovinos (Vacas)', 'Caprinos (Cabras)'], q1:'11 a 25 matrizes', q2:'51 a 150 L/dia', q3:'Não sei calcular', q4:'Caderno de papel', q5:'Laticínio regional', q6:'Preço alto da ração', q7:'Às vezes', q8:'Apenas em emergências', q9:'Não possui resfriador', q10:'Sem sinal / Muito fraca', q11:'Sim, todos os dias', q12:'Parcialmente regularizado', q13:'Ouviu falar, mas tem dúvidas', q14:'Sim, muito interesse', q15:'Sim, com certeza' } },
-        { id: 'demo_2', prodId: 'Produtor 02 - Altos', researcher: 'Lyanna Camila', date: new Date().toLocaleDateString('pt-BR'), answers: { q0:['Caprinos (Cabras)'], q1:'Até 10 matrizes', q2:'Até 50 L/dia', q3:'Tenho apenas uma noção', q4:'De cabeça (não anota)', q5:'Cooperativa / Associação', q6:'Falta de reserva (silagem/palma)', q7:'Não faz', q8:'Não possui', q9:'Tanque comunitário', q10:'Sinal instável (só 3G/4G)', q11:'Sim, todos os dias', q12:'Pendente / Não possui', q13:'Não conhece', q14:'Sim, muito interesse', q15:'Sim, com ajuda inicial' } },
-        { id: 'demo_3', prodId: 'Produtor 03 - José de Freitas', researcher: 'Pesquisador 3', date: new Date().toLocaleDateString('pt-BR'), answers: { q0:['Bovinos (Vacas)', 'Bubalinos (Búfalas)'], q1:'11 a 25 matrizes', q2:'151 a 300 L/dia', q3:'Não sei calcular', q4:'Caderno de papel', q5:'Laticínio regional', q6:'Preço alto da ração', q7:'Sim, sempre', q8:'Sim, fixo/regular', q9:'Tanque próprio', q10:'Sem sinal / Muito fraca', q11:'Sim, todos os dias', q12:'Tudo em dia', q13:'Ouviu falar, mas tem dúvidas', q14:'Sim, muito interesse', q15:'Sim, com certeza' } }
+        { id: 'demo_1', prodId: 'Produtor 01 - Campo Maior', researcher: 'Prof. Daniel', date: new Date().toLocaleDateString('pt-BR'), answers: { q0:['Bovinos (Vacas)', 'Caprinos (Cabras)'], q1:{ 'Bovinos (Vacas)':'11 a 25 matrizes', 'Caprinos (Cabras)':'Até 10 matrizes' }, q2:'51 a 150 L/dia', q3:'Não sei calcular', q4:'Caderno de papel', q5:'Laticínio regional', q6:'Preço alto da ração', q7:'Às vezes', q8:'Apenas em emergências', q9:'Não possui resfriador', q10:'Sem sinal / Muito fraca', q11:'Sim, todos os dias', q12:'Parcialmente regularizado', q13:'Ouviu falar, mas tem dúvidas', q14:'Sim, muito interesse', q15:'Sim, com certeza' } },
+        { id: 'demo_2', prodId: 'Produtor 02 - Altos', researcher: 'Lyanna Camila', date: new Date().toLocaleDateString('pt-BR'), answers: { q0:['Caprinos (Cabras)'], q1:{ 'Caprinos (Cabras)':'Até 10 matrizes' }, q2:'Até 50 L/dia', q3:'Tenho apenas uma noção', q4:'De cabeça (não anota)', q5:'Cooperativa / Associação', q6:'Falta de reserva (silagem/palma)', q7:'Não faz', q8:'Não possui', q9:'Tanque comunitário', q10:'Sinal instável (só 3G/4G)', q11:'Sim, todos os dias', q12:'Pendente / Não possui', q13:'Não conhece', q14:'Sim, muito interesse', q15:'Sim, com ajuda inicial' } },
+        { id: 'demo_3', prodId: 'Produtor 03 - José de Freitas', researcher: 'Pesquisador 3', date: new Date().toLocaleDateString('pt-BR'), answers: { q0:['Bovinos (Vacas)', 'Bubalinos (Búfalas)'], q1:{ 'Bovinos (Vacas)':'11 a 25 matrizes', 'Bubalinos (Búfalas)':'Até 10 matrizes' }, q2:'151 a 300 L/dia', q3:'Não sei calcular', q4:'Caderno de papel', q5:'Laticínio regional', q6:'Preço alto da ração', q7:'Sim, sempre', q8:'Sim, fixo/regular', q9:'Tanque próprio', q10:'Sem sinal / Muito fraca', q11:'Sim, todos os dias', q12:'Tudo em dia', q13:'Ouviu falar, mas tem dúvidas', q14:'Sim, muito interesse', q15:'Sim, com certeza' } }
       ];
       localStorage.setItem(SURVEY_STORAGE_KEY, JSON.stringify(surveyData));
       renderSurveyStats();
@@ -7369,6 +7997,7 @@
       { key: 'lojinha', title: 'Lojinha', tab: 'tab-lojinha', iconHtml: '🛒', pickerIcon: '🛒', styleClass: '' },
       { key: 'hospvet', title: 'Hospital Veterinário', tab: 'tab-hosp-vet', iconHtml: '➕', pickerIcon: '🏥', styleClass: '' },
       { key: 'duvidas', title: 'Dúvidas', tab: 'tab-duvidas', iconHtml: '✨', pickerIcon: '✨', styleClass: '' },
+      { key: 'intlbuyer', title: 'Comprador Internacional', tab: 'tab-intl-buyer', iconHtml: '🌍', pickerIcon: '🌍', styleClass: 'tile-buyer-grad' },
       { key: 'sobre', title: 'Sobre / Pesq.', tab: 'tab-sobre', iconHtml: 'ℹ️', pickerIcon: 'ℹ️', styleClass: '' }
     ];
 
@@ -7493,7 +8122,9 @@
         fridge: safeParse(FRIDGE_KEY),
         vet: safeParse(VET_STORAGE_KEY),
         darkMode: localStorage.getItem(DARK_MODE_KEY) === '1',
-        vetProfile: safeParse(VET_PROFILE_KEY)
+        vetProfile: safeParse(VET_PROFILE_KEY),
+        fontScaleIdx: currentFontScaleIdx,
+        lang: currentLang
       };
     }
 
@@ -7564,6 +8195,8 @@
       if (obj.vet) localStorage.setItem(VET_STORAGE_KEY, JSON.stringify(obj.vet));
       if (typeof obj.darkMode === 'boolean') { localStorage.setItem(DARK_MODE_KEY, obj.darkMode ? '1' : '0'); applyDarkMode(obj.darkMode); }
       if (obj.vetProfile) { localStorage.setItem(VET_PROFILE_KEY, JSON.stringify(obj.vetProfile)); loadVetProfileInputs(); }
+      if (typeof obj.fontScaleIdx === 'number') applyFontScale(obj.fontScaleIdx, true);
+      if (obj.lang) setAppLang(obj.lang, true);
 
       loadAll();
       loadCustomSlots();
@@ -8368,11 +9001,488 @@
       window.open(url, '_blank');
     }
 
+    // === TAMANHO DE FONTE (A- / A+ SIMÉTRICO NO CABEÇALHO — SALVO OFFLINE) ===
+    const FONT_SCALE_KEY = 'leitepass_font_scale_v1';
+    const FONT_SCALES = [88, 100, 112, 125];
+    let currentFontScaleIdx = 1;
+
+    function applyFontScale(idx, silent) {
+      currentFontScaleIdx = Math.max(0, Math.min(FONT_SCALES.length - 1, idx));
+      const pct = FONT_SCALES[currentFontScaleIdx];
+      document.documentElement.style.fontSize = pct + '%';
+      localStorage.setItem(FONT_SCALE_KEY, String(currentFontScaleIdx));
+      if (!silent) {
+        const labels = {
+          pt: ['Letra pequena', 'Letra normal', 'Letra grande', 'Letra extra grande'],
+          en: ['Small text', 'Normal text', 'Large text', 'Extra large text'],
+          es: ['Letra pequeña', 'Letra normal', 'Letra grande', 'Letra extra grande'],
+          zh: ['小号字体', '标准字体', '大号字体', '超大字体']
+        };
+        const arr = labels[currentLang] || labels.pt;
+        showToast(`🔎 ${arr[currentFontScaleIdx]} (${pct}%)`);
+      }
+    }
+
+    function changeFontScale(delta) {
+      applyFontScale(currentFontScaleIdx + delta, false);
+    }
+
+    function loadFontScale() {
+      const saved = parseInt(localStorage.getItem(FONT_SCALE_KEY), 10);
+      if (!isNaN(saved) && saved >= 0 && saved < FONT_SCALES.length) {
+        applyFontScale(saved, true);
+      } else {
+        applyFontScale(1, true);
+      }
+    }
+
+    // === TRADUÇÃO OFFLINE (PT / EN / ES / ZH) + ÁREA DO COMPRADOR INTERNACIONAL ===
+    const LANG_KEY = 'leitepass_lang_v1';
+    let currentLang = 'pt';
+
+    const UI_DICT = {
+      en: {
+        'Online (Voz ativada)': 'Online (Voice on)',
+        'Online': 'Online',
+        'Offline (Teclado rápido)': 'Offline (Quick pad)',
+        'Área do Produtor': 'Producer Area',
+        'Área do Comprador': 'Buyer Area',
+        'Meus Atalhos Personalizáveis': 'My Custom Shortcuts',
+        'Personalizar': 'Customize',
+        '💾 Salvar ou Restaurar Backup (WhatsApp)': '💾 Save or Restore Backup (WhatsApp)',
+        '⚡ Carregar Dados de Exemplo (Pitch)': '⚡ Load Sample Data (Pitch)',
+        '🗑️ Limpar tudo': '🗑️ Clear all',
+        '← Voltar ao Início': '← Back to Home',
+        '← Voltar à Área do Produtor': '← Back to Producer Area',
+        '← Sair do Painel Premium': '← Exit Premium Panel',
+        '← Sair do Painel Veterinário': '← Exit Vet Panel',
+        'Quem é o Produtor': 'Producer Profile',
+        'Calculadoras': 'Calculators',
+        'Caixa da Fazenda': 'Farm Cash Flow',
+        'Dicas de Manejo': 'Management Tips',
+        'Notícias': 'Market News',
+        'Dúvidas': 'Ask AI',
+        'Lojinha': 'Farm Shop',
+        'Hospital Veterinário': 'Vet Hospital',
+        'LeitePass': 'LeitePass',
+        'CPF do Gado': 'Livestock ID (PNIB)',
+        'Comprador Internacional': 'International Buyer',
+        'Global Intl.': 'Global Intl.',
+        'Alertas': 'Alerts',
+        'Produtor': 'Producer',
+        'Caixa': 'Cash',
+        'Dicas': 'Tips',
+        'Parceiros': 'Partners',
+        'Sobre / Pesq.': 'About / Survey',
+        'Calculadora do Leite': 'Milk Calculator',
+        'Controle do Rebanho': 'Herd Control',
+        'LeitePass da Fazenda': 'Farm LeitePass',
+        'Relatório do Produtor': 'Producer Report',
+        'Inteligência de Compra e Escoamento': 'Sourcing & Logistics Intelligence',
+        '🔔 Central de Alertas': '🔔 Alert Center',
+        '👨‍🌾 Quem é o Produtor': '👨‍🌾 Producer Profile',
+        '🧮 Calculadora do Leite': '🧮 Milk Calculator',
+        '📒 Caixa da Fazenda (Funciona sem Internet)': '📒 Farm Cash Flow (Offline)',
+        '💡 Dicas Rápidas de Manejo': '💡 Quick Management Tips',
+        '📰 Resumo do Mercado de Leite no Brasil': '📰 Brazil Dairy Market Brief',
+        '✨ Tire sua Dúvida com a IA do Google': '✨ Ask Google AI',
+        '🛒 Lojinha do Produtor (Insumos para Qualidade do Leite)': '🛒 Producer Shop (Milk Quality)',
+        'ℹ️ Sobre o Aplicativo LeitePass': 'ℹ️ About LeitePass'
+      },
+      es: {
+        'Online (Voz ativada)': 'En línea (Voz activa)',
+        'Online': 'En línea',
+        'Offline (Teclado rápido)': 'Sin conexión (Teclado rápido)',
+        'Área do Produtor': 'Área del Productor',
+        'Área do Comprador': 'Área del Comprador',
+        'Meus Atalhos Personalizáveis': 'Mis Accesos Personalizables',
+        'Personalizar': 'Personalizar',
+        '💾 Salvar ou Restaurar Backup (WhatsApp)': '💾 Guardar o Restaurar Copia (WhatsApp)',
+        '⚡ Carregar Dados de Exemplo (Pitch)': '⚡ Cargar Datos de Ejemplo (Pitch)',
+        '🗑️ Limpar tudo': '🗑️ Limpiar todo',
+        '← Voltar ao Início': '← Volver al Inicio',
+        '← Voltar à Área do Produtor': '← Volver al Área del Productor',
+        '← Sair do Painel Premium': '← Salir del Panel Premium',
+        '← Sair do Painel Veterinário': '← Salir del Panel Veterinario',
+        'Quem é o Produtor': 'Perfil del Productor',
+        'Calculadoras': 'Calculadoras',
+        'Caixa da Fazenda': 'Caja de la Finca',
+        'Dicas de Manejo': 'Consejos de Manejo',
+        'Notícias': 'Noticias',
+        'Dúvidas': 'Dudas IA',
+        'Lojinha': 'Tienda Rural',
+        'Hospital Veterinário': 'Hospital Veterinario',
+        'LeitePass': 'LeitePass',
+        'CPF do Gado': 'Trazabilidad Ganadera',
+        'Comprador Internacional': 'Comprador Internacional',
+        'Global Intl.': 'Global Intl.',
+        'Alertas': 'Alertas',
+        'Produtor': 'Productor',
+        'Caixa': 'Caja',
+        'Dicas': 'Consejos',
+        'Parceiros': 'Socios',
+        'Sobre / Pesq.': 'Acerca / Encuesta',
+        'Calculadora do Leite': 'Calculadora de Leche',
+        'Controle do Rebanho': 'Control del Rebaño',
+        'LeitePass da Fazenda': 'LeitePass de la Finca',
+        'Relatório do Produtor': 'Informe del Productor',
+        'Inteligência de Compra e Escoamento': 'Inteligencia de Compra y Logística',
+        '🔔 Central de Alertas': '🔔 Central de Alertas',
+        '👨‍🌾 Quem é o Produtor': '👨‍🌾 Perfil del Productor',
+        '🧮 Calculadora do Leite': '🧮 Calculadora de Leche',
+        '📒 Caixa da Fazenda (Funciona sem Internet)': '📒 Caja de la Finca (Sin conexión)',
+        '💡 Dicas Rápidas de Manejo': '💡 Consejos Rápidos de Manejo',
+        '📰 Resumo do Mercado de Leite no Brasil': '📰 Resumen del Mercado Lácteo en Brasil',
+        '✨ Tire sua Dúvida com a IA do Google': '✨ Consulta con IA de Google',
+        '🛒 Lojinha do Produtor (Insumos para Qualidade do Leite)': '🛒 Tienda del Productor (Calidad)',
+        'ℹ️ Sobre o Aplicativo LeitePass': 'ℹ️ Acerca de LeitePass'
+      },
+      zh: {
+        'Online (Voz ativada)': '在线（语音已开启）',
+        'Online': '在线',
+        'Offline (Teclado rápido)': '离线（快捷键盘）',
+        'Área do Produtor': '牧场主专区',
+        'Área do Comprador': '采购商专区',
+        'Meus Atalhos Personalizáveis': '自定义快捷入口',
+        'Personalizar': '自定义',
+        '💾 Salvar ou Restaurar Backup (WhatsApp)': '💾 备份或恢复数据 (WhatsApp)',
+        '⚡ Carregar Dados de Exemplo (Pitch)': '⚡ 加载演示数据 (Pitch)',
+        '🗑️ Limpar tudo': '🗑️ 清除全部',
+        '← Voltar ao Início': '← 返回首页',
+        '← Voltar à Área do Produtor': '← 返回牧场主专区',
+        '← Sair do Painel Premium': '← 退出高级面板',
+        '← Sair do Painel Veterinário': '← 退出兽医面板',
+        'Quem é o Produtor': '牧场档案',
+        'Calculadoras': '计算器',
+        'Caixa da Fazenda': '牧场账本',
+        'Dicas de Manejo': '养殖管理建议',
+        'Notícias': '乳业资讯',
+        'Dúvidas': 'AI 问答',
+        'Lojinha': '农资小店',
+        'Hospital Veterinário': '兽医医院',
+        'LeitePass': 'LeitePass',
+        'CPF do Gado': '牲畜溯源 (PNIB)',
+        'Comprador Internacional': '国际采购商与投资人',
+        'Global Intl.': '国际专区',
+        'Alertas': '提醒中心',
+        'Produtor': '牧场主',
+        'Caixa': '账本',
+        'Dicas': '建议',
+        'Parceiros': '合作伙伴',
+        'Sobre / Pesq.': '关于 / 调研',
+        'Calculadora do Leite': '产奶成本计算',
+        'Controle do Rebanho': '畜群管理',
+        'LeitePass da Fazenda': '牧场通行证',
+        'Relatório do Produtor': '内部财务报告',
+        'Inteligência de Compra e Escoamento': '采购与物流智能平台',
+        '🔔 Central de Alertas': '🔔 智能提醒中心',
+        '👨‍🌾 Quem é o Produtor': '👨‍🌾 牧场档案',
+        '🧮 Calculadora do Leite': '🧮 产奶成本计算器',
+        '📒 Caixa da Fazenda (Funciona sem Internet)': '📒 牧场账本（支持离线）',
+        '💡 Dicas Rápidas de Manejo': '💡 养殖管理指南',
+        '📰 Resumo do Mercado de Leite no Brasil': '📰 巴西乳业市场简报',
+        '✨ Tire sua Dúvida com a IA do Google': '✨ Google AI 问答',
+        '🛒 Lojinha do Produtor (Insumos para Qualidade do Leite)': '🛒 牧场质控用品店',
+        'ℹ️ Sobre o Aplicativo LeitePass': 'ℹ️ 关于 LeitePass'
+      }
+    };
+
+    const INTL_PAGE_CONTENT = {
+      pt: {
+        back: '← Voltar ao Início',
+        tag: '🌍 Passe Premium • Comprador Internacional & Investidores',
+        title: 'Área do Comprador Internacional',
+        subtitle: 'Conecte-se à bacia leiteira do Brasil e do Piauí com inteligência territorial, dados de produção, rastreabilidade e curadoria técnica.',
+        keyTitle: '🔑 Acesso ao Painel Premium (Chave Ativa)',
+        keyDesc: 'Já possui sua chave do Passe Premium? Digite abaixo para abrir o Painel de Compradores com mapa por CEP, volume disponível, custos e rotas.',
+        keyBtn: 'Entrar',
+        demoBtn: '⚡ Abrir Painel de Compradores (Demo Pitch)',
+        brTitle: '🇧🇷 A Bacia Leiteira do Brasil e o Potencial do Piauí',
+        brBody: `
+          <p style="margin-bottom:10px;">
+            O <strong>Brasil</strong> está entre os maiores produtores mundiais de leite, com cadeias diversificadas de <strong>bovinos, caprinos, ovinos e bubalinos</strong>, padrões oficiais de qualidade regulados pelas <strong>IN 76 e IN 77/2018 (MAPA)</strong> e um marco nacional de rastreabilidade individual em expansão (<strong>PNIB — CPF do Gado</strong>).
+          </p>
+          <p style="margin-bottom:10px;">
+            No Nordeste, o <strong>Piauí</strong> desponta como uma fronteira estratégica de alto potencial para compradores, laticínios e investidores: o estado já movimenta cerca de <strong>71 milhões de litros/ano (R$ 248 milhões)</strong> e possui amplo espaço para ganho de escala e produtividade, além de liderar nacionalmente na diversidade de rebanhos — com o <strong>3º maior rebanho caprino</strong> e o <strong>5º maior rebanho ovino do Brasil</strong>.
+          </p>
+          <div class="intl-stat-grid">
+            <div class="intl-stat-card"><div class="intl-stat-num">71M L/ano</div><div class="intl-stat-lbl">Produção de leite no Piauí (R$ 248M)</div></div>
+            <div class="intl-stat-card"><div class="intl-stat-num">3º Caprino / 5º Ovino</div><div class="intl-stat-lbl">Ranking nacional de rebanhos no PI</div></div>
+          </div>
+          <div class="intl-polo-box"><strong>1. Bacia do Norte / Planície Litorânea:</strong> principal polo do estado, liderado por <em>São José do Divino</em> (~9,9M L/ano), <em>Parnaíba</em> (~4,2M L/ano), <em>Luís Correia</em> e <em>Piracuruca</em>.</div>
+          <div class="intl-polo-box"><strong>2. Bacia de Teresina e Carnaubais:</strong> proximidade com a capital e logística integrada em <em>Teresina</em> (~2,44M L/ano), <em>Campo Maior</em>, <em>Altos</em>, <em>José de Freitas</em> e <em>União</em>.</div>
+          <div class="intl-polo-box"><strong>3. Polo Centro-Sul / Semiárido:</strong> vocação para caprinocultura, agricultura familiar e queijarias artesanais em <em>Simplício Mendes</em>, <em>Paulistana</em>, <em>Inhuma</em> e <em>Valença do Piauí</em>.</div>
+          <p style="margin-top:10px; font-weight:700; color:var(--blue-dark);">
+            🤝 Quer conhecer produtores estruturados, negociar volumes ou investir na bacia leiteira do Brasil e do Piauí? Ao adquirir o <strong>Passe Premium</strong>, você recebe acesso completo à nossa estrutura de inteligência: mapa por CEP, rotas de coleta, indicadores de custo, acompanhamento veterinário (RT) e status de rastreabilidade (CAR, ADAPI e CPF do Gado).
+          </p>`,
+        formTitle: '👑 Adquirir Passe Premium Internacional',
+        formSub: 'Preencha seus dados para ativar o Passe Premium e ter acesso completo à estrutura de produtores, rotas, relatórios e conexões no Brasil e no Piauí.',
+        lblEmp: 'Empresa, Importadora ou Fundo de Investimento',
+        lblPais: 'País de Origem',
+        lblPerfil: 'Perfil de Atuação',
+        lblInt: 'Interesse principal (volume, derivados, caprinos/bovinos ou investimento)',
+        submitBtn: '🌍 Solicitar Passe Premium Internacional (WhatsApp)'
+      },
+      en: {
+        back: '← Back to Home',
+        tag: '🌍 Premium Pass • International Buyers & Investors',
+        title: 'International Buyer & Investor Area',
+        subtitle: 'Connect directly to Brazil and Piauí dairy basins with territorial intelligence, production metrics, traceability, and technical curation.',
+        keyTitle: '🔑 Premium Panel Access (Active Key)',
+        keyDesc: 'Already have your Premium Pass key? Enter it below to unlock the Buyer Panel with ZIP-code maps, daily volumes, cost health, and collection routes.',
+        keyBtn: 'Enter',
+        demoBtn: '⚡ Open Buyer Panel (Pitch Demo)',
+        brTitle: '🇧🇷 Brazil Dairy Basin & Piauí Investment Opportunity',
+        brBody: `
+          <p style="margin-bottom:10px;">
+            <strong>Brazil</strong> is among the world’s largest milk producers, combining <strong>bovine, goat, sheep, and buffalo</strong> dairy chains under strict federal quality standards (<strong>MAPA IN 76 &amp; IN 77/2018</strong>) and an expanding national livestock traceability framework (<strong>PNIB — Livestock ID</strong>).
+          </p>
+          <p style="margin-bottom:10px;">
+            In Northeast Brazil, the state of <strong>Piauí</strong> stands out as a high-upside frontier for buyers, dairy processors, and agritech investors: the state produces around <strong>71 million liters/year (BRL 248M)</strong> with vast room for productivity gains, while holding Brazil’s <strong>3rd largest goat herd</strong> and <strong>5th largest sheep herd</strong>.
+          </p>
+          <div class="intl-stat-grid">
+            <div class="intl-stat-card"><div class="intl-stat-num">71M L/year</div><div class="intl-stat-lbl">Piauí milk output (BRL 248M/year)</div></div>
+            <div class="intl-stat-card"><div class="intl-stat-num">#3 Goat / #5 Sheep</div><div class="intl-stat-lbl">Brazil national herd ranking in Piauí</div></div>
+          </div>
+          <div class="intl-polo-box"><strong>1. North / Coastal Plain Basin:</strong> Piauí’s leading dairy hub — <em>São José do Divino</em> (~9.9M L/yr), <em>Parnaíba</em> (~4.2M L/yr), <em>Luís Correia</em>, and <em>Piracuruca</em>.</div>
+          <div class="intl-polo-box"><strong>2. Teresina &amp; Carnaubais Basin:</strong> strong logistics near the capital — <em>Teresina</em> (~2.44M L/yr), <em>Campo Maior</em>, <em>Altos</em>, <em>José de Freitas</em>, and <em>União</em>.</div>
+          <div class="intl-polo-box"><strong>3. Center-South / Semi-Arid Hub:</strong> dairy goats, family farming, and artisanal cheeses in <em>Simplício Mendes</em>, <em>Paulistana</em>, <em>Inhuma</em>, and <em>Valença do Piauí</em>.</div>
+          <p style="margin-top:10px; font-weight:700; color:var(--blue-dark);">
+            🤝 Looking to source dairy, meet verified producers, or invest in Brazil and Piauí? By purchasing the <strong>LeitePass Premium Pass</strong>, you unlock our full intelligence structure: geo-mapped farms, route optimization, cost health indicators, veterinary oversight (RT), and compliance tracking (CAR, ADAPI &amp; Livestock ID).
+          </p>`,
+        formTitle: '👑 Request International Premium Pass',
+        formSub: 'Fill in your details to activate the Premium Pass and gain full access to our producer network, logistics routes, reports, and investment opportunities.',
+        lblEmp: 'Company, Importer, or Investment Fund',
+        lblPais: 'Country',
+        lblPerfil: 'Profile',
+        lblInt: 'Main interest (volume, dairy products, goat/bovine, or investment)',
+        submitBtn: '🌍 Request International Premium Pass (WhatsApp)'
+      },
+      es: {
+        back: '← Volver al Inicio',
+        tag: '🌍 Pase Premium • Compradores Internacionales e Inversionistas',
+        title: 'Área del Comprador Internacional',
+        subtitle: 'Conéctese con la cuenca lechera de Brasil y Piauí mediante inteligencia territorial, datos de producción, trazabilidad y curaduría técnica.',
+        keyTitle: '🔑 Acceso al Panel Premium (Clave Activa)',
+        keyDesc: '¿Ya tiene su clave del Pase Premium? Ingrésela abajo para abrir el Panel de Compradores con mapa por código postal, volumen diario, costos y rutas.',
+        keyBtn: 'Entrar',
+        demoBtn: '⚡ Abrir Panel de Compradores (Demo Pitch)',
+        brTitle: '🇧🇷 La Cuenca Lechera de Brasil y el Potencial de Piauí',
+        brBody: `
+          <p style="margin-bottom:10px;">
+            <strong>Brasil</strong> figura entre los mayores productores mundiales de leche, con cadenas diversificadas de <strong>bovinos, caprinos, ovinos y bubalinos</strong>, estándares federales de calidad (<strong>IN 76 e IN 77/2018 del MAPA</strong>) y un programa nacional de trazabilidad individual en expansión (<strong>PNIB</strong>).
+          </p>
+          <p style="margin-bottom:10px;">
+            En el Nordeste, el estado de <strong>Piauí</strong> destaca como frontera estratégica para compradores e inversionistas: produce cerca de <strong>71 millones de litros/año (R$ 248 millones)</strong> con alto potencial de crecimiento productivo, además de contar con el <strong>3.º mayor rebaño caprino</strong> y el <strong>5.º mayor rebaño ovino de Brasil</strong>.
+          </p>
+          <div class="intl-stat-grid">
+            <div class="intl-stat-card"><div class="intl-stat-num">71M L/año</div><div class="intl-stat-lbl">Producción láctea de Piauí (R$ 248M)</div></div>
+            <div class="intl-stat-card"><div class="intl-stat-num">3.º Caprino / 5.º Ovino</div><div class="intl-stat-lbl">Ranking nacional en Piauí</div></div>
+          </div>
+          <div class="intl-polo-box"><strong>1. Cuenca Norte / Planicie Costera:</strong> principal polo estatal — <em>São José do Divino</em> (~9,9M L/año), <em>Parnaíba</em> (~4,2M L/año), <em>Luís Correia</em> y <em>Piracuruca</em>.</div>
+          <div class="intl-polo-box"><strong>2. Cuenca de Teresina y Carnaubais:</strong> logística cercana a la capital — <em>Teresina</em> (~2,44M L/año), <em>Campo Maior</em>, <em>Altos</em>, <em>José de Freitas</em> y <em>União</em>.</div>
+          <div class="intl-polo-box"><strong>3. Polo Centro-Sur / Semiárido:</strong> caprinocultura lechera, agricultura familiar y queserías artesanales en <em>Simplício Mendes</em>, <em>Paulistana</em>, <em>Inhuma</em> y <em>Valença do Piauí</em>.</div>
+          <p style="margin-top:10px; font-weight:700; color:var(--blue-dark);">
+            🤝 ¿Desea conocer productores organizados, negociar volúmenes o invertir en Brasil y Piauí? Al adquirir el <strong>Pase Premium</strong>, obtiene acceso completo a nuestra estructura: mapa por código postal, rutas de recolección, indicadores de costos, aval veterinario y trazabilidad.
+          </p>`,
+        formTitle: '👑 Solicitar Pase Premium Internacional',
+        formSub: 'Complete sus datos para activar el Pase Premium y acceder a toda la estructura de productores, rutas, informes y oportunidades en Brasil y Piauí.',
+        lblEmp: 'Empresa, Importadora o Fondo de Inversión',
+        lblPais: 'País de Origen',
+        lblPerfil: 'Perfil',
+        lblInt: 'Interés principal (volumen, lácteos, caprinos/bovinos o inversión)',
+        submitBtn: '🌍 Solicitar Pase Premium Internacional (WhatsApp)'
+      },
+      zh: {
+        back: '← 返回首页',
+        tag: '🌍 高级通行证 • 国际采购商与投资人专区',
+        title: '国际采购商与投资人专区',
+        subtitle: '通过区域地理智能、产量数据、溯源合规与专业筛选，直接对接巴西及皮奥伊州（Piauí）优质乳业产区。',
+        keyTitle: '🔑 高级面板登录（输入密钥）',
+        keyDesc: '已拥有高级通行证密钥？请在下方输入，即可打开采购商专属面板，查看邮编地图、日产量、成本健康度与收奶路线。',
+        keyBtn: '进入',
+        demoBtn: '⚡ 打开采购商面板（路演演示）',
+        brTitle: '🇧🇷 巴西乳业产区与皮奥伊州（Piauí）投资机遇',
+        brBody: `
+          <p style="margin-bottom:10px;">
+            <strong>巴西</strong>是全球主要产奶大国之一，涵盖<strong>奶牛、奶山羊、绵羊及水牛</strong>等多元化乳业体系，执行严格的联邦乳品质量标准（<strong>农业部 IN 76 与 IN 77/2018</strong>），并正在全国推进牲畜个体溯源计划（<strong>PNIB</strong>）。
+          </p>
+          <p style="margin-bottom:10px;">
+            在巴西东北部，<strong>皮奥伊州（Piauí）</strong>是极具增长潜力的乳业前沿产区：全州年产奶量约 <strong>7,100 万升（产值约 2.48 亿雷亚尔）</strong>，单产提升与规模化整合空间巨大，并拥有<strong>巴西第 3 大山羊群</strong>和<strong>第 5 大绵羊群</strong>。
+          </p>
+          <div class="intl-stat-grid">
+            <div class="intl-stat-card"><div class="intl-stat-num">7,100 万升/年</div><div class="intl-stat-lbl">皮奥伊州年产奶量（2.48 亿雷亚尔）</div></div>
+            <div class="intl-stat-card"><div class="intl-stat-num">山羊第3 / 绵羊第5</div><div class="intl-stat-lbl">皮奥伊州畜群规模全巴西排名</div></div>
+          </div>
+          <div class="intl-polo-box"><strong>1. 北部及沿海平原产区：</strong>全州核心乳业基地 — <em>São José do Divino</em>（约 990 万升/年）、<em>Parnaíba</em>（约 420 万升/年）、<em>Luís Correia</em> 与 <em>Piracuruca</em>。</div>
+          <div class="intl-polo-box"><strong>2. 特雷西纳（Teresina）及周边产区：</strong>毗邻州府消费市场与物流枢纽 — <em>Teresina</em>（约 244 万升/年）、<em>Campo Maior</em>、<em>Altos</em>、<em>José de Freitas</em> 与 <em>União</em>。</div>
+          <div class="intl-polo-box"><strong>3. 中南部半干旱产区：</strong>以奶山羊养殖、家庭农场与特色手工奶酪见长 — <em>Simplício Mendes</em>、<em>Paulistana</em>、<em>Inhuma</em> 与 <em>Valença do Piauí</em>。</div>
+          <p style="margin-top:10px; font-weight:700; color:var(--blue-dark);">
+            🤝 如果您希望对接优质牧场与供应商，或有意投资巴西及皮奥伊州乳业，只需购买 <strong>LeitePass 高级通行证（Passe Premium）</strong>，即可获得完整的数据架构：牧场地图、收奶路线规划、成本分析、兽医健康评估及官方合规溯源资料。
+          </p>`,
+        formTitle: '👑 申请国际高级通行证',
+        formSub: '请填写您的信息以开通高级通行证，全面对接巴西及皮奥伊州乳业牧场、物流路线、数据报告与投资合作机会。',
+        lblEmp: '企业、进口商或投资机构名称',
+        lblPais: '所在国家 / 地区',
+        lblPerfil: '机构类型',
+        lblInt: '核心需求（采购量、乳制品、山羊/奶牛合作或投资意向）',
+        submitBtn: '🌍 通过 WhatsApp 申请国际高级通行证'
+      }
+    };
+
+    function openLangModal() {
+      const m = document.getElementById('lang-modal');
+      if (m) m.classList.add('open');
+    }
+
+    function closeLangModal() {
+      const m = document.getElementById('lang-modal');
+      if (m) m.classList.remove('open');
+    }
+
+    function translateUiElements(lang) {
+      const dict = UI_DICT[lang] || {};
+      const selectors = [
+        '.story-label',
+        '.square-tile-title',
+        '.custom-section-label',
+        '.btn-backup-subtle',
+        '.back-home-btn',
+        '.card-title',
+        '.calc-mode-btn span:last-child',
+        '.lp-mode-btn span:nth-child(2)',
+        '#tab-home .btn-demo'
+      ];
+      document.querySelectorAll(selectors.join(',')).forEach(el => {
+        if (!el.dataset.i18nPt) {
+          el.dataset.i18nPt = el.textContent.trim();
+        }
+        const orig = el.dataset.i18nPt;
+        if (lang === 'pt') {
+          el.textContent = orig;
+        } else if (dict[orig]) {
+          el.textContent = dict[orig];
+        }
+      });
+
+      const connText = document.getElementById('conn-text');
+      if (connText) {
+        const online = navigator.onLine;
+        const hasVoice = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
+        const basePt = online ? (hasVoice ? 'Online (Voz ativada)' : 'Online') : 'Offline (Teclado rápido)';
+        connText.textContent = (lang === 'pt') ? basePt : (dict[basePt] || basePt);
+      }
+    }
+
+    function renderIntlBuyerContent(lang) {
+      const c = INTL_PAGE_CONTENT[lang] || INTL_PAGE_CONTENT.pt;
+      const setT = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+      const setH = (id, v) => { const el = document.getElementById(id); if (el) el.innerHTML = v; };
+      setT('intl-back-btn', c.back);
+      setT('intl-tag', c.tag);
+      setT('intl-title', c.title);
+      setT('intl-subtitle', c.subtitle);
+      setT('intl-key-title', c.keyTitle);
+      setT('intl-key-desc', c.keyDesc);
+      setT('intl-key-btn', c.keyBtn);
+      setT('intl-demo-btn', c.demoBtn);
+      setT('intl-br-title', c.brTitle);
+      setH('intl-br-body', c.brBody);
+      setT('intl-form-title', c.formTitle);
+      setT('intl-form-sub', c.formSub);
+      setT('intl-lbl-empresa', c.lblEmp);
+      setT('intl-lbl-pais', c.lblPais);
+      setT('intl-lbl-perfil', c.lblPerfil);
+      setT('intl-lbl-interesse', c.lblInt);
+      setT('intl-submit-btn', c.submitBtn);
+
+      document.querySelectorAll('[data-lang-chip]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.langChip === lang);
+      });
+    }
+
+    function setAppLang(lang, silent) {
+      if (!['pt', 'en', 'es', 'zh'].includes(lang)) lang = 'pt';
+      currentLang = lang;
+      localStorage.setItem(LANG_KEY, lang);
+      const htmlLangMap = { pt: 'pt-BR', en: 'en', es: 'es', zh: 'zh-CN' };
+      document.documentElement.lang = htmlLangMap[lang] || 'pt-BR';
+
+      const btn = document.getElementById('lang-toggle-btn');
+      if (btn) {
+        const badgeMap = { pt: 'PT', en: 'EN', es: 'ES', zh: '中文' };
+        btn.textContent = badgeMap[lang] || 'PT';
+      }
+
+      renderCustomSlots();
+      translateUiElements(lang);
+      renderIntlBuyerContent(lang);
+
+      if (!silent) {
+        const msgMap = {
+          pt: '🇧🇷 Idioma: Português',
+          en: '🇺🇸 Language: English',
+          es: '🇪🇸 Idioma: Español',
+          zh: '🇨🇳 语言：中文（普通话）'
+        };
+        showToast(msgMap[lang]);
+      }
+    }
+
+    function loadAppLang() {
+      const saved = localStorage.getItem(LANG_KEY) || 'pt';
+      setAppLang(saved, true);
+    }
+
+    function unlockIntlPremium() {
+      const key = (document.getElementById('intl-premium-key').value || '').trim().toUpperCase();
+      if (key === 'LEITE2026' || key === 'GLOBAL2026' || key === 'PREMIUM' || key === 'COMPRADOR') {
+        goTab('tab-painel-premium');
+        configurePremiumHeader('comprador');
+        showToast('🌍 Passe Premium Internacional liberado!');
+      } else if (key === 'GOV2026' || key === 'GOVERNO') {
+        goTab('tab-painel-premium');
+        configurePremiumHeader('governo');
+        showToast('🏛️ Painel Institucional liberado!');
+      } else if (key === 'VET2026' || key === 'VETPASS') {
+        vetPassUnlocked = true;
+        goTab('tab-painel-vet');
+        showToast('🩺 Painel Veterinário liberado!');
+      } else {
+        showToast('Chave inválida. Teste: LEITE2026 ou GLOBAL2026');
+      }
+    }
+
+    function submitIntlPartner() {
+      const emp = (document.getElementById('intl-empresa').value || 'Not informed').trim();
+      const pais = (document.getElementById('intl-pais').value || 'Not informed').trim();
+      const perfil = document.getElementById('intl-perfil').value;
+      const interesse = (document.getElementById('intl-interesse').value || 'Dairy sourcing / Investment in Brazil & Piauí').trim();
+      const msg =
+        `*🌍 INTERNATIONAL PREMIUM PASS REQUEST — LEITEPASS*
+` +
+        `• *Company / Fund:* ${emp}
+` +
+        `• *Country:* ${pais}
+` +
+        `• *Profile:* ${perfil}
+` +
+        `• *Main Interest:* ${interesse}
+` +
+        `• *Language:* ${currentLang.toUpperCase()}
+
+` +
+        `_I would like to purchase the LeitePass Premium Pass to access the full Brazil & Piauí dairy producer structure, routes, and reports._`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    loadFontScale();
     loadVetProfileInputs();
     loadDarkMode();
     updateOnlineStatus();
     loadAll();
     loadCustomSlots();
+    loadAppLang();
     initSurveyForm();
     initVetAudit();
     loadMilkTimer();
