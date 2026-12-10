@@ -3786,7 +3786,7 @@
 
         <button type="button" class="story-item" onclick="goTab('tab-meu-gado')">
           <span class="story-ring"><span class="story-circle">🐄</span></span>
-          <span class="story-label">Meu Gado</span>
+          <span class="story-label">Meu Animal</span>
         </button>
 
         <button type="button" class="story-item" onclick="goTab('tab-calc')">
@@ -3918,8 +3918,8 @@
       <button type="button" class="back-home-btn no-print" onclick="goTab('tab-home')">← Voltar ao Início</button>
 
       <!-- CABEÇALHO AMIGÁVEL INSPIRADO NO DESENHO -->
-      <div class="friendly-hero">
-        <div class="friendly-hero-top">
+      <div class="friendly-hero" style="padding:16px;">
+        <div class="friendly-hero-top" style="margin-bottom:0;">
           <div class="friendly-user">
             <div class="friendly-avatar" aria-hidden="true">👨‍🌾</div>
             <div>
@@ -3931,7 +3931,6 @@
             🎤 Falar com o App
           </button>
         </div>
-        <div class="friendly-pill-bar">🥛 MEU LEITE &amp; GADO 🐄</div>
       </div>
 
       <!-- CARD 1: PRODUÇÃO DE LEITE -->
@@ -3944,14 +3943,14 @@
             <div id="ap-meta-pill" class="friendly-status-pill">✅ Produção acompanhada!</div>
           </div>
         </div>
-        <button type="button" class="btn-cta-yellow" onclick="goTab('tab-calc'); switchCalcMode('leite');">
+        <button type="button" class="btn-cta-yellow" style="font-size:0.86rem;" onclick="goTab('tab-calc'); switchCalcMode('leite');">
           ➕ REGISTRAR LEITE / CALCULADORA 🥛
         </button>
       </div>
 
       <!-- CARD 2: MEU REBANHO / MEU GADO -->
       <div class="friendly-card">
-        <div class="friendly-card-head">🐄 Meu Rebanho &amp; Minhas Vacas</div>
+        <div class="friendly-card-head">🐄 Meu Rebanho &amp; Meu Animal</div>
         <div class="friendly-metric-row">
           <div class="friendly-illus" aria-hidden="true">🐄</div>
           <div>
@@ -3963,7 +3962,7 @@
           </div>
         </div>
         <button type="button" class="btn-cta-blue" onclick="goTab('tab-meu-gado')">
-          ➕ MEU GADO: NOMES &amp; VACINAS 🐄
+          ➕ MEU ANIMAL: NOMES &amp; VACINAS 🐄
         </button>
       </div>
 
@@ -4000,7 +3999,7 @@
 
         <button type="button" class="square-tile" onclick="goTab('tab-meu-gado')">
           <div class="square-tile-icon" style="font-size:1.95rem;">🐄</div>
-          <div class="square-tile-title">Meu Gado</div>
+          <div class="square-tile-title">Meu Animal</div>
         </button>
 
         <button type="button" class="square-tile" onclick="goTab('tab-calc')">
@@ -5614,7 +5613,7 @@
 
         <!-- CONFERÊNCIA DE VACINAS INDIVIDUAIS (MEU GADO) -->
         <div class="card" style="border-left:5px solid #1E88E5;">
-          <div class="card-title">🐄 Conferência de Vacinas Individuais (Meu Gado)</div>
+          <div class="card-title">🐄 Conferência de Vacinas Individuais (Meu Animal)</div>
           <p class="card-sub">Confira as vacinas lançadas pelo produtor para cada animal e clique em <strong>Conferir (Vet)</strong> para validar.</p>
           <div id="vet-cow-review-list"></div>
         </div>
@@ -5937,14 +5936,14 @@
 
       <!-- PASSO 1: NOME DA VACA / ANIMAL (ESCOLHER DE MEU GADO OU DIGITAR / FALAR) -->
       <div class="friendly-card">
-        <div class="friendly-card-head">🐄 1. Qual vaca ou animal precisa de atendimento?</div>
-        <p class="card-sub">Toque no nome de uma vaca cadastrada em <strong>Meu Gado</strong> ou digite/fale o nome abaixo:</p>
+        <div class="friendly-card-head">🐄 1. Qual animal precisa de atendimento?</div>
+        <p class="card-sub">Toque no nome de um animal cadastrado em <strong>Meu Animal</strong> ou digite/fale o nome abaixo:</p>
 
         <div id="hosp-cow-chips" class="cow-chips-row"></div>
 
         <div class="input-row">
           <input type="text" id="hosp-cow-name" placeholder="Ex.: Estrela, Mimosa, ou Lote Geral..." />
-          <button type="button" class="btn-voice" onclick="startVoice('hosp-cow-name', false)" title="Falar nome da vaca">🎤</button>
+          <button type="button" class="btn-voice" onclick="startVoice('hosp-cow-name', false)" title="Falar nome do animal">🎤</button>
         </div>
       </div>
 
@@ -6087,7 +6086,7 @@
         <div class="friendly-user">
           <div class="friendly-avatar" aria-hidden="true">🐄</div>
           <div>
-            <div class="friendly-greeting">Meu Gado &amp; Minhas Vacas</div>
+            <div class="friendly-greeting">Meu Animal</div>
             <div class="friendly-date">Cadastre o nome de cada animal e acompanhe as vacinas individuais</div>
           </div>
         </div>
@@ -6095,14 +6094,14 @@
 
       <!-- CADASTRO RÁPIDO DO ANIMAL -->
       <div class="friendly-card">
-        <div class="friendly-card-head">⭐ Cadastrar Nova Vaca / Matriz</div>
+        <div class="friendly-card-head">⭐ Cadastrar Novo Animal / Matriz</div>
         <p class="card-sub">O nome cadastrado aqui aparece como <strong>1ª opção no Hospital Veterinário</strong> e no controle de vacinas.</p>
 
         <div class="form-group">
-          <label for="cow-nome-input">Nome da Vaca / Animal</label>
+          <label for="cow-nome-input">Nome do Animal</label>
           <div class="input-row">
-            <input type="text" id="cow-nome-input" placeholder="Ex.: Estrela, Mimosa, Malhada..." />
-            <button type="button" class="btn-voice" onclick="startVoice('cow-nome-input', false)" title="Falar nome da vaca">🎤</button>
+            <input type="text" id="cow-nome-input" placeholder="Ex.: Estrela, Mimosa, Cabra Branca..." />
+            <button type="button" class="btn-voice" onclick="startVoice('cow-nome-input', false)" title="Falar nome do animal">🎤</button>
           </div>
         </div>
 
@@ -6122,7 +6121,7 @@
         </div>
 
         <button type="button" class="btn-cta-yellow" onclick="addIndividualCow()">
-          ➕ REGISTRAR NOVA VACA / ANIMAL 🐄
+          ➕ REGISTRAR NOVO ANIMAL / MATRIZ 🐄
         </button>
 
         <div id="meu-gado-chips-preview" class="cow-chips-row" style="margin-top:12px;"></div>
@@ -6173,7 +6172,7 @@
 
       <!-- LISTA DE ANIMAIS E SUAS VACINAS -->
       <div class="friendly-card">
-        <div class="friendly-card-head">📋 Minhas Vacas &amp; Carteira de Vacinas</div>
+        <div class="friendly-card-head">📋 Meu Animal &amp; Carteira de Vacinas</div>
         <div id="meu-gado-list"></div>
       </div>
     </section>
@@ -8594,7 +8593,7 @@
       { key: 'leitepass', title: 'LeitePass', tab: 'tab-leitepass', iconHtml: '🪪', pickerIcon: '🪪', styleClass: 'tile-blue-grad' },
       { key: 'cpf', title: 'CPF do Gado', tab: 'tab-cpf', iconHtml: '✅', pickerIcon: '✅', styleClass: 'tile-blue-grad' },
       { key: 'produtor', title: 'Quem é o Produtor', tab: 'tab-produtor', iconHtml: '👨‍🌾', pickerIcon: '👨‍🌾', styleClass: '' },
-      { key: 'meugado', title: 'Meu Gado', tab: 'tab-meu-gado', iconHtml: '🐄', pickerIcon: '🐄', styleClass: '' },
+      { key: 'meugado', title: 'Meu Animal', tab: 'tab-meu-gado', iconHtml: '🐄', pickerIcon: '🐄', styleClass: '' },
       { key: 'calc', title: 'Calculadoras', tab: 'tab-calc', iconHtml: '🧮', pickerIcon: '🧮', styleClass: '' },
       { key: 'fin', title: 'Caixa da Fazenda', tab: 'tab-fin', iconHtml: '📒', pickerIcon: '📒', styleClass: '' },
       { key: 'dicas', title: 'Dicas de Manejo', tab: 'tab-dicas', iconHtml: '💡', pickerIcon: '💡', styleClass: '' },
@@ -9591,7 +9590,7 @@
       const cowName = (document.getElementById('hosp-cow-name') ? document.getElementById('hosp-cow-name').value : '').trim();
       const matchedCow = cowName ? individualCows.find(c => c.nome.toLowerCase() === cowName.toLowerCase()) : null;
       const cowLine = cowName
-        ? `• *Animal / Vaca:* ${cowName}${matchedCow ? ' (' + matchedCow.tipo + ' • ' + matchedCow.status + ')' : ''}\n`
+        ? `• *Animal:* ${cowName}${matchedCow ? ' (' + matchedCow.tipo + ' • ' + matchedCow.status + ')' : ''}\n`
         : '';
       const cowVacLine = (matchedCow && matchedCow.vacinas && matchedCow.vacinas.length > 0)
         ? `• *Vacinas do animal:* ${matchedCow.vacinas.map(v => `${v.nome} (${v.status}${v.vetChecked ? ' - Vet OK' : ''})`).join(', ')}\n`
@@ -9680,6 +9679,7 @@
         'Notícias': 'Market News',
         'Dúvidas': 'Ask AI',
         'Lojinha': 'Farm Shop',
+        'Meu Animal': 'My Animal',
         'Hospital Veterinário': 'Vet Hospital',
         'LeitePass': 'LeitePass',
         'CPF do Gado': 'Livestock ID (PNIB)',
@@ -9728,6 +9728,7 @@
         'Notícias': 'Noticias',
         'Dúvidas': 'Dudas IA',
         'Lojinha': 'Tienda Rural',
+        'Meu Animal': 'Mi Animal',
         'Hospital Veterinário': 'Hospital Veterinario',
         'LeitePass': 'LeitePass',
         'CPF do Gado': 'Trazabilidad Ganadera',
@@ -9776,6 +9777,7 @@
         'Notícias': '乳业资讯',
         'Dúvidas': 'AI 问答',
         'Lojinha': '农资小店',
+        'Meu Animal': '我的牲畜',
         'Hospital Veterinário': '兽医医院',
         'LeitePass': 'LeitePass',
         'CPF do Gado': '牲畜溯源 (PNIB)',
@@ -10156,7 +10158,7 @@
       const tipo = document.getElementById('cow-tipo-input') ? document.getElementById('cow-tipo-input').value : getSelectedHerdTypes()[0];
       const status = document.getElementById('cow-status-input') ? document.getElementById('cow-status-input').value : 'No Balde (Dando leite)';
       if (!nome) {
-        showToast('Digite ou fale o nome da vaca / animal.');
+        showToast('Digite ou fale o nome do animal.');
         return;
       }
       individualCows.unshift({
@@ -10170,7 +10172,7 @@
       saveIndividualCows();
       renderMeuGado();
       renderHospitalCowChips();
-      showToast(`🐄 ${nome} cadastrada em Meu Gado!`);
+      showToast(`🐄 ${nome} cadastrado(a) em Meu Animal!`);
     }
 
     function deleteIndividualCow(cowId) {
@@ -10188,7 +10190,7 @@
       const vacStatus = document.getElementById('cow-vac-status') ? document.getElementById('cow-vac-status').value : 'Aplicada';
       const cow = individualCows.find(c => c.id === cowId);
       if (!cow) {
-        showToast('Cadastre primeiro uma vaca acima para lançar a vacina.');
+        showToast('Cadastre primeiro um animal acima para lançar a vacina.');
         return;
       }
       if (!Array.isArray(cow.vacinas)) cow.vacinas = [];
@@ -10236,7 +10238,7 @@
       if (!wrap) return;
       const curVal = (document.getElementById('hosp-cow-name') ? document.getElementById('hosp-cow-name').value : '').trim().toLowerCase();
       if (individualCows.length === 0) {
-        wrap.innerHTML = `<span style="font-size:0.78rem; color:var(--gray-mid);">Nenhuma vaca cadastrada em Meu Gado ainda. Digite o nome abaixo ou cadastre em Meu Gado.</span>`;
+        wrap.innerHTML = `<span style="font-size:0.78rem; color:var(--gray-mid);">Nenhum animal cadastrado em Meu Animal ainda. Digite o nome abaixo ou cadastre em Meu Animal.</span>`;
         return;
       }
       wrap.innerHTML = individualCows.map(c => {
@@ -10279,7 +10281,7 @@
       const listEl = document.getElementById('meu-gado-list');
       if (!listEl) return;
       if (individualCows.length === 0) {
-        listEl.innerHTML = '<p style="font-size:0.86rem; color:var(--gray-mid);">Nenhum animal cadastrado ainda. Coloque o nome da sua primeira vaca acima!</p>';
+        listEl.innerHTML = '<p style="font-size:0.86rem; color:var(--gray-mid);">Nenhum animal cadastrado ainda. Coloque o nome do seu primeiro animal acima!</p>';
         return;
       }
       listEl.innerHTML = individualCows.map(c => {
@@ -10322,7 +10324,7 @@
       const box = document.getElementById('vet-cow-review-list');
       if (!box) return;
       if (individualCows.length === 0) {
-        box.innerHTML = '<p style="font-size:0.84rem; color:var(--gray-mid);">O produtor ainda não cadastrou animais individuais em Meu Gado.</p>';
+        box.innerHTML = '<p style="font-size:0.84rem; color:var(--gray-mid);">O produtor ainda não cadastrou animais individuais em Meu Animal.</p>';
         return;
       }
       box.innerHTML = individualCows.map(c => {
