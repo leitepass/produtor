@@ -3345,6 +3345,358 @@
     body.dark-mode .intl-polo-box strong { color: #93C5FD; }
     body.dark-mode .intl-stat-lbl { color: #CBD5E1; }
 
+
+    /* === LAYOUT AMIGÁVEL DA ÁREA DO PRODUTOR, MEU GADO & WIZARD === */
+    .friendly-hero {
+      background: linear-gradient(145deg, #0D47A1 0%, #1E88E5 58%, #38BDF8 100%);
+      color: #FFFFFF;
+      border-radius: 22px;
+      padding: 18px 16px 20px;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 26px rgba(13, 71, 161, 0.25);
+      position: relative;
+      overflow: hidden;
+    }
+    .friendly-hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .friendly-user {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .friendly-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #FEF3C7;
+      border: 3px solid #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.7rem;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+      flex-shrink: 0;
+    }
+    .friendly-greeting {
+      font-size: 1.2rem;
+      font-weight: 900;
+      line-height: 1.15;
+    }
+    .friendly-date {
+      font-size: 0.8rem;
+      color: #E0F2FE;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+    .btn-talk-app {
+      background: linear-gradient(135deg, #FACC15 0%, #F59E0B 100%);
+      color: #111827;
+      border: 2px solid #FEF08A;
+      border-radius: 999px;
+      padding: 9px 14px;
+      font-size: 0.86rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.42);
+    }
+    .btn-talk-app:active { transform: scale(0.96); }
+    .friendly-pill-bar {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+    .friendly-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 20px rgba(10, 37, 64, 0.09);
+      border: 1.5px solid #DBEAFE;
+    }
+    .friendly-card-head {
+      font-size: 0.92rem;
+      font-weight: 900;
+      color: var(--blue-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .friendly-metric-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+    .friendly-illus {
+      width: 68px;
+      height: 68px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #EFF6FF 0%, #DBEAFE 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.3rem;
+      flex-shrink: 0;
+      border: 1.5px solid #BFDBFE;
+    }
+    .friendly-big-num {
+      font-size: 2.05rem;
+      font-weight: 900;
+      color: var(--black);
+      line-height: 1.05;
+    }
+    .friendly-big-num small {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--gray-dark);
+    }
+    .friendly-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #DCFCE7;
+      color: #14532D;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      margin-top: 5px;
+    }
+    .friendly-sub-split {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--gray-dark);
+    }
+    .btn-cta-yellow {
+      width: 100%;
+      padding: 13px 16px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #FACC15 0%, #F59E0B 100%);
+      color: #111827;
+      font-size: 0.96rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 5px 14px rgba(245, 158, 11, 0.32);
+    }
+    .btn-cta-yellow:active { transform: scale(0.98); }
+    .btn-cta-blue {
+      width: 100%;
+      padding: 13px 16px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #1E88E5 0%, #0D47A1 100%);
+      color: #FFFFFF;
+      font-size: 0.96rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 5px 14px rgba(30, 136, 229, 0.32);
+    }
+    .btn-cta-blue:active { transform: scale(0.98); }
+    .friendly-mini-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .friendly-mini-card {
+      background: var(--white);
+      border: 1.5px solid #DBEAFE;
+      border-radius: 18px;
+      padding: 14px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      text-align: left;
+      box-shadow: var(--shadow);
+    }
+    .friendly-mini-card:active { transform: scale(0.97); }
+    .friendly-mini-ico {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: #F0FDF4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.55rem;
+      flex-shrink: 0;
+    }
+    .friendly-voice-bar {
+      background: linear-gradient(135deg, #EFF6FF 0%, #E0F2FE 100%);
+      border: 1.5px solid #93C5FD;
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      width: 100%;
+      text-align: left;
+      color: var(--blue-dark);
+      font-size: 0.86rem;
+      font-weight: 800;
+    }
+
+    /* MEU GADO — CHIPS DE VACAS E VACINAS INDIVIDUAIS */
+    .cow-chips-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 8px 0 10px;
+    }
+    .cow-chip {
+      background: #FFFBEB;
+      border: 1.5px solid #FCD34D;
+      color: #78350F;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .cow-chip.active {
+      background: #1E88E5;
+      border-color: #0D47A1;
+      color: #FFFFFF;
+    }
+    .cow-card {
+      background: #F8FBFF;
+      border: 1.5px solid #BFDBFE;
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .cow-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .cow-vac-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 10px;
+      background: var(--white);
+      border: 1px solid #E2E8F0;
+      margin-top: 6px;
+      font-size: 0.82rem;
+    }
+
+    /* WIZARD AMIGÁVEL EM QUEM É O PRODUTOR */
+    .wizard-steps-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .wizard-step-pill {
+      padding: 9px 6px;
+      border-radius: 12px;
+      border: 1.5px solid #CBD5E1;
+      background: var(--white);
+      color: var(--gray-mid);
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-align: center;
+      cursor: pointer;
+    }
+    .wizard-step-pill.active {
+      background: linear-gradient(135deg, #0D47A1 0%, #1E88E5 100%);
+      border-color: #60A5FA;
+      color: #FFFFFF;
+    }
+    .wizard-step-pill.done {
+      background: #DCFCE7;
+      border-color: #16A34A;
+      color: #14532D;
+    }
+    .wizard-pane { display: none; }
+    .wizard-pane.active { display: block; animation: fadeIn 0.18s ease; }
+    .wizard-nav-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    /* MODO ESCURO PARA OS NOVOS ELEMENTOS AMIGÁVEIS */
+    body.dark-mode .friendly-card,
+    body.dark-mode .friendly-mini-card,
+    body.dark-mode .cow-card {
+      background: linear-gradient(150deg, #0B0F17 0%, #131A26 100%);
+      border-color: #243044;
+      color: #F1F5F9;
+    }
+    body.dark-mode .friendly-card-head,
+    body.dark-mode .friendly-big-num { color: #F8FAFC; }
+    body.dark-mode .friendly-big-num small,
+    body.dark-mode .friendly-sub-split { color: #CBD5E1; }
+    body.dark-mode .friendly-illus,
+    body.dark-mode .friendly-mini-ico {
+      background: #111D30;
+      border-color: #2B4C7E;
+    }
+    body.dark-mode .friendly-voice-bar {
+      background: #0F1D33;
+      border-color: #2B4C7E;
+      color: #BAE6FD;
+    }
+    body.dark-mode .cow-chip:not(.active) {
+      background: #1C1608;
+      border-color: #B45309;
+      color: #FDE68A;
+    }
+    body.dark-mode .cow-vac-item {
+      background: #070B12;
+      border-color: #243044;
+      color: #E2E8F0;
+    }
+    body.dark-mode .wizard-step-pill:not(.active):not(.done) {
+      background: #0D131F;
+      border-color: #334155;
+      color: #94A3B8;
+    }
+
     /* ESTILO DE IMPRESSÃO / PDF NATIVO 100% OFFLINE */
     @media print {
       body {
@@ -3430,6 +3782,11 @@
             <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg>
           </span></span>
           <span class="story-label">Produtor</span>
+        </button>
+
+        <button type="button" class="story-item" onclick="goTab('tab-meu-gado')">
+          <span class="story-ring"><span class="story-circle">🐄</span></span>
+          <span class="story-label">Meu Gado</span>
         </button>
 
         <button type="button" class="story-item" onclick="goTab('tab-calc')">
@@ -3560,43 +3917,119 @@
     <section id="tab-area-produtor" class="tab-section">
       <button type="button" class="back-home-btn no-print" onclick="goTab('tab-home')">← Voltar ao Início</button>
 
+      <!-- CABEÇALHO AMIGÁVEL INSPIRADO NO DESENHO -->
+      <div class="friendly-hero">
+        <div class="friendly-hero-top">
+          <div class="friendly-user">
+            <div class="friendly-avatar" aria-hidden="true">👨‍🌾</div>
+            <div>
+              <div id="ap-greeting" class="friendly-greeting">Olá, Produtor! ☀️</div>
+              <div id="ap-date-str" class="friendly-date">Hoje • Sua fazenda na palma da mão</div>
+            </div>
+          </div>
+          <button type="button" class="btn-talk-app no-print" onclick="goTab('tab-duvidas')">
+            🎤 Falar com o App
+          </button>
+        </div>
+        <div class="friendly-pill-bar">🥛 MEU LEITE &amp; GADO 🐄</div>
+      </div>
+
+      <!-- CARD 1: PRODUÇÃO DE LEITE -->
+      <div class="friendly-card">
+        <div class="friendly-card-head">🥛 Produção de Leite</div>
+        <div class="friendly-metric-row">
+          <div class="friendly-illus" aria-hidden="true">🪣</div>
+          <div>
+            <div class="friendly-big-num"><span id="ap-litros-dia">180</span> <small>LITROS/DIA</small></div>
+            <div id="ap-meta-pill" class="friendly-status-pill">✅ Produção acompanhada!</div>
+          </div>
+        </div>
+        <button type="button" class="btn-cta-yellow" onclick="goTab('tab-calc'); switchCalcMode('leite');">
+          ➕ REGISTRAR LEITE / CALCULADORA 🥛
+        </button>
+      </div>
+
+      <!-- CARD 2: MEU REBANHO / MEU GADO -->
+      <div class="friendly-card">
+        <div class="friendly-card-head">🐄 Meu Rebanho &amp; Minhas Vacas</div>
+        <div class="friendly-metric-row">
+          <div class="friendly-illus" aria-hidden="true">🐄</div>
+          <div>
+            <div class="friendly-big-num"><span id="ap-total-cab">35</span> <small>NO TOTAL</small></div>
+            <div class="friendly-sub-split">
+              <span>🥛 <strong id="ap-no-balde">15</strong> no Balde (Dando leite)</span>
+              <span>🌾 <strong id="ap-descanso">20</strong> em Descanso</span>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="btn-cta-blue" onclick="goTab('tab-meu-gado')">
+          ➕ MEU GADO: NOMES &amp; VACINAS 🐄
+        </button>
+      </div>
+
+      <!-- ATALHOS RÁPIDOS DE SAÚDE & RAÇÃO -->
+      <div class="friendly-mini-grid">
+        <button type="button" class="friendly-mini-card" onclick="goTab('tab-hosp-vet')">
+          <div class="friendly-mini-ico" style="background:#FEF2F2;">💚</div>
+          <div>
+            <div style="font-size:0.92rem; font-weight:900; color:var(--blue-dark);">Saúde &amp; Vet</div>
+            <div style="font-size:0.74rem; color:var(--gray-dark); font-weight:700;">Hospital Veterinário</div>
+          </div>
+        </button>
+        <button type="button" class="friendly-mini-card" onclick="goTab('tab-fin')">
+          <div class="friendly-mini-ico" style="background:#FFFBEB;">🌾</div>
+          <div>
+            <div style="font-size:0.92rem; font-weight:900; color:var(--blue-dark);">Ração &amp; Caixa</div>
+            <div style="font-size:0.74rem; color:var(--gray-dark); font-weight:700;">Gastos e Vendas</div>
+          </div>
+        </button>
+      </div>
+
+      <!-- BARRA AMIGÁVEL DE VOZ -->
+      <button type="button" class="friendly-voice-bar no-print" onclick="goTab('tab-meu-gado')">
+        <span>🎤 Toque para cadastrar: “Estrela, Mimosa, Malhada...”</span>
+        <span style="font-size:1.15rem;">💬</span>
+      </button>
+
+      <!-- GRADE COMPLETA DA ÁREA DO PRODUTOR (ÍCONES MAIORES) -->
       <div class="home-grid-clean">
-        <!-- Linha 1: Quem é o Produtor | Calculadoras -->
         <button type="button" class="square-tile" onclick="goTab('tab-produtor')">
-          <div class="square-tile-icon">👨‍🌾</div>
+          <div class="square-tile-icon" style="font-size:1.95rem;">👨‍🌾</div>
           <div class="square-tile-title">Quem é o Produtor</div>
         </button>
 
+        <button type="button" class="square-tile" onclick="goTab('tab-meu-gado')">
+          <div class="square-tile-icon" style="font-size:1.95rem;">🐄</div>
+          <div class="square-tile-title">Meu Gado</div>
+        </button>
+
         <button type="button" class="square-tile" onclick="goTab('tab-calc')">
-          <div class="square-tile-icon">🧮</div>
+          <div class="square-tile-icon" style="font-size:1.95rem;">🧮</div>
           <div class="square-tile-title">Calculadoras</div>
         </button>
 
-        <!-- Linha 2: Caixa da Fazenda | Dicas de Manejo -->
         <button type="button" class="square-tile" onclick="goTab('tab-fin')">
-          <div class="square-tile-icon">📒</div>
+          <div class="square-tile-icon" style="font-size:1.95rem;">📒</div>
           <div class="square-tile-title">Caixa da Fazenda</div>
         </button>
 
         <button type="button" class="square-tile" onclick="goTab('tab-dicas')">
-          <div class="square-tile-icon">💡</div>
+          <div class="square-tile-icon" style="font-size:1.95rem;">💡</div>
           <div class="square-tile-title">Dicas de Manejo</div>
         </button>
 
-        <!-- Linha 3: Notícias | Dúvidas -->
         <button type="button" class="square-tile" onclick="goTab('tab-noticias')">
-          <div class="square-tile-icon">📰</div>
+          <div class="square-tile-icon" style="font-size:1.95rem;">📰</div>
           <div class="square-tile-title">Notícias</div>
         </button>
 
         <button type="button" class="square-tile" onclick="goTab('tab-duvidas')">
-          <div class="square-tile-icon">✨</div>
+          <div class="square-tile-icon" style="font-size:1.95rem;">✨</div>
           <div class="square-tile-title">Dúvidas</div>
         </button>
 
-        <!-- Linha 4: Lojinha | Hospital Veterinário -->
         <button type="button" class="square-tile" onclick="goTab('tab-lojinha')">
-          <div class="square-tile-icon">🛒</div>
+          <div class="square-tile-icon" style="font-size:1.95rem;">🛒</div>
           <div class="square-tile-title">Lojinha</div>
         </button>
 
@@ -3610,69 +4043,99 @@
           <div class="square-tile-title">Hospital Veterinário</div>
         </button>
 
-        <!-- Linha 5: LeitePass | CPF do Gado (Destaque Azul Degradê) -->
         <button type="button" class="square-tile tile-blue-grad" onclick="goTab('tab-leitepass')">
-          <div class="square-tile-icon">🪪</div>
+          <div class="square-tile-icon" style="font-size:1.95rem;">🪪</div>
           <div class="square-tile-title">LeitePass</div>
         </button>
 
-        <button type="button" class="square-tile tile-blue-grad" onclick="goTab('tab-cpf')">
-          <div class="square-tile-icon">✅</div>
-          <div class="square-tile-title">CPF do Gado</div>
+        <button type="button" class="square-tile tile-blue-grad full-row" onclick="goTab('tab-cpf')" style="justify-content:center;">
+          <div class="square-tile-icon" style="font-size:1.75rem;">✅</div>
+          <div class="square-tile-title">CPF do Gado (Passo a Passo)</div>
         </button>
       </div>
     </section>
 
     <!-- ABA 1: PERFIL DO PRODUTOR -->
     <section id="tab-produtor" class="tab-section">
-      <button type="button" class="back-home-btn no-print" onclick="goTab('tab-home')">← Voltar ao Início</button>
-      <div class="card">
-        <div class="card-title">👨‍🌾 Quem é o Produtor</div>
-        <p class="card-sub">Preencha os dados da sua propriedade. Tudo fica salvo no celular e aparece automaticamente no seu <strong>LeitePass</strong>.</p>
+      <button type="button" class="back-home-btn no-print" onclick="goTab('tab-area-produtor')">← Voltar à Área do Produtor</button>
 
-        <div class="form-group">
-          <label for="p-nome">Nome do Produtor</label>
-          <div class="input-row">
-            <input type="text" id="p-nome" placeholder="Ex.: João da Silva" oninput="saveAll()" />
-            <button type="button" class="btn-voice" onclick="startVoice('p-nome', false)" title="Falar nome">🎤</button>
+      <div class="friendly-hero" style="padding:16px;">
+        <div class="friendly-user">
+          <div class="friendly-avatar" aria-hidden="true">👨‍🌾</div>
+          <div>
+            <div class="friendly-greeting">Quem é o Produtor</div>
+            <div class="friendly-date">Preencha em 3 passos simples — toque no 🎤 se preferir falar!</div>
           </div>
         </div>
+      </div>
 
-        <div class="form-group">
-          <label for="p-whats">WhatsApp do Produtor (com DDD — para compradores)</label>
-          <div class="input-row">
-            <input type="text" id="p-whats" inputmode="tel" maxlength="16" placeholder="Ex.: (86) 99999-9999" oninput="saveAll()" />
-            <button type="button" class="btn-voice" onclick="startVoice('p-whats', true)" title="Falar WhatsApp">🎤</button>
-          </div>
-        </div>
+      <!-- BARRA DE PASSOS CLICÁVEL -->
+      <div class="wizard-steps-bar no-print">
+        <button type="button" id="wiz-pill-1" class="wizard-step-pill active" onclick="goProdutorStep(1)">1. Fazenda</button>
+        <button type="button" id="wiz-pill-2" class="wizard-step-pill" onclick="goProdutorStep(2)">2. Rebanho 🐄</button>
+        <button type="button" id="wiz-pill-3" class="wizard-step-pill" onclick="goProdutorStep(3)">3. Entrega 🥛</button>
+      </div>
 
-        <div class="form-group">
-          <label for="p-fazenda">Nome da Fazenda ou Sítio</label>
-          <div class="input-row">
-            <input type="text" id="p-fazenda" placeholder="Ex.: Sítio Boa Esperança" oninput="saveAll()" />
-            <button type="button" class="btn-voice" onclick="startVoice('p-fazenda', false)" title="Falar fazenda">🎤</button>
-          </div>
-        </div>
+      <!-- PASSO 1: VOCÊ E SUA FAZENDA -->
+      <div id="wiz-pane-1" class="wizard-pane active">
+        <div class="friendly-card">
+          <div class="friendly-card-head">🏡 Passo 1: Você e sua Fazenda</div>
 
-        <div class="grid-2">
           <div class="form-group">
-            <label for="p-cidade">Cidade e Estado</label>
+            <label for="p-nome">Seu Nome</label>
             <div class="input-row">
-              <input type="text" id="p-cidade" placeholder="Ex.: Campo Maior - PI" oninput="saveAll()" />
-              <button type="button" class="btn-voice" onclick="startVoice('p-cidade', false)" title="Falar cidade">🎤</button>
+              <input type="text" id="p-nome" placeholder="Ex.: Seu Zé / João da Silva" oninput="saveAll(); updateFriendlyDashboard();" />
+              <button type="button" class="btn-voice" onclick="startVoice('p-nome', false)" title="Falar nome">🎤</button>
             </div>
           </div>
 
           <div class="form-group">
-            <label for="p-cep">CEP da Fazenda ou Cidade</label>
+            <label for="p-fazenda">Nome da Fazenda ou Sítio</label>
             <div class="input-row">
-              <input type="text" id="p-cep" inputmode="numeric" maxlength="9" placeholder="Ex.: 64280-000" oninput="saveAll()" />
-              <button type="button" class="btn-voice" onclick="startVoice('p-cep', true)" title="Falar CEP">🎤</button>
+              <input type="text" id="p-fazenda" placeholder="Ex.: Sítio Boa Esperança" oninput="saveAll()" />
+              <button type="button" class="btn-voice" onclick="startVoice('p-fazenda', false)" title="Falar fazenda">🎤</button>
             </div>
           </div>
 
-          <div class="form-group" style="grid-column: 1 / -1;">
-            <label>Tipo de Rebanho Leiteiro <small style="font-weight:600; color:var(--gray-mid);">(pode marcar mais de um)</small></label>
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="p-cidade">Cidade e Estado</label>
+              <div class="input-row">
+                <input type="text" id="p-cidade" placeholder="Ex.: Campo Maior - PI" oninput="saveAll()" />
+                <button type="button" class="btn-voice" onclick="startVoice('p-cidade', false)" title="Falar cidade">🎤</button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="p-cep">CEP</label>
+              <div class="input-row">
+                <input type="text" id="p-cep" inputmode="numeric" maxlength="9" placeholder="Ex.: 64280-000" oninput="saveAll()" />
+                <button type="button" class="btn-voice" onclick="startVoice('p-cep', true)" title="Falar CEP">🎤</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="p-whats">Seu WhatsApp (com DDD)</label>
+            <div class="input-row">
+              <input type="text" id="p-whats" inputmode="tel" maxlength="16" placeholder="Ex.: (86) 99999-9999" oninput="saveAll()" />
+              <button type="button" class="btn-voice" onclick="startVoice('p-whats', true)" title="Falar WhatsApp">🎤</button>
+            </div>
+          </div>
+
+          <button type="button" class="btn-cta-blue" onclick="goProdutorStep(2)">
+            Avançar para o Rebanho →
+          </button>
+        </div>
+      </div>
+
+      <!-- PASSO 2: TIPO DE REBANHO E CABEÇAS -->
+      <div id="wiz-pane-2" class="wizard-pane">
+        <div class="friendly-card">
+          <div class="friendly-card-head">🐄 Passo 2: Seu Rebanho Leiteiro</div>
+          <p class="card-sub">Marque os tipos de animais que dão leite na sua propriedade e informe quantas cabeças você tem:</p>
+
+          <div class="form-group">
+            <label>Tipo de Rebanho <small style="font-weight:600; color:var(--gray-mid);">(pode marcar mais de um)</small></label>
             <div class="multi-check-grid" id="p-rebanho-tipos-wrap">
               <label class="multi-check-opt"><input type="checkbox" name="p-rebanho-tipo" value="Bovinos (Vacas)" checked onchange="onHerdTypeChange()" /> 🐄 Bovinos (Vacas)</label>
               <label class="multi-check-opt"><input type="checkbox" name="p-rebanho-tipo" value="Caprinos (Cabras)" onchange="onHerdTypeChange()" /> 🐐 Caprinos (Cabras)</label>
@@ -3685,8 +4148,8 @@
             </div>
           </div>
 
-          <div class="form-group" style="grid-column: 1 / -1;">
-            <label>Quantidade de Cabeças por Tipo de Rebanho</label>
+          <div class="form-group">
+            <label>Quantidade de Cabeças por Tipo</label>
             <div id="p-rebanho-por-tipo-container"></div>
             <input type="hidden" id="p-rebanho" value="0" />
             <div class="herd-total-pill">
@@ -3694,61 +4157,71 @@
               <strong id="p-rebanho-total-display">0 cabeças</strong>
             </div>
           </div>
-        </div>
 
-        <div class="grid-2">
-          <div class="form-group">
-            <label for="p-canal">Para quem você vende o leite?</label>
-            <select id="p-canal" onchange="saveAll()">
-              <option value="Laticínio da Região">Laticínio da Região</option>
-              <option value="Cooperativa de Leite">Cooperativa de Leite</option>
-              <option value="Venda Direta ou Queijaria">Venda Direta ou Queijaria</option>
-              <option value="Programas do Governo (PAA / Merenda)">Programas do Governo (PAA / Merenda)</option>
-            </select>
+          <div class="wizard-nav-row">
+            <button type="button" class="back-home-btn" style="margin:0; justify-content:center;" onclick="goProdutorStep(1)">← Voltar</button>
+            <button type="button" class="btn-cta-blue" onclick="goProdutorStep(3)">Avançar →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PASSO 3: ENTREGA DO LEITE, CLIMA E INSTALEITE -->
+      <div id="wiz-pane-3" class="wizard-pane">
+        <div class="friendly-card">
+          <div class="friendly-card-head">🥛 Passo 3: Entrega, Clima e Mural</div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="p-canal">Para quem você vende o leite?</label>
+              <select id="p-canal" onchange="saveAll()">
+                <option value="Laticínio da Região">Laticínio da Região</option>
+                <option value="Cooperativa de Leite">Cooperativa de Leite</option>
+                <option value="Venda Direta ou Queijaria">Venda Direta ou Queijaria</option>
+                <option value="Programas do Governo (PAA / Merenda)">Programas do Governo (PAA / Merenda)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="p-clima">Como está o tempo na região?</label>
+              <select id="p-clima" onchange="saveAll()">
+                <option value="Tempo de Seca">Tempo de Seca</option>
+                <option value="Tempo de Chuva (Pasto Verde)">Tempo de Chuva (Pasto Verde)</option>
+                <option value="Mudança de Estação">Mudança de Estação</option>
+              </select>
+            </div>
           </div>
 
           <div class="form-group">
-            <label for="p-clima">Como está o tempo na sua região?</label>
-            <select id="p-clima" onchange="saveAll()">
-              <option value="Tempo de Seca">Tempo de Seca</option>
-              <option value="Tempo de Chuva (Pasto Verde)">Tempo de Chuva (Pasto Verde)</option>
-              <option value="Mudança de Estação">Mudança de Estação</option>
-            </select>
+            <label for="p-distancia">Distância até o Laticínio ou Ponto de Entrega (km)</label>
+            <div class="input-row">
+              <input type="number" id="p-distancia" inputmode="decimal" placeholder="Ex.: 18" oninput="saveAll()" />
+              <button type="button" class="btn-voice" onclick="startVoice('p-distancia', true)" title="Falar distância">🎤</button>
+            </div>
+            <div class="quick-btns">
+              <button type="button" class="qbtn" onclick="stepVal('p-distancia', -5)">-5 km</button>
+              <button type="button" class="qbtn" onclick="stepVal('p-distancia', 5)">+5 km</button>
+              <button type="button" class="qbtn" onclick="stepVal('p-distancia', 15)">+15 km</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="p-vet">Acompanhamento Veterinário (Opcional)</label>
+            <input type="text" id="p-vet" placeholder="Ex.: Dra. Ana Paula — CRMV-PI 1234" oninput="saveAll()" />
+          </div>
+
+          <div class="form-group">
+            <label for="p-frase">💬 Frase da sua Fazenda no InstaLeite</label>
+            <div class="input-row">
+              <input type="text" id="p-frase" maxlength="160" placeholder="Ex.: Produzindo leite fresco com manejo na seca!" oninput="saveAll()" />
+              <button type="button" class="btn-voice" onclick="startVoice('p-frase', false)" title="Falar frase">🎤</button>
+            </div>
+          </div>
+
+          <div class="wizard-nav-row">
+            <button type="button" class="back-home-btn" style="margin:0; justify-content:center;" onclick="goProdutorStep(2)">← Voltar</button>
+            <button type="button" class="btn-cta-yellow" onclick="goTab('tab-calc')">Ir para Calculadora 🧮 →</button>
           </div>
         </div>
-
-        <div class="form-group">
-          <label for="p-vet">Acompanhamento Veterinário (Opcional — aparece no LeitePass)</label>
-          <input type="text" id="p-vet" placeholder="Ex.: Dra. Ana Paula — CRMV-PI 1234 (Aval Saudável)" oninput="saveAll()" />
-        </div>
-
-        <div class="form-group">
-          <label for="p-distancia">Distância até o Laticínio ou Ponto de Entrega (km)</label>
-          <div class="input-row">
-            <input type="number" id="p-distancia" inputmode="decimal" placeholder="Ex.: 18" oninput="saveAll()" />
-            <button type="button" class="btn-voice" onclick="startVoice('p-distancia', true)" title="Falar distância">🎤</button>
-          </div>
-          <div class="quick-btns">
-            <button type="button" class="qbtn" onclick="stepVal('p-distancia', -5)">-5 km</button>
-            <button type="button" class="qbtn" onclick="stepVal('p-distancia', 5)">+5 km</button>
-            <button type="button" class="qbtn" onclick="stepVal('p-distancia', 15)">+15 km</button>
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label for="p-frase">💬 Frase da sua Fazenda no InstaLeite (1 frase por vez)</label>
-          <div class="input-row">
-            <input type="text" id="p-frase" maxlength="160" placeholder="Ex.: Produzindo leite fresco com manejo na seca e foco em qualidade!" oninput="saveAll()" />
-            <button type="button" class="btn-voice" onclick="startVoice('p-frase', false)" title="Falar frase">🎤</button>
-          </div>
-          <small style="display:block; font-size:0.78rem; color:var(--gray-mid); margin-top:4px;">
-            Sempre que você mudar esta frase aqui, ela é atualizada automaticamente no mural do <strong>InstaLeite</strong>.
-          </small>
-        </div>
-
-        <button type="button" class="btn btn-primary" onclick="goTab('tab-calc')">
-          Ir para a Calculadora do Leite →
-        </button>
       </div>
     </section>
 
@@ -5139,6 +5612,13 @@
         </div>
       </div>
 
+        <!-- CONFERÊNCIA DE VACINAS INDIVIDUAIS (MEU GADO) -->
+        <div class="card" style="border-left:5px solid #1E88E5;">
+          <div class="card-title">🐄 Conferência de Vacinas Individuais (Meu Gado)</div>
+          <p class="card-sub">Confira as vacinas lançadas pelo produtor para cada animal e clique em <strong>Conferir (Vet)</strong> para validar.</p>
+          <div id="vet-cow-review-list"></div>
+        </div>
+
         <!-- CALENDÁRIO DE VACINAS DO REBANHO -->
         <div class="card" style="border-left:5px solid #16A34A;">
           <div class="card-title">💉 Calendário de Vacinas do Gado Leiteiro</div>
@@ -5455,9 +5935,22 @@
         </div>
       </div>
 
-      <!-- PASSO 1: DESCREVER O PROBLEMA (COM DIGITAÇÃO POR VOZ) -->
-      <div class="card">
-        <div class="card-title">📝 1. Qual é o problema ou motivo do chamado?</div>
+      <!-- PASSO 1: NOME DA VACA / ANIMAL (ESCOLHER DE MEU GADO OU DIGITAR / FALAR) -->
+      <div class="friendly-card">
+        <div class="friendly-card-head">🐄 1. Qual vaca ou animal precisa de atendimento?</div>
+        <p class="card-sub">Toque no nome de uma vaca cadastrada em <strong>Meu Gado</strong> ou digite/fale o nome abaixo:</p>
+
+        <div id="hosp-cow-chips" class="cow-chips-row"></div>
+
+        <div class="input-row">
+          <input type="text" id="hosp-cow-name" placeholder="Ex.: Estrela, Mimosa, ou Lote Geral..." />
+          <button type="button" class="btn-voice" onclick="startVoice('hosp-cow-name', false)" title="Falar nome da vaca">🎤</button>
+        </div>
+      </div>
+
+      <!-- PASSO 2: DESCREVER O PROBLEMA (COM DIGITAÇÃO POR VOZ) -->
+      <div class="friendly-card">
+        <div class="friendly-card-head">📝 2. Qual é o problema ou motivo do chamado?</div>
         <p class="card-sub">Escreva ou toque no microfone para narrar o problema. Esse relato será enviado automaticamente na mensagem para o veterinário escolhido.</p>
 
         <div class="input-row" style="align-items:flex-start;">
@@ -5475,7 +5968,7 @@
 
       <!-- PASSO 2: ESCOLHER VETERINÁRIO DENTRO DO RAIO DE ATUAÇÃO -->
       <div class="card">
-        <div class="card-title">🩺 2. Escolha um Veterinário Disponível na Sua Região</div>
+        <div class="card-title">🩺 3. Escolha um Veterinário Disponível na Sua Região</div>
         <p id="hosp-radius-info" class="card-sub">
           Mostrando veterinários com Passe Premium / Vitalício cujo raio de atuação cobre a sua cidade.
         </p>
@@ -5582,6 +6075,106 @@
         <button type="button" id="intl-submit-btn" class="btn btn-whatsapp" onclick="submitIntlPartner()">
           🌍 Solicitar Passe Premium Internacional (WhatsApp)
         </button>
+      </div>
+    </section>
+
+
+    <!-- ABA: MEU GADO — MINHAS VACAS (NOME + CONTROLE DE VACINAÇÃO INDIVIDUAL) -->
+    <section id="tab-meu-gado" class="tab-section">
+      <button type="button" class="back-home-btn no-print" onclick="goTab('tab-area-produtor')">← Voltar à Área do Produtor</button>
+
+      <div class="friendly-hero" style="padding:16px;">
+        <div class="friendly-user">
+          <div class="friendly-avatar" aria-hidden="true">🐄</div>
+          <div>
+            <div class="friendly-greeting">Meu Gado &amp; Minhas Vacas</div>
+            <div class="friendly-date">Cadastre o nome de cada animal e acompanhe as vacinas individuais</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CADASTRO RÁPIDO DO ANIMAL -->
+      <div class="friendly-card">
+        <div class="friendly-card-head">⭐ Cadastrar Nova Vaca / Matriz</div>
+        <p class="card-sub">O nome cadastrado aqui aparece como <strong>1ª opção no Hospital Veterinário</strong> e no controle de vacinas.</p>
+
+        <div class="form-group">
+          <label for="cow-nome-input">Nome da Vaca / Animal</label>
+          <div class="input-row">
+            <input type="text" id="cow-nome-input" placeholder="Ex.: Estrela, Mimosa, Malhada..." />
+            <button type="button" class="btn-voice" onclick="startVoice('cow-nome-input', false)" title="Falar nome da vaca">🎤</button>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="cow-tipo-input">Tipo de Rebanho</label>
+            <select id="cow-tipo-input"></select>
+          </div>
+          <div class="form-group">
+            <label for="cow-status-input">Situação Atual</label>
+            <select id="cow-status-input">
+              <option value="No Balde (Dando leite)">🥛 No Balde (Dando leite)</option>
+              <option value="Em Descanso (Pasto)">🌾 Em Descanso (Pasto)</option>
+              <option value="Bezerra / Novilha">🐣 Bezerra / Novilha</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="button" class="btn-cta-yellow" onclick="addIndividualCow()">
+          ➕ REGISTRAR NOVA VACA / ANIMAL 🐄
+        </button>
+
+        <div id="meu-gado-chips-preview" class="cow-chips-row" style="margin-top:12px;"></div>
+      </div>
+
+      <!-- REGISTRAR VACINA INDIVIDUAL -->
+      <div class="friendly-card">
+        <div class="friendly-card-head">💉 Controle de Vacinação Individual</div>
+        <p class="card-sub">Anote as vacinas de cada animal. Depois, o <strong>Veterinário (RT)</strong> pode conferir e dar o visto no painel dele.</p>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="cow-vac-animal">1. Escolha o Animal</label>
+            <select id="cow-vac-animal"></select>
+          </div>
+          <div class="form-group">
+            <label for="cow-vac-nome">2. Vacina</label>
+            <select id="cow-vac-nome">
+              <option value="Brucelose (B19 / RB51)">Brucelose (B19 / RB51)</option>
+              <option value="Raiva dos Herbívoros">Raiva dos Herbívoros</option>
+              <option value="Clostridioses">Clostridioses</option>
+              <option value="Leptospirose">Leptospirose</option>
+              <option value="IBR e BVD">IBR e BVD</option>
+              <option value="Botulismo">Botulismo</option>
+              <option value="Outra Vacina / Vermífugo">Outra Vacina / Vermífugo</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="cow-vac-data">3. Data</label>
+            <input type="date" id="cow-vac-data" style="width:100%; padding:11px 12px; border:2px solid var(--gray-border); border-radius:10px;" />
+          </div>
+          <div class="form-group">
+            <label for="cow-vac-status">4. Situação</label>
+            <select id="cow-vac-status">
+              <option value="Aplicada">✅ Aplicada</option>
+              <option value="Pendente">⏳ Pendente / Agendada</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="button" class="btn-cta-blue" onclick="addCowVaccine()">
+          💉 REGISTRAR VACINA DO ANIMAL
+        </button>
+      </div>
+
+      <!-- LISTA DE ANIMAIS E SUAS VACINAS -->
+      <div class="friendly-card">
+        <div class="friendly-card-head">📋 Minhas Vacas &amp; Carteira de Vacinas</div>
+        <div id="meu-gado-list"></div>
       </div>
     </section>
 
@@ -5765,7 +6358,10 @@
       if (tabId === 'tab-leitepass') updateLeitePass();
       if (tabId === 'tab-instaleite') renderInstaLeite();
       if (tabId === 'tab-notificacoes') renderNotifications();
-      if (tabId === 'tab-hosp-vet') renderHospitalVets();
+      if (tabId === 'tab-hosp-vet') { renderHospitalCowChips(); renderHospitalVets(); }
+      if (tabId === 'tab-area-produtor') updateFriendlyDashboard();
+      if (tabId === 'tab-meu-gado') renderMeuGado();
+      if (tabId === 'tab-painel-vet') renderVetCowReview();
       if (tabId === 'tab-painel-premium') { renderMyFarmInPremium(); updateRouteSelection(); }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -6836,6 +7432,13 @@
       calcAll();
       toggleOptIn(true);
       updateLeitePass();
+      individualCows = [
+        { id: 'cow_demo_1', nome: 'Estrela', tipo: 'Bovinos (Vacas)', status: 'No Balde (Dando leite)', vacinas: [{ id: 'v1', nome: 'Raiva dos Herbívoros', data: new Date().toISOString().slice(0, 10), status: 'Aplicada', vetChecked: true }] },
+        { id: 'cow_demo_2', nome: 'Mimosa', tipo: 'Bovinos (Vacas)', status: 'No Balde (Dando leite)', vacinas: [{ id: 'v2', nome: 'Brucelose (B19 / RB51)', data: new Date().toISOString().slice(0, 10), status: 'Aplicada', vetChecked: true }] },
+        { id: 'cow_demo_3', nome: 'Malhada', tipo: 'Caprinos (Cabras)', status: 'Em Descanso (Pasto)', vacinas: [{ id: 'v3', nome: 'Clostridioses', data: new Date().toISOString().slice(0, 10), status: 'Pendente', vetChecked: false }] }
+      ];
+      saveIndividualCows();
+      updateFriendlyDashboard();
       showToast('⚡ Dados de exemplo carregados para o Pitch!');
     }
 
@@ -6847,6 +7450,7 @@
       localStorage.removeItem(DARK_MODE_KEY);
       localStorage.removeItem(FONT_SCALE_KEY);
       localStorage.removeItem(LANG_KEY);
+      localStorage.removeItem(COWS_STORAGE_KEY);
       location.reload();
     }
     /* FIM FUNÇÕES DEMO */
@@ -7990,6 +8594,7 @@
       { key: 'leitepass', title: 'LeitePass', tab: 'tab-leitepass', iconHtml: '🪪', pickerIcon: '🪪', styleClass: 'tile-blue-grad' },
       { key: 'cpf', title: 'CPF do Gado', tab: 'tab-cpf', iconHtml: '✅', pickerIcon: '✅', styleClass: 'tile-blue-grad' },
       { key: 'produtor', title: 'Quem é o Produtor', tab: 'tab-produtor', iconHtml: '👨‍🌾', pickerIcon: '👨‍🌾', styleClass: '' },
+      { key: 'meugado', title: 'Meu Gado', tab: 'tab-meu-gado', iconHtml: '🐄', pickerIcon: '🐄', styleClass: '' },
       { key: 'calc', title: 'Calculadoras', tab: 'tab-calc', iconHtml: '🧮', pickerIcon: '🧮', styleClass: '' },
       { key: 'fin', title: 'Caixa da Fazenda', tab: 'tab-fin', iconHtml: '📒', pickerIcon: '📒', styleClass: '' },
       { key: 'dicas', title: 'Dicas de Manejo', tab: 'tab-dicas', iconHtml: '💡', pickerIcon: '💡', styleClass: '' },
@@ -8124,7 +8729,8 @@
         darkMode: localStorage.getItem(DARK_MODE_KEY) === '1',
         vetProfile: safeParse(VET_PROFILE_KEY),
         fontScaleIdx: currentFontScaleIdx,
-        lang: currentLang
+        lang: currentLang,
+        individualCows
       };
     }
 
@@ -8197,6 +8803,7 @@
       if (obj.vetProfile) { localStorage.setItem(VET_PROFILE_KEY, JSON.stringify(obj.vetProfile)); loadVetProfileInputs(); }
       if (typeof obj.fontScaleIdx === 'number') applyFontScale(obj.fontScaleIdx, true);
       if (obj.lang) setAppLang(obj.lang, true);
+      if (Array.isArray(obj.individualCows)) { individualCows = obj.individualCows; saveIndividualCows(); renderMeuGado(); }
 
       loadAll();
       loadCustomSlots();
@@ -8981,6 +9588,15 @@
       const hs = getHerdSummary();
       const m = getMetrics();
 
+      const cowName = (document.getElementById('hosp-cow-name') ? document.getElementById('hosp-cow-name').value : '').trim();
+      const matchedCow = cowName ? individualCows.find(c => c.nome.toLowerCase() === cowName.toLowerCase()) : null;
+      const cowLine = cowName
+        ? `• *Animal / Vaca:* ${cowName}${matchedCow ? ' (' + matchedCow.tipo + ' • ' + matchedCow.status + ')' : ''}\n`
+        : '';
+      const cowVacLine = (matchedCow && matchedCow.vacinas && matchedCow.vacinas.length > 0)
+        ? `• *Vacinas do animal:* ${matchedCow.vacinas.map(v => `${v.nome} (${v.status}${v.vetChecked ? ' - Vet OK' : ''})`).join(', ')}\n`
+        : '';
+
       const msg =
         `*🏥 CHAMADO — HOSPITAL VETERINÁRIO (LEITEPASS)*\n` +
         `Olá *${vet.nome}* (${vet.crmv}), encontrei seu contato pelo *LeitePass* dentro do seu raio de atendimento (${vet.raio} km) e preciso de atendimento veterinário.\n\n` +
@@ -8991,6 +9607,7 @@
         `• *WhatsApp do Produtor:* ${prodWhats}\n` +
         `• *Tipo de Rebanho:* ${getHerdTypesLabel()}\n` +
         `• *Rebanho:* ${hs.saldoFinal} cabeças (${m.vacas} matrizes em lactação • ${m.litrosDia} L/dia)\n\n` +
+        cowLine + cowVacLine +
         `*🩺 RELATO DO PROBLEMA*\n` +
         `"${problema}"\n\n` +
         `_Chamado enviado diretamente pelo Hospital Veterinário do aplicativo LeitePass_`;
@@ -9476,6 +10093,256 @@
       window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
     }
 
+    // === MEU GADO (CONTROLE INDIVIDUAL DE VACAS & VACINAS) + WIZARD + DASHBOARD AMIGÁVEL ===
+    const COWS_STORAGE_KEY = 'leitepass_individual_cows_v1';
+    let individualCows = [];
+
+    function goProdutorStep(step) {
+      [1, 2, 3].forEach(n => {
+        const pane = document.getElementById(`wiz-pane-${n}`);
+        const pill = document.getElementById(`wiz-pill-${n}`);
+        if (pane) pane.classList.toggle('active', n === step);
+        if (pill) {
+          pill.classList.toggle('active', n === step);
+          pill.classList.toggle('done', n < step);
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateFriendlyDashboard() {
+      const nomeRaw = (document.getElementById('p-nome') ? document.getElementById('p-nome').value : '').trim();
+      const primeiroNome = nomeRaw ? nomeRaw.split(' ')[0] : 'Produtor';
+      const gr = document.getElementById('ap-greeting');
+      if (gr) gr.textContent = `Olá, ${primeiroNome}! ☀️`;
+
+      const dtEl = document.getElementById('ap-date-str');
+      if (dtEl) {
+        const now = new Date();
+        const dtStr = now.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
+        dtEl.textContent = `Hoje, ${dtStr.charAt(0).toUpperCase() + dtStr.slice(1)}`;
+      }
+
+      const m = getMetrics();
+      const hs = getHerdSummary();
+      const setT = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+      setT('ap-litros-dia', Math.round(m.litrosDia));
+      setT('ap-total-cab', hs.saldoFinal);
+      setT('ap-no-balde', m.vacas);
+      setT('ap-descanso', Math.max(0, hs.saldoFinal - m.vacas));
+
+      const pill = document.getElementById('ap-meta-pill');
+      if (pill) {
+        if (m.status === 'verde') pill.textContent = '✅ Gestão saudável! Custo sob controle 🎉';
+        else if (m.status === 'amarelo') pill.textContent = '🟡 Atenção ao custo do litro';
+        else pill.textContent = '🔴 Revisar custos na Calculadora';
+      }
+    }
+
+    function saveIndividualCows() {
+      localStorage.setItem(COWS_STORAGE_KEY, JSON.stringify(individualCows));
+    }
+
+    function loadIndividualCows() {
+      try {
+        const r = localStorage.getItem(COWS_STORAGE_KEY);
+        individualCows = r ? JSON.parse(r) : [];
+        if (!Array.isArray(individualCows)) individualCows = [];
+      } catch (e) { individualCows = []; }
+    }
+
+    function addIndividualCow() {
+      const nome = (document.getElementById('cow-nome-input') ? document.getElementById('cow-nome-input').value : '').trim();
+      const tipo = document.getElementById('cow-tipo-input') ? document.getElementById('cow-tipo-input').value : getSelectedHerdTypes()[0];
+      const status = document.getElementById('cow-status-input') ? document.getElementById('cow-status-input').value : 'No Balde (Dando leite)';
+      if (!nome) {
+        showToast('Digite ou fale o nome da vaca / animal.');
+        return;
+      }
+      individualCows.unshift({
+        id: 'cow_' + Date.now(),
+        nome,
+        tipo,
+        status,
+        vacinas: []
+      });
+      document.getElementById('cow-nome-input').value = '';
+      saveIndividualCows();
+      renderMeuGado();
+      renderHospitalCowChips();
+      showToast(`🐄 ${nome} cadastrada em Meu Gado!`);
+    }
+
+    function deleteIndividualCow(cowId) {
+      individualCows = individualCows.filter(c => c.id !== cowId);
+      saveIndividualCows();
+      renderMeuGado();
+      renderHospitalCowChips();
+      renderVetCowReview();
+    }
+
+    function addCowVaccine() {
+      const cowId = document.getElementById('cow-vac-animal') ? document.getElementById('cow-vac-animal').value : '';
+      const vacNome = document.getElementById('cow-vac-nome') ? document.getElementById('cow-vac-nome').value : 'Brucelose';
+      const vacData = document.getElementById('cow-vac-data') ? document.getElementById('cow-vac-data').value : '';
+      const vacStatus = document.getElementById('cow-vac-status') ? document.getElementById('cow-vac-status').value : 'Aplicada';
+      const cow = individualCows.find(c => c.id === cowId);
+      if (!cow) {
+        showToast('Cadastre primeiro uma vaca acima para lançar a vacina.');
+        return;
+      }
+      if (!Array.isArray(cow.vacinas)) cow.vacinas = [];
+      cow.vacinas.unshift({
+        id: 'vac_' + Date.now(),
+        nome: vacNome,
+        data: vacData || new Date().toISOString().slice(0, 10),
+        status: vacStatus,
+        vetChecked: false
+      });
+      saveIndividualCows();
+      renderMeuGado();
+      renderVetCowReview();
+      showToast(`💉 Vacina ${vacNome} salva para ${cow.nome}!`);
+    }
+
+    function toggleVetCheckCowVac(cowId, vacId) {
+      const cow = individualCows.find(c => c.id === cowId);
+      if (!cow || !Array.isArray(cow.vacinas)) return;
+      const v = cow.vacinas.find(x => x.id === vacId);
+      if (!v) return;
+      v.vetChecked = !v.vetChecked;
+      saveIndividualCows();
+      renderVetCowReview();
+      renderMeuGado();
+      showToast(v.vetChecked ? `✅ Vacina de ${cow.nome} conferida pelo Veterinário!` : 'Marcação removida.');
+    }
+
+    function openHospWithCow(cowName) {
+      goTab('tab-hosp-vet');
+      const inp = document.getElementById('hosp-cow-name');
+      if (inp) inp.value = cowName;
+      renderHospitalCowChips();
+      showToast(`🏥 Animal selecionado: ${cowName}`);
+    }
+
+    function selectHospitalCowChip(cowName) {
+      const inp = document.getElementById('hosp-cow-name');
+      if (inp) inp.value = cowName;
+      renderHospitalCowChips();
+    }
+
+    function renderHospitalCowChips() {
+      const wrap = document.getElementById('hosp-cow-chips');
+      if (!wrap) return;
+      const curVal = (document.getElementById('hosp-cow-name') ? document.getElementById('hosp-cow-name').value : '').trim().toLowerCase();
+      if (individualCows.length === 0) {
+        wrap.innerHTML = `<span style="font-size:0.78rem; color:var(--gray-mid);">Nenhuma vaca cadastrada em Meu Gado ainda. Digite o nome abaixo ou cadastre em Meu Gado.</span>`;
+        return;
+      }
+      wrap.innerHTML = individualCows.map(c => {
+        const isAct = curVal === c.nome.toLowerCase();
+        const safeN = c.nome.replace(/'/g, "\\'");
+        return `<button type="button" class="cow-chip ${isAct ? 'active' : ''}" onclick="selectHospitalCowChip('${safeN}')">🐄 ${c.nome}</button>`;
+      }).join('');
+    }
+
+    function renderMeuGado() {
+      // Popular tipos de rebanho escolhidos
+      const tipoSel = document.getElementById('cow-tipo-input');
+      if (tipoSel) {
+        const tipos = getSelectedHerdTypes();
+        const prev = tipoSel.value;
+        tipoSel.innerHTML = tipos.map(t => `<option value="${t}">${getHerdTypeDisplayName(t)}</option>`).join('');
+        if (tipos.includes(prev)) tipoSel.value = prev;
+      }
+
+      // Popular dropdown de animais para vacinação
+      const vacAnimalSel = document.getElementById('cow-vac-animal');
+      if (vacAnimalSel) {
+        if (individualCows.length === 0) {
+          vacAnimalSel.innerHTML = '<option value="">Cadastre um animal acima primeiro</option>';
+        } else {
+          vacAnimalSel.innerHTML = individualCows.map(c => `<option value="${c.id}">🐄 ${c.nome} (${c.tipo.split(' ')[0]})</option>`).join('');
+        }
+      }
+
+      // Preview de chips
+      const preview = document.getElementById('meu-gado-chips-preview');
+      if (preview) {
+        preview.innerHTML = individualCows.map(c => {
+          const safeN = c.nome.replace(/'/g, "\\'");
+          return `<button type="button" class="cow-chip" onclick="openHospWithCow('${safeN}')" title="Chamar Hospital Veterinário para ${c.nome}">⭐ ${c.nome}</button>`;
+        }).join('');
+      }
+
+      // Lista detalhada de animais e vacinas
+      const listEl = document.getElementById('meu-gado-list');
+      if (!listEl) return;
+      if (individualCows.length === 0) {
+        listEl.innerHTML = '<p style="font-size:0.86rem; color:var(--gray-mid);">Nenhum animal cadastrado ainda. Coloque o nome da sua primeira vaca acima!</p>';
+        return;
+      }
+      listEl.innerHTML = individualCows.map(c => {
+        const safeN = c.nome.replace(/'/g, "\\'");
+        const vacsHtml = (c.vacinas && c.vacinas.length > 0)
+          ? c.vacinas.map(v => `
+              <div class="cow-vac-item">
+                <div>
+                  <strong>💉 ${v.nome}</strong> <small>(${v.data})</small><br />
+                  <span style="font-size:0.76rem; font-weight:800; color:${v.status === 'Aplicada' ? 'var(--green)' : 'var(--yellow)'};">
+                    ${v.status === 'Aplicada' ? '✅ Aplicada' : '⏳ Pendente'}
+                  </span>
+                </div>
+                <span class="ptag ${v.vetChecked ? 'ptag-green' : ''}">
+                  ${v.vetChecked ? '🩺 Vet conferiu ✅' : '⏳ Aguardando Vet'}
+                </span>
+              </div>
+            `).join('')
+          : '<div style="font-size:0.78rem; color:var(--gray-mid); margin-top:4px;">Nenhuma vacina registrada para este animal ainda.</div>';
+
+        return `
+          <div class="cow-card">
+            <div class="cow-card-head">
+              <div>
+                <strong style="font-size:1rem; color:var(--blue-dark);">🐄 ${c.nome}</strong>
+                <div style="font-size:0.78rem; color:var(--gray-dark);">${c.tipo} • ${c.status}</div>
+              </div>
+              <div style="display:flex; gap:6px; align-items:center;">
+                <button type="button" class="btn-map-sm" onclick="openHospWithCow('${safeN}')">🏥 Vet</button>
+                <button type="button" class="tx-del" onclick="deleteIndividualCow('${c.id}')" title="Remover">✕</button>
+              </div>
+            </div>
+            ${vacsHtml}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderVetCowReview() {
+      const box = document.getElementById('vet-cow-review-list');
+      if (!box) return;
+      if (individualCows.length === 0) {
+        box.innerHTML = '<p style="font-size:0.84rem; color:var(--gray-mid);">O produtor ainda não cadastrou animais individuais em Meu Gado.</p>';
+        return;
+      }
+      box.innerHTML = individualCows.map(c => {
+        const vacs = (c.vacinas && c.vacinas.length > 0)
+          ? c.vacinas.map(v => `
+              <div class="cow-vac-item">
+                <div>
+                  <strong>${v.nome}</strong> (${v.data}) • ${v.status}
+                </div>
+                <button type="button" class="btn-map-sm" style="${v.vetChecked ? 'background:#16A34A;color:#fff;border-color:#15803D;' : ''}" onclick="toggleVetCheckCowVac('${c.id}', '${v.id}')">
+                  ${v.vetChecked ? '✅ Conferido (Vet)' : '🩺 Conferir (Vet)'}
+                </button>
+              </div>
+            `).join('')
+          : '<div style="font-size:0.78rem; color:var(--gray-mid);">Sem vacinas lançadas.</div>';
+        return `<div class="cow-card"><strong>🐄 ${c.nome}</strong> <small>(${c.tipo} • ${c.status})</small>${vacs}</div>`;
+      }).join('');
+    }
+
+    loadIndividualCows();
     loadFontScale();
     loadVetProfileInputs();
     loadDarkMode();
@@ -9486,6 +10353,7 @@
     initSurveyForm();
     initVetAudit();
     loadMilkTimer();
+    updateFriendlyDashboard();
     updateNotifBadge();
     maybeSendAutoOnlineNotification();
   </script>
