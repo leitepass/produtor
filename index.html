@@ -1656,6 +1656,34 @@
       color: var(--gray-dark);
       margin-bottom: 14px;
     }
+    .ods-box {
+      background: #F0FDF4;
+      border: 1.5px solid #86EFAC;
+      border-left: 5px solid #16A34A;
+      border-radius: 12px;
+      padding: 13px 14px;
+      font-size: 0.87rem;
+      color: var(--gray-dark);
+      margin-bottom: 12px;
+      line-height: 1.48;
+    }
+    .ods-box strong { color: var(--blue-dark); }
+    .ods-list {
+      margin: 8px 0 0 18px;
+      padding: 0;
+    }
+    .ods-list li {
+      margin-bottom: 4px;
+    }
+    body.dark-mode .ods-box {
+      background: #071A12;
+      border-color: #166534;
+      border-left-color: #22C55E;
+      color: #E2E8F0;
+    }
+    body.dark-mode .ods-box strong {
+      color: #86EFAC;
+    }
     .team-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -4294,6 +4322,12 @@
         </button>
       </div>
 
+      <!-- BOTÃO DESTACADO: AUMENTE A SUA PRODUÇÃO -->
+      <button type="button" class="square-tile tile-gold-grad full-row" onclick="goTab('tab-aumentar-prod')" style="width:100%; justify-content:center; margin-bottom:14px;">
+        <div class="square-tile-icon" style="font-size:1.85rem;">📈</div>
+        <div class="square-tile-title" style="letter-spacing:0.3px;">AUMENTE A SUA PRODUÇÃO</div>
+      </button>
+
       <!-- GRADE COMPLETA DA ÁREA DO PRODUTOR (ÍCONES MAIORES) -->
       <div class="home-grid-clean">
         <button type="button" class="square-tile" onclick="goTab('tab-produtor')">
@@ -4314,11 +4348,6 @@
         <button type="button" class="square-tile" onclick="goTab('tab-fin')">
           <div class="square-tile-icon" style="font-size:1.95rem;">📒</div>
           <div class="square-tile-title">Caixa da Fazenda</div>
-        </button>
-
-        <button type="button" class="square-tile tile-gold-grad full-row" onclick="goTab('tab-aumentar-prod')" style="justify-content:center;">
-          <div class="square-tile-icon" style="font-size:1.85rem;">📈</div>
-          <div class="square-tile-title">Saiba como aumentar a sua produção</div>
         </button>
 
         <button type="button" class="square-tile" onclick="goTab('tab-dicas')">
@@ -6114,6 +6143,19 @@
       <div class="card no-print">
         <div class="card-title">ℹ️ Sobre o Aplicativo LeitePass</div>
         <p class="card-sub">Solução tecnológica desenvolvida para gestão estratégica de custos, rastreabilidade (CPF do Gado) e tomada de decisão na pecuária leiteira.</p>
+
+        <div class="ods-box">
+          <strong>🌍 Alinhamento com os Objetivos de Desenvolvimento Sustentável (ODS) no Brasil</strong>
+          <p style="margin-top:6px;">
+            O aplicativo <strong>LeitePass</strong> está alinhado com os <strong>Objetivos de Desenvolvimento Sustentável (ODS)</strong> da ONU no Brasil, com destaque para:
+          </p>
+          <ul class="ods-list">
+            <li><strong>ODS 2:</strong> Fome Zero e Agricultura Sustentável;</li>
+            <li><strong>ODS 10:</strong> Redução das Desigualdades;</li>
+            <li><strong>ODS 11:</strong> Cidades e Comunidades Sustentáveis;</li>
+            <li><strong>ODS 12:</strong> Consumo e Produção Responsáveis.</li>
+          </ul>
+        </div>
 
         <div class="team-grid">
           <div class="team-member">
