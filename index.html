@@ -2670,6 +2670,99 @@
       background: var(--blue-soft);
       color: var(--blue-dark);
     }
+    .home-bottom-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 4px 0 14px;
+    }
+    .home-bottom-actions .btn-backup-subtle {
+      min-height: 52px;
+      padding: 10px 10px;
+      font-size: 0.82rem;
+      line-height: 1.25;
+      text-align: center;
+    }
+    .btn-clear-subtle {
+      width: 100%;
+      min-height: 52px;
+      background: var(--white);
+      border: 1.5px solid #FCA5A5;
+      color: #B91C1C;
+      border-radius: 12px;
+      padding: 10px 10px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      line-height: 1.25;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      text-align: center;
+      transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+    }
+    .btn-clear-subtle:active,
+    .btn-clear-subtle:hover {
+      border-color: #DC2626;
+      background: #FEF2F2;
+      color: #991B1B;
+    }
+    body.dark-mode .btn-clear-subtle {
+      background: linear-gradient(145deg, #1A0B0B 0%, #261010 100%);
+      border-color: #991B1B;
+      color: #FCA5A5;
+    }
+    .clear-warn-box {
+      background: #FEF2F2;
+      border: 2px solid #FCA5A5;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+      color: #7F1D1D;
+      font-size: 0.92rem;
+      line-height: 1.45;
+      font-weight: 600;
+    }
+    .clear-check-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #FFFBEB;
+      border: 1.5px solid #FCD34D;
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 12px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: #78350F;
+      cursor: pointer;
+    }
+    .clear-check-label input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 1px;
+      accent-color: #DC2626;
+      flex-shrink: 0;
+    }
+    .btn-danger-solid {
+      background: #DC2626;
+      color: #FFFFFF;
+    }
+    .btn-danger-solid:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    body.dark-mode .clear-warn-box {
+      background: #220B0B;
+      border-color: #991B1B;
+      color: #FECACA;
+    }
+    body.dark-mode .clear-check-label {
+      background: #1C1608;
+      border-color: #B45309;
+      color: #FDE68A;
+    }
     .backup-section-box {
       background: #F8FAFC;
       border: 1.5px solid #E2E8F0;
@@ -4250,17 +4343,14 @@
         <div id="custom-slot-3" style="display:contents;"></div>
       </div>
 
-      <!-- BOTÃO DISCRETO DE BACKUP / RESTAURAÇÃO (WHATSAPP OU ARQUIVO) -->
-      <div class="backup-subtle-wrap no-print">
+      <!-- BOTÕES LADO A LADO: BACKUP E LIMPAR TUDO (COM DUPLA CHECAGEM) -->
+      <div class="home-bottom-actions no-print">
         <button type="button" class="btn-backup-subtle" onclick="openBackupModal()">
-          💾 Salvar ou Restaurar Backup (WhatsApp)
+          💾 Salvar ou Restaurar Backup
         </button>
-      </div>
-
-      <div class="card no-print" style="padding:12px 14px;">
-        <div class="demo-bar" style="margin-top:0; padding-top:0; border-top:none; justify-content:center;">
-          <button type="button" class="btn-demo" onclick="clearAllData()">🗑️ Limpar tudo</button>
-        </div>
+        <button type="button" class="btn-clear-subtle" onclick="openClearConfirmModal()">
+          🗑️ Limpar tudo
+        </button>
       </div>
     </section>
 
@@ -6907,6 +6997,56 @@
   </div>
 
 
+  <!-- MODAL DE DUPLA CHECAGEM PARA LIMPAR TODOS OS DADOS -->
+  <div id="clear-confirm-modal" class="picker-modal no-print" onclick="if(event.target===this) closeClearConfirmModal()">
+    <div class="picker-box">
+      <div class="picker-header">
+        <strong id="clear-modal-title" style="color:#B91C1C; font-size:1.08rem;">⚠️ Tem certeza?</strong>
+        <button type="button" onclick="closeClearConfirmModal()" style="border:none; background:none; font-size:1.3rem; font-weight:800; cursor:pointer;">✕</button>
+      </div>
+
+      <!-- ETAPA 1 DA DUPLA CHECAGEM -->
+      <div id="clear-step-1">
+        <div class="clear-warn-box">
+          <strong>Seus dados serão permanentemente apagados</strong> e você vai perder todo o seu controle (perfil da fazenda, rebanho, produção de leite, caixa, vacinas e atalhos).
+        </div>
+        <div class="grid-2">
+          <button type="button" class="btn btn-primary" onclick="closeClearConfirmModal()">
+            Cancelar
+          </button>
+          <button type="button" class="btn btn-danger-solid" onclick="goClearStep2()">
+            Sim, quero continuar
+          </button>
+        </div>
+      </div>
+
+      <!-- ETAPA 2 DA DUPLA CHECAGEM (FORMA DIFERENTE + CHECKBOX OBRIGATÓRIO) -->
+      <div id="clear-step-2" style="display:none;">
+        <div class="clear-warn-box">
+          <strong>🚨 Última confirmação:</strong> depois de apagar, <strong>não dá para desfazer</strong>. Você só recupera suas anotações se tiver salvo um Backup antes.
+        </div>
+
+        <button type="button" class="btn btn-whatsapp" style="padding:11px 12px; font-size:0.88rem; margin-bottom:10px;" onclick="closeClearConfirmModal(); openBackupModal();">
+          💾 Salvar Backup Antes (Recomendado)
+        </button>
+
+        <label class="clear-check-label">
+          <input type="checkbox" id="clear-final-checkbox" onchange="toggleFinalClearBtn()" />
+          <span>Entendo que vou perder todos os meus registros e desejo zerar o aplicativo agora.</span>
+        </label>
+
+        <div class="grid-2">
+          <button type="button" class="btn btn-primary" onclick="closeClearConfirmModal()">
+            Não, manter meus dados
+          </button>
+          <button type="button" id="btn-confirm-wipe-final" class="btn btn-danger-solid" disabled onclick="executeClearAllData()">
+            🗑️ Apagar Tudo Agora
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL DE SELEÇÃO DE IDIOMA (PT / EN / ES / ZH) -->
   <div id="lang-modal" class="picker-modal no-print" onclick="if(event.target===this) closeLangModal()">
     <div class="picker-box">
@@ -7016,6 +7156,7 @@
       const modals = [
         { id: 'slot-picker-modal', fn: () => typeof closeSlotPicker === 'function' && closeSlotPicker() },
         { id: 'backup-modal', fn: () => typeof closeBackupModal === 'function' && closeBackupModal() },
+        { id: 'clear-confirm-modal', fn: () => typeof closeClearConfirmModal === 'function' && closeClearConfirmModal() },
         { id: 'lang-modal', fn: () => typeof closeLangModal === 'function' && closeLangModal() },
         { id: 'numpad-modal', fn: () => typeof closeNumpad === 'function' && closeNumpad() }
       ];
@@ -8343,7 +8484,51 @@
       showToast('⚡ Dados de exemplo carregados para o Pitch!');
     }
 
+    function openClearConfirmModal() {
+      const modal = document.getElementById('clear-confirm-modal');
+      const s1 = document.getElementById('clear-step-1');
+      const s2 = document.getElementById('clear-step-2');
+      const title = document.getElementById('clear-modal-title');
+      const cb = document.getElementById('clear-final-checkbox');
+      const btn = document.getElementById('btn-confirm-wipe-final');
+      if (!modal) return;
+      if (s1) s1.style.display = 'block';
+      if (s2) s2.style.display = 'none';
+      if (title) title.textContent = '⚠️ Tem certeza?';
+      if (cb) cb.checked = false;
+      if (btn) btn.disabled = true;
+      modal.classList.add('open');
+    }
+
+    function closeClearConfirmModal() {
+      const modal = document.getElementById('clear-confirm-modal');
+      if (modal) modal.classList.remove('open');
+    }
+
+    function goClearStep2() {
+      const s1 = document.getElementById('clear-step-1');
+      const s2 = document.getElementById('clear-step-2');
+      const title = document.getElementById('clear-modal-title');
+      const cb = document.getElementById('clear-final-checkbox');
+      const btn = document.getElementById('btn-confirm-wipe-final');
+      if (s1) s1.style.display = 'none';
+      if (s2) s2.style.display = 'block';
+      if (title) title.textContent = '🚨 Confirmação Final (2 de 2)';
+      if (cb) cb.checked = false;
+      if (btn) btn.disabled = true;
+    }
+
+    function toggleFinalClearBtn() {
+      const cb = document.getElementById('clear-final-checkbox');
+      const btn = document.getElementById('btn-confirm-wipe-final');
+      if (btn && cb) btn.disabled = !cb.checked;
+    }
+
     function clearAllData() {
+      openClearConfirmModal();
+    }
+
+    function executeClearAllData() {
       localStorage.removeItem(STORAGE_KEY);
       localStorage.removeItem(CUSTOM_SLOTS_KEY);
       localStorage.removeItem('leitepass_dismissed_notifs_v1');
@@ -8352,6 +8537,8 @@
       localStorage.removeItem(FONT_SCALE_KEY);
       localStorage.removeItem(LANG_KEY);
       localStorage.removeItem(COWS_STORAGE_KEY);
+      localStorage.removeItem(FRIDGE_KEY);
+      localStorage.removeItem(VET_STORAGE_KEY);
       location.reload();
     }
     /* FIM FUNÇÕES DEMO */
