@@ -3903,14 +3903,11 @@
         </button>
       </div>
 
-      <!-- INÍCIO BOTÃO DEMO (REMOVER ESTE BLOCO APÓS O PITCH, SE DESEJAR) -->
       <div class="card no-print" style="padding:12px 14px;">
-        <div class="demo-bar" style="margin-top:0; padding-top:0; border-top:none;">
-          <button type="button" class="btn-demo" onclick="loadDemoData()">⚡ Carregar Dados de Exemplo (Pitch)</button>
+        <div class="demo-bar" style="margin-top:0; padding-top:0; border-top:none; justify-content:center;">
           <button type="button" class="btn-demo" onclick="clearAllData()">🗑️ Limpar tudo</button>
         </div>
       </div>
-      <!-- FIM BOTÃO DEMO -->
     </section>
 
     <!-- NOVA ABA: ÁREA DO PRODUTOR (GRADE SIMÉTRICA 2 COLUNAS + HOSPITAL VETERINÁRIO) -->
@@ -3944,7 +3941,7 @@
         <div class="friendly-metric-row">
           <div class="friendly-illus" aria-hidden="true">🪣</div>
           <div>
-            <div class="friendly-big-num"><span id="ap-litros-dia">180</span> <small>LITROS/DIA</small></div>
+            <div class="friendly-big-num"><span id="ap-litros-dia">0</span> <small>LITROS/DIA</small></div>
             <div id="ap-meta-pill" class="friendly-status-pill">✅ Produção acompanhada!</div>
           </div>
         </div>
@@ -3959,10 +3956,10 @@
         <div class="friendly-metric-row">
           <div class="friendly-illus" aria-hidden="true">🐄</div>
           <div>
-            <div class="friendly-big-num"><span id="ap-total-cab">35</span> <small>NO TOTAL</small></div>
+            <div class="friendly-big-num"><span id="ap-total-cab">0</span> <small>NO TOTAL</small></div>
             <div class="friendly-sub-split">
-              <span>🥛 <strong id="ap-no-balde">15</strong> no Balde (Dando leite)</span>
-              <span>🌾 <strong id="ap-descanso">20</strong> em Descanso</span>
+              <span>🥛 <strong id="ap-no-balde">0</strong> no Balde (Dando leite)</span>
+              <span>🌾 <strong id="ap-descanso">0</strong> em Descanso</span>
             </div>
           </div>
         </div>
@@ -4230,10 +4227,10 @@
         <div class="form-group">
           <label>Quantas fêmeas (matrizes) estão dando leite por tipo de rebanho?</label>
           <div id="c-matrizes-por-tipo-container"></div>
-          <input type="hidden" id="c-vacas" value="15" />
+          <input type="hidden" id="c-vacas" value="0" />
           <div class="herd-total-pill">
             <span>Total de Matrizes em Lactação:</span>
-            <strong id="c-vacas-total-display">15 matrizes</strong>
+            <strong id="c-vacas-total-display">0 matrizes</strong>
           </div>
         </div>
 
@@ -4241,7 +4238,7 @@
           <div class="form-group">
             <label for="c-litros">Quantos litros de leite por dia (total)?</label>
             <div class="input-row">
-              <input type="number" id="c-litros" inputmode="decimal" value="180" oninput="calcAll()" />
+              <input type="number" id="c-litros" inputmode="decimal" value="0" placeholder="Ex.: 180" oninput="calcAll()" />
               <button type="button" class="btn-voice" onclick="startVoice('c-litros', true)">🎤</button>
             </div>
             <div class="quick-btns">
@@ -4257,7 +4254,7 @@
           <div class="form-group">
             <label for="c-preco">Por quanto você vende o litro? (R$)</label>
             <div class="input-row">
-              <input type="number" step="0.05" id="c-preco" inputmode="decimal" value="2.70" oninput="calcAll()" />
+              <input type="number" step="0.05" id="c-preco" inputmode="decimal" value="0" placeholder="Ex.: 2.70" oninput="calcAll()" />
               <button type="button" class="btn-voice" onclick="startVoice('c-preco', true)">🎤</button>
             </div>
             <div class="quick-btns">
@@ -4270,7 +4267,7 @@
           <div class="form-group">
             <label for="c-alim">Gasto com alimentação por mês (R$)</label>
             <div class="input-row">
-              <input type="number" id="c-alim" inputmode="decimal" value="5800" oninput="calcAll()" />
+              <input type="number" id="c-alim" inputmode="decimal" value="0" placeholder="Ex.: 5800" oninput="calcAll()" />
               <button type="button" class="btn-voice" onclick="startVoice('c-alim', true)">🎤</button>
             </div>
             <div class="quick-btns">
@@ -4284,7 +4281,7 @@
         <div class="form-group">
           <label for="c-outros">Outros gastos por mês: remédios, energia, ajudante (R$)</label>
           <div class="input-row">
-            <input type="number" id="c-outros" inputmode="decimal" value="2600" oninput="calcAll()" />
+            <input type="number" id="c-outros" inputmode="decimal" value="0" placeholder="Ex.: 2600" oninput="calcAll()" />
             <button type="button" class="btn-voice" onclick="startVoice('c-outros', true)">🎤</button>
           </div>
           <div class="quick-btns">
@@ -5147,16 +5144,7 @@
           <input type="text" id="premium-key" placeholder="Digite sua chave (Ex.: LEITE2026, GOV2026 ou VET2026)" />
           <button type="button" class="btn btn-primary" style="width:auto; padding:12px 16px;" onclick="unlockPremium()">Entrar</button>
         </div>
-        <!-- INÍCIO BOTÕES DEMO PITCH (REMOVER APÓS O PITCH) -->
-        <div class="demo-bar no-print" style="margin-top:10px; padding-top:10px; flex-direction:column; align-items:stretch; gap:6px;">
-          <div style="font-size:0.74rem; font-weight:800; color:#92400E; text-transform:uppercase;">⚡ Acesso Rápido para Demonstração (Demo Pitch):</div>
-          <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:6px;">
-            <button type="button" class="btn-demo" style="font-weight:800; color:var(--blue-dark); border-color:#93C5FD; background:#EFF6FF;" onclick="openPremiumDemo('comprador')">🏭 Comprador<br /><small style="font-weight:600;">(Demo Pitch)</small></button>
-            <button type="button" class="btn-demo" style="font-weight:800; color:#14532D; border-color:#86EFAC; background:#F0FDF4;" onclick="openPremiumDemo('governo')">🏛️ Governo<br /><small style="font-weight:600;">(Demo Pitch)</small></button>
-            <button type="button" class="btn-demo" style="font-weight:800; color:#075985; border-color:#7DD3FC; background:#E0F2FE;" onclick="openVetDemo()">🩺 Veterinário<br /><small style="font-weight:600;">(Demo Pitch)</small></button>
-          </div>
-        </div>
-        <!-- FIM BOTÕES DEMO PITCH -->
+
       </div>
 
       <!-- SELETOR: COMPRADOR OU PODER PÚBLICO -->
@@ -5326,9 +5314,7 @@
             • ⏱️ Controle de Período de Carência de Medicamentos<br />
             • 📋 Vistoria Sanitária Completa (20 Questões) &amp; Emissão do Check RT no LeitePass
           </p>
-          <button type="button" class="btn-demo no-print" style="width:100%; font-weight:800; color:#075985; border-color:#7DD3FC;" onclick="openVetDemo()">
-            ⚡ Abrir Painel do Veterinário (Demo Pitch)
-          </button>
+
         </div>
       </div>
     </section>
@@ -5586,8 +5572,7 @@
       </div>
 
       <div class="card no-print" style="padding:10px 14px;">
-        <div class="demo-bar" style="margin-top:0; padding-top:0; border-top:none;">
-          <button type="button" class="btn-demo" style="font-weight:800; color:#075985; border-color:#7DD3FC;" onclick="loadVetDemoData()">⚡ Preencher Vistoria &amp; Vacinas de Exemplo (Pitch)</button>
+        <div class="demo-bar" style="margin-top:0; padding-top:0; border-top:none; justify-content:center;">
           <button type="button" class="btn-demo" onclick="goTab('tab-leitepass')">🪪 Ver LeitePass</button>
         </div>
       </div>
@@ -5730,11 +5715,7 @@
           </div>
         </div>
         <button type="button" class="btn btn-primary" onclick="unlockResearch()">🔓 Acessar Área do Pesquisador</button>
-        <!-- INÍCIO BOTÃO DEMO PESQUISADOR (REMOVER APÓS O PITCH) -->
-        <div class="demo-bar">
-          <button type="button" class="btn-demo" onclick="unlockResearchDemo()">⚡ Abrir Área do Pesquisador (Demo Pitch)</button>
-        </div>
-        <!-- FIM BOTÃO DEMO PESQUISADOR -->
+
       </div>
 
       <!-- PAINEL DESBLOQUEADO DO PESQUISADOR -->
@@ -5805,8 +5786,7 @@
               📲 Enviar Estatística no WhatsApp
             </button>
           </div>
-          <div class="demo-bar" style="margin-top:10px;">
-            <button type="button" class="btn-demo" onclick="loadSampleSurveys()">⚡ Carregar 3 Entrevistas de Exemplo</button>
+          <div class="demo-bar" style="margin-top:10px; justify-content:center;">
             <button type="button" class="btn-demo" onclick="clearSurveys()">🗑️ Limpar entrevistas</button>
           </div>
         </div>
@@ -5876,12 +5856,9 @@
         <p class="card-sub">
           Ative para receber os avisos mais urgentes (carência, vacinas vencendo, prazo do leite e CPF do Gado) direto na barra superior quando estiver online ou ao abrir o aplicativo.
         </p>
-        <div class="grid-2">
+        <div>
           <button type="button" id="btn-enable-browser-notif" class="btn btn-primary" style="padding:11px 10px; font-size:0.88rem;" onclick="requestBrowserNotifPermission()">
             🔔 Ativar Notificações
-          </button>
-          <button type="button" class="btn btn-whatsapp" style="padding:11px 10px; font-size:0.88rem;" onclick="testBrowserNotification()">
-            ⚡ Testar na Barra (Pitch)
           </button>
         </div>
       </div>
@@ -6006,11 +5983,7 @@
           <input type="text" id="intl-premium-key" placeholder="Chave (Ex.: LEITE2026 / GLOBAL2026)" />
           <button type="button" id="intl-key-btn" class="btn btn-primary" style="width:auto; padding:12px 16px;" onclick="unlockIntlPremium()">Entrar</button>
         </div>
-        <div class="demo-bar no-print" style="margin-top:10px; padding-top:10px;">
-          <button type="button" id="intl-demo-btn" class="btn-demo" style="width:100%; font-weight:800; color:var(--blue-dark); border-color:#93C5FD; background:#EFF6FF;" onclick="openPremiumDemo('comprador')">
-            ⚡ Abrir Painel de Compradores (Demo Pitch)
-          </button>
-        </div>
+
       </div>
 
       <!-- INFORMATIVO: BACIA LEITEIRA DO BRASIL E DO PIAUÍ -->
@@ -6284,8 +6257,8 @@
     const STORAGE_KEY = 'leitepass_data_v1';
     let transactions = [];
     let herdEvents = [];
-    let herdHeadsByType = { 'Bovinos (Vacas)': 35 };
-    let lactatingByType = { 'Bovinos (Vacas)': 15 };
+    let herdHeadsByType = { 'Bovinos (Vacas)': 0 };
+    let lactatingByType = { 'Bovinos (Vacas)': 0 };
     let activeNumpadTarget = null;
     let numpadBuffer = '';
 
@@ -6625,14 +6598,17 @@
       const projAnoLucro = lucroLitro * litrosAno;
       const mediaVaca = litrosDia / vacas;
       const lucroVacaMes = lucroMes / vacas;
-      const pctCusto = preco > 0 ? (custoLitro / preco) * 100 : 100;
+      const hasData = litrosDia > 0 && preco > 0;
+      const pctCusto = hasData ? (custoLitro / preco) * 100 : 0;
 
       let status = 'verde';
-      let statusLabel = '🟢 SAUDÁVEL (Custo abaixo de 65% do valor de venda)';
-      if (pctCusto > 80) {
+      let statusLabel = hasData
+        ? '🟢 SAUDÁVEL (Custo abaixo de 65% do valor de venda)'
+        : '⚪ Preencha sua produção e gastos acima para calcular';
+      if (hasData && pctCusto > 80) {
         status = 'vermelho';
         statusLabel = '🔴 CRÍTICO (Custo acima de 80% do valor de venda)';
-      } else if (pctCusto >= 65) {
+      } else if (hasData && pctCusto >= 65) {
         status = 'amarelo';
         statusLabel = '🟡 ALERTA (Custo entre 65% e 80% do valor de venda)';
       }
@@ -7056,7 +7032,7 @@
       } else {
         goTab('tab-parceiros');
         switchRole('vet');
-        showToast('🔒 Insira a chave do Passe Vitalício (ou use Demo Pitch) para acessar a vistoria.');
+        showToast('🔒 Insira a chave do Passe Vitalício para acessar a vistoria.');
       }
     }
 
