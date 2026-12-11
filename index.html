@@ -4352,6 +4352,13 @@
           🗑️ Limpar tudo
         </button>
       </div>
+
+      <!-- BOTÃO DEMO PITCH (PREENCHIMENTO AUTOMÁTICO) -->
+      <div class="no-print" style="display:flex; justify-content:center; margin-bottom:14px;">
+        <button type="button" class="btn-demo" style="width:100%; padding:10px 12px; font-weight:800; color:var(--blue-dark); border-style:dashed;" onclick="loadDemoData()">
+          ⚡ Preencher Exemplo Automático (Demo Pitch)
+        </button>
+      </div>
     </section>
 
     <!-- NOVA ABA: ÁREA DO PRODUTOR (GRADE SIMÉTRICA 2 COLUNAS + HOSPITAL VETERINÁRIO) -->
@@ -4378,6 +4385,12 @@
           </div>
         </div>
       </div>
+
+      <!-- BOTÃO DESTACADO: AUMENTE A SUA PRODUÇÃO -->
+      <button type="button" class="square-tile tile-gold-grad full-row" onclick="goTab('tab-aumentar-prod')" style="width:100%; justify-content:center; margin-bottom:14px;">
+        <div class="square-tile-icon" style="font-size:1.85rem;">📈</div>
+        <div class="square-tile-title" style="letter-spacing:0.3px;">AUMENTE A SUA PRODUÇÃO</div>
+      </button>
 
       <!-- CARD 1: PRODUÇÃO DE LEITE -->
       <div class="friendly-card">
@@ -4411,12 +4424,6 @@
           ➕ MEU ANIMAL: NOMES &amp; VACINAS 🐄
         </button>
       </div>
-
-      <!-- BOTÃO DESTACADO: AUMENTE A SUA PRODUÇÃO -->
-      <button type="button" class="square-tile tile-gold-grad full-row" onclick="goTab('tab-aumentar-prod')" style="width:100%; justify-content:center; margin-bottom:14px;">
-        <div class="square-tile-icon" style="font-size:1.85rem;">📈</div>
-        <div class="square-tile-title" style="letter-spacing:0.3px;">AUMENTE A SUA PRODUÇÃO</div>
-      </button>
 
       <!-- GRADE COMPLETA DA ÁREA DO PRODUTOR (ÍCONES MAIORES) -->
       <div class="home-grid-clean">
@@ -5701,7 +5708,11 @@
           <input type="text" id="premium-key" placeholder="Digite sua chave (Ex.: LEITE2026, GOV2026 ou VET2026)" />
           <button type="button" class="btn btn-primary" style="width:auto; padding:12px 16px;" onclick="unlockPremium()">Entrar</button>
         </div>
-
+        <div class="demo-bar no-print" style="flex-wrap:wrap; justify-content:center; gap:6px; margin-top:10px; padding-top:10px;">
+          <button type="button" class="btn-demo" style="font-weight:800; color:var(--blue-dark);" onclick="openPremiumDemo('comprador')">⚡ Demo Comprador</button>
+          <button type="button" class="btn-demo" style="font-weight:800; color:var(--blue-dark);" onclick="openPremiumDemo('governo')">⚡ Demo Governo</button>
+          <button type="button" class="btn-demo" style="font-weight:800; color:var(--blue-dark);" onclick="openVetDemo(); loadVetDemoData();">⚡ Demo Veterinário</button>
+        </div>
       </div>
 
       <!-- SELETOR: COMPRADOR OU PODER PÚBLICO -->
