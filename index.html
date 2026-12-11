@@ -2478,6 +2478,20 @@
     .square-tile.tile-buyer-grad .square-tile-title {
       color: #FDE68A;
     }
+    .square-tile.tile-gold-grad {
+      background: linear-gradient(135deg, #FACC15 0%, #F59E0B 100%);
+      border: 2px solid #FEF08A;
+      color: #111827;
+      box-shadow: 0 6px 16px rgba(245, 158, 11, 0.36);
+    }
+    .square-tile.tile-gold-grad .square-tile-icon {
+      background: rgba(255, 255, 255, 0.32);
+      color: #111827;
+    }
+    .square-tile.tile-gold-grad .square-tile-title {
+      color: #111827;
+      font-weight: 900;
+    }
     .square-tile.tile-empty {
       background: #F8FBFF;
       border: 2px dashed #93C5FD;
@@ -2885,17 +2899,17 @@
     }
 
     /* Botões quadrados comuns (Área do Produtor, Área do Comprador, LeitePass, CPF do Gado e InstaLeite mantêm azul escuro!) */
-    body.dark-mode .square-tile:not(.tile-blue-grad):not(.tile-buyer-grad):not(.tile-empty) {
+    body.dark-mode .square-tile:not(.tile-blue-grad):not(.tile-buyer-grad):not(.tile-gold-grad):not(.tile-empty) {
       background: linear-gradient(150deg, #0B0F17 0%, #161F2E 100%);
       border-color: #26344B;
       color: #F8FAFC;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
     }
-    body.dark-mode .square-tile:not(.tile-blue-grad):not(.tile-buyer-grad):not(.tile-empty) .square-tile-icon {
+    body.dark-mode .square-tile:not(.tile-blue-grad):not(.tile-buyer-grad):not(.tile-gold-grad):not(.tile-empty) .square-tile-icon {
       background: rgba(56, 189, 248, 0.12);
       color: #93C5FD;
     }
-    body.dark-mode .square-tile:not(.tile-blue-grad):not(.tile-buyer-grad):not(.tile-empty) .square-tile-title {
+    body.dark-mode .square-tile:not(.tile-blue-grad):not(.tile-buyer-grad):not(.tile-gold-grad):not(.tile-empty) .square-tile-title {
       color: #F1F5F9;
     }
     body.dark-mode .square-tile.tile-empty {
@@ -3811,6 +3825,204 @@
       color: #94A3B8;
     }
 
+    /* === BOTÃO E GUIA VISUAL: DICAS PARA O TEMPO SECO (ACESSÍVEL / FÁCIL LEITURA) === */
+    .wizard-nav-row.has-seca {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 600px) {
+      .wizard-nav-row.has-seca {
+        grid-template-columns: 1fr 1.25fr 1.25fr;
+      }
+    }
+    .btn-seca-mid {
+      width: 100%;
+      padding: 13px 14px;
+      border: 2px solid #FDBA74;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #EA580C 0%, #F59E0B 100%);
+      color: #FFFFFF;
+      font-size: 0.96rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 5px 14px rgba(234, 88, 12, 0.3);
+      transition: transform 0.1s ease;
+    }
+    .btn-seca-mid:active { transform: scale(0.98); }
+
+    .seca-hero {
+      background: linear-gradient(145deg, #9A3412 0%, #EA580C 55%, #F59E0B 100%);
+      color: #FFFFFF;
+      border-radius: 22px;
+      padding: 18px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 24px rgba(154, 52, 18, 0.25);
+    }
+    .seca-hero-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .seca-hero-ico {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.22);
+      border: 2px solid rgba(255, 255, 255, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      flex-shrink: 0;
+    }
+    .btn-listen-all {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 2px solid #FEF08A;
+      background: #FFFFFF;
+      color: #9A3412;
+      font-size: 1rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+    }
+    .btn-listen-all.speaking {
+      background: #DC2626;
+      border-color: #FCA5A5;
+      color: #FFFFFF;
+    }
+    .seca-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 14px;
+      border: 2px solid #FED7AA;
+      border-left: 7px solid #EA580C;
+      box-shadow: 0 6px 18px rgba(10, 37, 64, 0.08);
+    }
+    .seca-card.seca-agua { border-color: #BAE6FD; border-left-color: #0284C7; }
+    .seca-card.seca-nutri { border-color: #BBF7D0; border-left-color: #16A34A; }
+    .seca-card.seca-compra { border-color: #FDE68A; border-left-color: #CA8A04; }
+    .seca-card.seca-prod { border-color: #A7F3D0; border-left-color: #059669; }
+    .seca-card.seca-estoque { border-color: #DDD6FE; border-left-color: #7C3AED; }
+
+    .seca-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .seca-card-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .seca-icon-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: #FFF7ED;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      flex-shrink: 0;
+    }
+    .seca-agua .seca-icon-badge { background: #E0F2FE; }
+    .seca-nutri .seca-icon-badge { background: #DCFCE7; }
+    .seca-compra .seca-icon-badge { background: #FEF9C3; }
+    .seca-prod .seca-icon-badge { background: #D1FAE5; }
+    .seca-estoque .seca-icon-badge { background: #EDE9FE; }
+
+    .seca-card-title {
+      font-size: 1.12rem;
+      font-weight: 900;
+      color: var(--blue-dark);
+      line-height: 1.2;
+    }
+    .seca-card-sub {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--gray-mid);
+      margin-top: 2px;
+    }
+    .btn-listen-seca {
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1.5px solid #93C5FD;
+      background: var(--blue-soft);
+      color: var(--blue-dark);
+      font-size: 0.84rem;
+      font-weight: 900;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .btn-listen-seca.speaking {
+      background: #DC2626;
+      border-color: #DC2626;
+      color: #FFFFFF;
+    }
+    .seca-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .seca-bullets li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 14px;
+      padding: 11px 12px;
+      font-size: 1rem;
+      line-height: 1.4;
+      color: var(--black);
+      font-weight: 600;
+    }
+    .seca-bullets li .sb-ico {
+      font-size: 1.35rem;
+      line-height: 1.1;
+      flex-shrink: 0;
+    }
+    .seca-bullets li strong {
+      color: var(--blue-dark);
+      font-weight: 900;
+    }
+
+    body.dark-mode .seca-card {
+      background: linear-gradient(150deg, #0B0F17 0%, #131A26 100%);
+      border-color: #243044;
+      color: #F1F5F9;
+    }
+    body.dark-mode .seca-card-title { color: #F8FAFC; }
+    body.dark-mode .seca-card-sub { color: #CBD5E1; }
+    body.dark-mode .seca-icon-badge { background: #17253B !important; }
+    body.dark-mode .seca-bullets li {
+      background: #0D131F;
+      border-color: #243044;
+      color: #F1F5F9;
+    }
+    body.dark-mode .seca-bullets li strong { color: #93C5FD; }
+    body.dark-mode .btn-listen-seca:not(.speaking) {
+      background: #111D30;
+      border-color: #2B4C7E;
+      color: #93C5FD;
+    }
+
     /* ESTILO DE IMPRESSÃO / PDF NATIVO 100% OFFLINE */
     @media print {
       body {
@@ -4104,6 +4316,11 @@
           <div class="square-tile-title">Caixa da Fazenda</div>
         </button>
 
+        <button type="button" class="square-tile tile-gold-grad full-row" onclick="goTab('tab-aumentar-prod')" style="justify-content:center;">
+          <div class="square-tile-icon" style="font-size:1.85rem;">📈</div>
+          <div class="square-tile-title">Saiba como aumentar a sua produção</div>
+        </button>
+
         <button type="button" class="square-tile" onclick="goTab('tab-dicas')">
           <div class="square-tile-icon" style="font-size:1.95rem;">💡</div>
           <div class="square-tile-title">Dicas de Manejo</div>
@@ -4274,7 +4491,7 @@
 
             <div class="form-group">
               <label for="p-clima">Como está o tempo na região?</label>
-              <select id="p-clima" onchange="saveAll()">
+              <select id="p-clima" onchange="saveAll(); updateSecaButton();">
                 <option value="Tempo de Seca">Tempo de Seca</option>
                 <option value="Tempo de Chuva (Pasto Verde)">Tempo de Chuva (Pasto Verde)</option>
                 <option value="Mudança de Estação">Mudança de Estação</option>
@@ -4308,8 +4525,9 @@
             </div>
           </div>
 
-          <div class="wizard-nav-row">
+          <div class="wizard-nav-row has-seca" id="wiz3-nav-row">
             <button type="button" class="back-home-btn" style="margin:0; justify-content:center;" onclick="goProdutorStep(2)">← Voltar</button>
+            <button type="button" id="btn-dicas-tempo-seco" class="btn-seca-mid" onclick="goTab('tab-dicas-seca')">☀️ Dicas para o Tempo Seco</button>
             <button type="button" class="btn-cta-yellow" onclick="goTab('tab-calc')">Ir para Calculadora 🧮 →</button>
           </div>
         </div>
@@ -6351,6 +6569,235 @@
       </div>
     </section>
 
+    <!-- ABA: DICAS PARA O TEMPO SECO (LAYOUT AMIGÁVEL E COM ÁUDIO PARA FÁCIL LEITURA) -->
+    <section id="tab-dicas-seca" class="tab-section">
+      <button type="button" class="back-home-btn no-print" onclick="goTab('tab-produtor'); goProdutorStep(3);">← Voltar para Entrega</button>
+
+      <div class="seca-hero">
+        <div class="seca-hero-top">
+          <div class="seca-hero-ico" aria-hidden="true">☀️</div>
+          <div>
+            <h2 style="font-size:1.35rem; font-weight:900; line-height:1.15;">Dicas para o Tempo Seco</h2>
+            <p style="font-size:0.9rem; color:#FEF3C7; margin-top:4px; font-weight:700;">
+              Guia simples e direto para não perder leite na seca. Toque em <strong>🔊 Ouvir</strong> se preferir escutar!
+            </p>
+          </div>
+        </div>
+        <button type="button" id="btn-listen-all-seca" class="btn-listen-all no-print" onclick="speakAllSecaTips(this)">
+          🔊 Ouvir Todas as Dicas
+        </button>
+      </div>
+
+      <!-- CARD 1: ÁGUA E HIDRATAÇÃO -->
+      <div class="seca-card seca-agua" data-seca-audio="1">
+        <div class="seca-card-top">
+          <div class="seca-card-title-wrap">
+            <div class="seca-icon-badge" aria-hidden="true">💧</div>
+            <div>
+              <div class="seca-card-title">1. Água e Hidratação</div>
+              <div class="seca-card-sub">Sem água, o leite seca na hora</div>
+            </div>
+          </div>
+          <button type="button" class="btn-listen-seca no-print" onclick="speakSecaCard(this)">🔊 Ouvir</button>
+        </div>
+        <ul class="seca-bullets">
+          <li><span class="sb-ico">🪣</span><div><strong>Muita água todo dia:</strong> cada vaca dando leite precisa beber de <strong>60 a 100 litros</strong> de água limpa por dia.</div></li>
+          <li><span class="sb-ico">🌳</span><div><strong>Água na sombra e perto do cocho:</strong> no sol quente a água esquenta e o gado bebe menos.</div></li>
+          <li><span class="sb-ico">🧼</span><div><strong>Bebedouro sempre limpo:</strong> lave o cocho de água toda semana. Água suja faz o animal comer menos e dá doença.</div></li>
+          <li><span class="sb-ico">🌅</span><div><strong>Ordenha no fresco:</strong> tire o leite bem cedo e no fim da tarde para diminuir o calor no animal.</div></li>
+        </ul>
+      </div>
+
+      <!-- CARD 2: GESTÃO DA NUTRIÇÃO -->
+      <div class="seca-card seca-nutri" data-seca-audio="2">
+        <div class="seca-card-top">
+          <div class="seca-card-title-wrap">
+            <div class="seca-icon-badge" aria-hidden="true">🐄</div>
+            <div>
+              <div class="seca-card-title">2. Como Dar a Comida</div>
+              <div class="seca-card-sub">Gestão simples da nutrição</div>
+            </div>
+          </div>
+          <button type="button" class="btn-listen-seca no-print" onclick="speakSecaCard(this)">🔊 Ouvir</button>
+        </div>
+        <ul class="seca-bullets">
+          <li><span class="sb-ico">🥛</span><div><strong>Separe quem dá mais leite:</strong> dê mais ração só para as vacas que enchem mais o balde. Assim você economiza dinheiro.</div></li>
+          <li><span class="sb-ico">⏱️</span><div><strong>Comida logo após a ordenha:</strong> bote comida no cocho assim que acabar de tirar o leite. A vaca fica em pé e evita mastite.</div></li>
+          <li><span class="sb-ico">⚖️</span><div><strong>Medida certa de ração:</strong> use cerca de <strong>1 kg de ração</strong> para cada <strong>2,5 a 3 litros de leite</strong> produzidos.</div></li>
+          <li><span class="sb-ico">🍽️</span><div><strong>Divida em 2 vezes ao dia:</strong> dar a comida de manhã e à tarde evita sobras e faz a vaca aproveitar melhor.</div></li>
+        </ul>
+      </div>
+
+      <!-- CARD 3: O QUE COMPRAR -->
+      <div class="seca-card seca-compra" data-seca-audio="3">
+        <div class="seca-card-top">
+          <div class="seca-card-title-wrap">
+            <div class="seca-icon-badge" aria-hidden="true">🛒</div>
+            <div>
+              <div class="seca-card-title">3. O que Comprar</div>
+              <div class="seca-card-sub">Gaste só no que dá retorno</div>
+            </div>
+          </div>
+          <button type="button" class="btn-listen-seca no-print" onclick="speakSecaCard(this)">🔊 Ouvir</button>
+        </div>
+        <ul class="seca-bullets">
+          <li><span class="sb-ico">🧂</span><div><strong>Sal mineral para leite:</strong> nunca dê só sal branco de cozinha. Compre <strong>sal mineral próprio para vaca de leite</strong> e deixe no cocho coberto.</div></li>
+          <li><span class="sb-ico">🌽</span><div><strong>Energia e proteína:</strong> milho moído com farelo de soja, caroço de algodão ou torta de babaçu ajudam a segurar o leite na seca.</div></li>
+          <li><span class="sb-ico">🤝</span><div><strong>Compre junto com vizinhos:</strong> juntar 3 ou 4 produtores para comprar sacos de ração ou farelo barateia o frete e o preço.</div></li>
+          <li><span class="sb-ico">⚠️</span><div><strong>Cuidado com ureia:</strong> só use ureia pecuária com orientação técnica e adaptação aos poucos, para não intoxicar o gado.</div></li>
+        </ul>
+      </div>
+
+      <!-- CARD 4: O QUE PRODUZIR NA FAZENDA -->
+      <div class="seca-card seca-prod" data-seca-audio="4">
+        <div class="seca-card-top">
+          <div class="seca-card-title-wrap">
+            <div class="seca-icon-badge" aria-hidden="true">🌱</div>
+            <div>
+              <div class="seca-card-title">4. O que Produzir</div>
+              <div class="seca-card-sub">Comida barata feita no seu terreno</div>
+            </div>
+          </div>
+          <button type="button" class="btn-listen-seca no-print" onclick="speakSecaCard(this)">🔊 Ouvir</button>
+        </div>
+        <ul class="seca-bullets">
+          <li><span class="sb-ico">🌵</span><div><strong>Palma forrageira:</strong> aguenta muito bem a seca, dá bastante comida e ainda tem <strong>muita água</strong> dentro para o gado.</div></li>
+          <li><span class="sb-ico">🌿</span><div><strong>Capim BRS Capiaçu:</strong> produz muito volume por tarefa. Corte ainda verde e passe na forrageira para render mais.</div></li>
+          <li><span class="sb-ico">🌾</span><div><strong>Milho ou sorgo:</strong> o sorgo aguenta melhor falta de chuva que o milho e faz uma silagem excelente para o gado de leite.</div></li>
+          <li><span class="sb-ico">🎋</span><div><strong>Cana-de-açúcar e mandioca:</strong> a cana picada e a rama da mandioca (murchada ao sol antes de dar) ajudam a baratear o trato.</div></li>
+        </ul>
+      </div>
+
+      <!-- CARD 5: COMO ESTOCAR -->
+      <div class="seca-card seca-estoque" data-seca-audio="5">
+        <div class="seca-card-top">
+          <div class="seca-card-title-wrap">
+            <div class="seca-icon-badge" aria-hidden="true">📦</div>
+            <div>
+              <div class="seca-card-title">5. Como Estocar</div>
+              <div class="seca-card-sub">Guardar comida para não faltar</div>
+            </div>
+          </div>
+          <button type="button" class="btn-listen-seca no-print" onclick="speakSecaCard(this)">🔊 Ouvir</button>
+        </div>
+        <ul class="seca-bullets">
+          <li><span class="sb-ico">🚜</span><div><strong>Silagem bem socada:</strong> pique o capim, milho ou sorgo, soque muito bem para <strong>tirar todo o ar</strong> e feche bem com lona.</div></li>
+          <li><span class="sb-ico">☀️</span><div><strong>Feno (capim seco):</strong> corte o capim verde, deixe secar bem no sol virando para não mofar, e guarde em local seco e coberto.</div></li>
+          <li><span class="sb-ico">🪵</span><div><strong>Sacos fora do chão:</strong> guarde ração e sal mineral em cima de tábuas ou estrado de madeira, longe de chuva, sol e ratos.</div></li>
+          <li><span class="sb-ico">🌧️</span><div><strong>Planeje nas chuvas:</strong> aproveite quando o pasto sobra nas águas para plantar e guardar comida. Quem estoca não passa aperto na seca!</div></li>
+        </ul>
+      </div>
+
+      <div class="wizard-nav-row no-print" style="margin-bottom:14px;">
+        <button type="button" class="back-home-btn" style="margin:0; justify-content:center;" onclick="goTab('tab-produtor'); goProdutorStep(3);">← Voltar à Entrega</button>
+        <button type="button" class="btn-cta-yellow" onclick="goTab('tab-calc')">Ir para Calculadora 🧮 →</button>
+      </div>
+    </section>
+
+    <!-- ABA: SAIBA COMO AUMENTAR A SUA PRODUÇÃO (MASTITE, 2 ORDENHAS, ÁGUA E VETERINÁRIO — 100% OFFLINE) -->
+    <section id="tab-aumentar-prod" class="tab-section">
+      <button type="button" class="back-home-btn no-print" onclick="goTab('tab-area-produtor')">← Voltar à Área do Produtor</button>
+
+      <div class="seca-hero" style="background: linear-gradient(145deg, #B45309 0%, #D97706 50%, #F59E0B 100%);">
+        <div class="seca-hero-top">
+          <div class="seca-hero-ico" aria-hidden="true">📈</div>
+          <div>
+            <h2 style="font-size:1.32rem; font-weight:900; line-height:1.15;">Como Aumentar sua Produção</h2>
+            <p style="font-size:0.9rem; color:#FEF3C7; margin-top:4px; font-weight:700;">
+              Guia visual sobre <strong>mastite</strong>, <strong>duas ordenhas</strong> e <strong>água de qualidade</strong>. Toque em <strong>🔊 Ouvir</strong> se preferir escutar!
+            </p>
+          </div>
+        </div>
+        <button type="button" id="btn-listen-all-aumentar" class="btn-listen-all no-print" onclick="speakAllAumentarTips(this)">
+          🔊 Ouvir Todas as Dicas
+        </button>
+      </div>
+
+      <!-- CARD 1: MASTITE -->
+      <div class="seca-card" style="border-color:#FECACA; border-left-color:#DC2626;">
+        <div class="seca-card-top">
+          <div class="seca-card-title-wrap">
+            <div class="seca-icon-badge" style="background:#FEE2E2;" aria-hidden="true">🩺</div>
+            <div>
+              <div class="seca-card-title">1. Mastite: Proteja o Úbere</div>
+              <div class="seca-card-sub">A mastite derruba o leite e faz perder tetos</div>
+            </div>
+          </div>
+          <button type="button" class="btn-listen-seca no-print" onclick="speakSecaCard(this)">🔊 Ouvir</button>
+        </div>
+        <ul class="seca-bullets">
+          <li><span class="sb-ico">🥛</span><div><strong>Teste da Caneca todo dia:</strong> antes de ordenhar, tire os 3 primeiros jatos na caneca de fundo escuro. Se sair caroço, grumo ou leite aguado, é sinal clínico de mastite.</div></li>
+          <li><span class="sb-ico">🧪</span><div><strong>Teste da Plaquinha (CMT):</strong> faça uma vez por mês para descobrir a <strong>mastite escondida</strong> (subclínica), que diminui o leite mesmo sem aparecer caroço.</div></li>
+          <li><span class="sb-ico">🚫</span><div><strong>Nunca use receitas caseiras:</strong> jamais passe urina, esterco ou misturas caseiras nos tetos — isso piora a infecção e contamina o leite.</div></li>
+          <li><span class="sb-ico">⏱️</span><div><strong>Respeite a carência:</strong> se usar remédio ou antibiótico, descarte o leite pelos dias indicados na bula para não contaminar o tanque.</div></li>
+        </ul>
+      </div>
+
+      <!-- CARD 2: AS DUAS ORDENHAS (ANTES, DURANTE E DEPOIS) -->
+      <div class="seca-card seca-nutri">
+        <div class="seca-card-top">
+          <div class="seca-card-title-wrap">
+            <div class="seca-icon-badge" aria-hidden="true">🌅</div>
+            <div>
+              <div class="seca-card-title">2. As Duas Ordenhas</div>
+              <div class="seca-card-sub">Cuidados antes, durante e depois</div>
+            </div>
+          </div>
+          <button type="button" class="btn-listen-seca no-print" onclick="speakSecaCard(this)">🔊 Ouvir</button>
+        </div>
+        <ul class="seca-bullets">
+          <li><span class="sb-ico">🕒</span><div><strong>Horários certos (2 ordenhas):</strong> ordenhe sempre nos mesmos horários (cedo e no fim da tarde). Duas ordenhas bem feitas aumentam a produção de leite no dia.</div></li>
+          <li><span class="sb-ico">🧼</span><div><strong>ANTES da ordenha:</strong> lave as mãos, faça o teste da caneca, passe o produto de limpeza nos tetos (pré-dipping) e seque cada teto com papel toalha limpo.</div></li>
+          <li><span class="sb-ico">🐄</span><div><strong>DURANTE a ordenha:</strong> trabalhe com calma e sem barulho. Ordenhe primeiro as vacas sadias e deixe por último as vacas com mastite ou em tratamento.</div></li>
+          <li><span class="sb-ico">🌾</span><div><strong>DEPOIS da ordenha:</strong> passe o selante nos tetos (pós-dipping) e <strong>coloque comida no cocho na hora</strong> para a vaca ficar em pé por 30 minutos até o canal do teto fechar.</div></li>
+        </ul>
+      </div>
+
+      <!-- CARD 3: QUALIDADE DA ÁGUA PARA O REBANHO -->
+      <div class="seca-card seca-agua">
+        <div class="seca-card-top">
+          <div class="seca-card-title-wrap">
+            <div class="seca-icon-badge" aria-hidden="true">💧</div>
+            <div>
+              <div class="seca-card-title">3. Água de Qualidade</div>
+              <div class="seca-card-sub">Mais de 85% do leite é água</div>
+            </div>
+          </div>
+          <button type="button" class="btn-listen-seca no-print" onclick="speakSecaCard(this)">🔊 Ouvir</button>
+        </div>
+        <ul class="seca-bullets">
+          <li><span class="sb-ico">🪣</span><div><strong>Água limpa à vontade:</strong> cada vaca dando leite bebe de <strong>60 a 100 litros por dia</strong>. Se faltar água, a produção cai imediatamente.</div></li>
+          <li><span class="sb-ico">🧹</span><div><strong>Lave o bebedouro toda semana:</strong> esfregue o fundo e as paredes do cocho de água para tirar lodo, resto de ração e sujeira.</div></li>
+          <li><span class="sb-ico">🌳</span><div><strong>Água fresca na sombra:</strong> coloque o bebedouro na sombra e perto do cocho de comida. Água morna no sol faz o gado beber menos.</div></li>
+          <li><span class="sb-ico">🚫</span><div><strong>Evite água barrenta ou parada:</strong> água suja de açude com fezes traz doenças e reduz o apetite do rebanho. Se o gado não bebe bem, ele não dá leite.</div></li>
+        </ul>
+      </div>
+
+      <!-- CARD 4: CONTATO DIRETO COM VETERINÁRIO -->
+      <div class="seca-card" style="border-color:#93C5FD; border-left-color:#1E88E5;">
+        <div class="seca-card-top" style="margin-bottom:8px;">
+          <div class="seca-card-title-wrap">
+            <div class="seca-icon-badge" style="background:#EFF6FF;" aria-hidden="true">🏥</div>
+            <div>
+              <div class="seca-card-title">4. Precisa de um Veterinário?</div>
+              <div class="seca-card-sub">Atendimento rápido para mastite e manejo</div>
+            </div>
+          </div>
+        </div>
+        <p style="font-size:0.95rem; color:var(--gray-dark); margin-bottom:12px; font-weight:600;">
+          Se alguma vaca apresentar caroços no leite, teto inchado, queda forte de produção ou se quiser orientar o tratamento correto, chame um veterinário da sua região agora mesmo:
+        </p>
+        <button type="button" class="btn btn-whatsapp no-print" onclick="goTab('tab-hosp-vet')">
+          🩺 Chamar Veterinário (Hospital Veterinário) →
+        </button>
+      </div>
+
+      <div class="wizard-nav-row no-print" style="margin-bottom:14px;">
+        <button type="button" class="back-home-btn" style="margin:0; justify-content:center;" onclick="goTab('tab-area-produtor')">← Voltar</button>
+        <button type="button" class="btn-cta-yellow" onclick="goTab('tab-calc')">Ir para Calculadora 🧮 →</button>
+      </div>
+    </section>
+
   </main>
 
   <!-- MODAL DE PERSONALIZAÇÃO DOS 4 ATALHOS DA TELA INICIAL -->
@@ -6543,6 +6990,7 @@
     function goTab(tabId, fromPopState) {
       if (!document.getElementById(tabId)) tabId = 'tab-home';
       closeMobileMenu();
+      if (typeof stopSecaSpeech === 'function') stopSecaSpeech();
 
       if (!fromPopState && tabId !== currentTabId) {
         tabHistoryStack.push(tabId);
@@ -7792,6 +8240,7 @@
       updateCPF();
       calcAll();
       toggleOptIn(true);
+      if (typeof updateSecaButton === 'function') updateSecaButton();
     }
 
     /* INÍCIO FUNÇÕES DEMO (PODEM SER REMOVIDAS APÓS O PITCH) */
@@ -10661,7 +11110,83 @@
           pill.classList.toggle('done', n < step);
         }
       });
+      if (step === 3 && typeof updateSecaButton === 'function') updateSecaButton();
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // === BOTÃO CONDICIONAL "DICAS PARA O TEMPO SECO" + LEITURA EM ÁUDIO (ACESSIBILIDADE) ===
+    function updateSecaButton() {
+      const climaEl = document.getElementById('p-clima');
+      const btn = document.getElementById('btn-dicas-tempo-seco');
+      const row = document.getElementById('wiz3-nav-row');
+      if (!climaEl || !btn || !row) return;
+      const isSeca = climaEl.value === 'Tempo de Seca';
+      btn.style.display = isSeca ? 'inline-flex' : 'none';
+      row.classList.toggle('has-seca', isSeca);
+    }
+
+    let activeSpeakBtn = null;
+
+    function stopSecaSpeech() {
+      if ('speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+      if (activeSpeakBtn) {
+        activeSpeakBtn.classList.remove('speaking');
+        activeSpeakBtn.textContent = (activeSpeakBtn.id === 'btn-listen-all-seca' || activeSpeakBtn.id === 'btn-listen-all-aumentar') ? '🔊 Ouvir Todas as Dicas' : '🔊 Ouvir';
+        activeSpeakBtn = null;
+      }
+    }
+
+    function speakTextWithBtn(btn, text) {
+      if (!('speechSynthesis' in window)) {
+        showToast('Seu navegador não suporta leitura em áudio.');
+        return;
+      }
+      const wasSame = (activeSpeakBtn === btn);
+      stopSecaSpeech();
+      if (wasSame) return;
+
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = (typeof currentLang !== 'undefined' && currentLang === 'en') ? 'en-US'
+        : (typeof currentLang !== 'undefined' && currentLang === 'es') ? 'es-ES'
+        : (typeof currentLang !== 'undefined' && currentLang === 'zh') ? 'zh-CN'
+        : 'pt-BR';
+      utter.rate = 0.92;
+      utter.pitch = 1.0;
+
+      activeSpeakBtn = btn;
+      btn.classList.add('speaking');
+      btn.textContent = (btn.id === 'btn-listen-all-seca' || btn.id === 'btn-listen-all-aumentar') ? '⏹️ Parar Áudio' : '⏹️ Parar';
+
+      utter.onend = () => stopSecaSpeech();
+      utter.onerror = () => stopSecaSpeech();
+      window.speechSynthesis.speak(utter);
+    }
+
+    function extractCardPlainText(card) {
+      const title = card.querySelector('.seca-card-title') ? card.querySelector('.seca-card-title').textContent.trim() : '';
+      const sub = card.querySelector('.seca-card-sub') ? card.querySelector('.seca-card-sub').textContent.trim() : '';
+      const items = Array.from(card.querySelectorAll('.seca-bullets li > div')).map(d => d.textContent.trim());
+      return `${title}. ${sub}. ${items.join('. ')}`;
+    }
+
+    function speakSecaCard(btn) {
+      const card = btn.closest('.seca-card');
+      if (!card) return;
+      speakTextWithBtn(btn, extractCardPlainText(card));
+    }
+
+    function speakAllSecaTips(btn) {
+      const cards = Array.from(document.querySelectorAll('#tab-dicas-seca .seca-card'));
+      const fullText = cards.map(c => extractCardPlainText(c)).join(' ... ');
+      speakTextWithBtn(btn, fullText);
+    }
+
+    function speakAllAumentarTips(btn) {
+      const cards = Array.from(document.querySelectorAll('#tab-aumentar-prod .seca-card'));
+      const fullText = cards.map(c => extractCardPlainText(c)).join(' ... ');
+      speakTextWithBtn(btn, fullText);
     }
 
     function updateFriendlyDashboard() {
