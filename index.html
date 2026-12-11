@@ -539,6 +539,112 @@
     .kpi-val { font-size: 1.25rem; font-weight: 900; color: var(--blue-dark); margin-top: 2px; }
     .kpi-sub { font-size: 0.78rem; color: var(--gray-dark); margin-top: 2px; }
 
+    /* SEMÁFOROS DE ALIMENTAÇÃO E ÁGUA + COMPOSIÇÃO NUTRICIONAL */
+    .semaforo-sub-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 560px) {
+      .semaforo-sub-grid { grid-template-columns: 1fr; }
+    }
+    .semaforo-mini {
+      border-radius: var(--radius);
+      padding: 14px 12px;
+      text-align: center;
+      border: 2.5px solid transparent;
+    }
+    .semaforo-mini .semaforo-lights {
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .semaforo-mini .light {
+      width: 17px;
+      height: 17px;
+    }
+    .semaforo-mini-val {
+      font-size: 1.55rem;
+      font-weight: 900;
+      line-height: 1.15;
+      margin: 3px 0;
+    }
+    .semaforo-mini-msg {
+      font-size: 0.82rem;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+    .comp-bar-track {
+      display: flex;
+      height: 12px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: rgba(0, 0, 0, 0.12);
+      margin: 8px 0 4px;
+    }
+    .comp-bar-alim {
+      background: #16A34A;
+      height: 100%;
+      transition: width 0.3s;
+    }
+    .comp-bar-outros {
+      background: #64748B;
+      height: 100%;
+      transition: width 0.3s;
+    }
+    .diag-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .diag-item {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-left: 4px solid var(--blue-light);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.86rem;
+      color: var(--gray-dark);
+      line-height: 1.4;
+    }
+    .diag-item.diag-red { border-left-color: var(--red); background: #FFF5F5; }
+    .diag-item.diag-yellow { border-left-color: var(--yellow); background: #FFFDF0; }
+    .diag-item.diag-green { border-left-color: var(--green); background: #F0FDF4; }
+    .nutri-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 10px 0 12px;
+    }
+    @media (max-width: 520px) {
+      .nutri-grid { grid-template-columns: 1fr; }
+    }
+    .nutri-pill {
+      background: var(--blue-soft);
+      border: 1px solid #BFDBFE;
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+    }
+    .nutri-pill-pct {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--blue-dark);
+    }
+    .nutri-pill-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--blue-mid);
+      margin: 2px 0;
+    }
+    .nutri-pill-desc {
+      font-size: 0.76rem;
+      color: var(--gray-dark);
+      line-height: 1.3;
+    }
+
     /* COMPARATIVO */
     .bench-bar-wrap {
       background: #E5E7EB;
@@ -2933,6 +3039,14 @@
     body.dark-mode .semaforo-verde { background: #072213; border-color: #16A34A; color: #DCFCE7; }
     body.dark-mode .semaforo-amarelo { background: #261C06; border-color: #CA8A04; color: #FEF9C3; }
     body.dark-mode .semaforo-vermelho { background: #2A0B0B; border-color: #DC2626; color: #FEE2E2; }
+    body.dark-mode .diag-item { background: #0D131F; border-color: #243044; color: #E2E8F0; }
+    body.dark-mode .diag-item.diag-red { background: #220B0B; border-left-color: #EF4444; }
+    body.dark-mode .diag-item.diag-yellow { background: #221A07; border-left-color: #F59E0B; }
+    body.dark-mode .diag-item.diag-green { background: #082013; border-left-color: #22C55E; }
+    body.dark-mode .nutri-pill { background: #0D131F; border-color: #243044; }
+    body.dark-mode .nutri-pill-pct { color: #60A5FA; }
+    body.dark-mode .nutri-pill-title { color: #BAE6FD; }
+    body.dark-mode .nutri-pill-desc { color: #CBD5E1; }
     body.dark-mode .notif-card.notif-urgente { background: linear-gradient(150deg, #1C0A0A 0%, #261010 100%); border-color: #7F1D1D; border-left-color: #EF4444; }
     body.dark-mode .notif-card.notif-prazo { background: linear-gradient(150deg, #1C1606 0%, #241C09 100%); border-color: #854D0E; border-left-color: #F59E0B; }
     body.dark-mode .notif-card.notif-dica { background: linear-gradient(150deg, #091322 0%, #0F1E36 100%); border-color: #1E3A8A; border-left-color: #38BDF8; }
@@ -3880,7 +3994,7 @@
         <!-- 2 BOTÕES FIXOS LADO A LADO (NÃO PODEM SER ALTERADOS) -->
         <button type="button" class="square-tile tile-blue-grad" onclick="goTab('tab-area-produtor')">
           <div class="square-tile-icon">👨‍🌾</div>
-          <div class="square-tile-title">Área do Produtor</div>
+          <div class="square-tile-title">Produtor de Leite<br /><span style="font-size:0.8rem; font-weight:800; opacity:0.95;">Clique aqui</span></div>
         </button>
 
         <button type="button" class="square-tile tile-buyer-grad" onclick="goTab('tab-parceiros')">
@@ -3925,11 +4039,11 @@
             </div>
           </div>
           <div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap; width:100%;">
-            <button type="button" class="btn-talk-app" style="flex:1; justify-content:center;" onclick="goTab('tab-duvidas')">
-              🎤 Falar com o App
+            <button type="button" class="btn-talk-app" style="flex:1 1 140px; justify-content:center;" onclick="goTab('tab-produtor'); goProdutorStep(1);">
+              👨‍🌾 Comece por aqui!
             </button>
-            <button type="button" class="btn-talk-app" style="flex:1; justify-content:center;" onclick="goTab('tab-produtor'); goProdutorStep(1);">
-              👨‍🌾 Preencha seu Perfil
+            <button type="button" class="btn-talk-app" style="flex:1 1 140px; justify-content:center;" onclick="goTab('tab-duvidas')">
+              🎤 Tire suas dúvidas aqui
             </button>
           </div>
         </div>
@@ -4278,16 +4392,32 @@
           </div>
         </div>
 
-        <div class="form-group">
-          <label for="c-outros">Outros gastos por mês: remédios, energia, ajudante (R$)</label>
-          <div class="input-row">
-            <input type="number" id="c-outros" inputmode="decimal" value="0" placeholder="Ex.: 2600" oninput="calcAll()" />
-            <button type="button" class="btn-voice" onclick="startVoice('c-outros', true)">🎤</button>
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="c-outros">Outros gastos por mês: remédios, energia, ajudante (R$)</label>
+            <div class="input-row">
+              <input type="number" id="c-outros" inputmode="decimal" value="0" placeholder="Ex.: 2600" oninput="calcAll()" />
+              <button type="button" class="btn-voice" onclick="startVoice('c-outros', true)">🎤</button>
+            </div>
+            <div class="quick-btns">
+              <button type="button" class="qbtn" onclick="stepVal('c-outros', -200)">-200</button>
+              <button type="button" class="qbtn" onclick="stepVal('c-outros', 200)">+200</button>
+              <button type="button" class="qbtn" onclick="openNumpad('c-outros', 'Outros gastos/mês')">🔢</button>
+            </div>
           </div>
-          <div class="quick-btns">
-            <button type="button" class="qbtn" onclick="stepVal('c-outros', -200)">-200</button>
-            <button type="button" class="qbtn" onclick="stepVal('c-outros', 200)">+200</button>
-            <button type="button" class="qbtn" onclick="openNumpad('c-outros', 'Outros gastos/mês')">🔢</button>
+
+          <div class="form-group">
+            <label for="c-agua">💧 Água ofertada por animal lactante/dia (litros)</label>
+            <div class="input-row">
+              <input type="number" id="c-agua" inputmode="decimal" value="0" placeholder="Ex.: 75" oninput="calcAll()" />
+              <button type="button" class="btn-voice" onclick="startVoice('c-agua', true)">🎤</button>
+            </div>
+            <div class="quick-btns">
+              <button type="button" class="qbtn" onclick="stepVal('c-agua', -10)">-10 L</button>
+              <button type="button" class="qbtn" onclick="stepVal('c-agua', 10)">+10 L</button>
+              <button type="button" class="qbtn" onclick="stepVal('c-agua', 25)">+25 L</button>
+              <button type="button" class="qbtn" onclick="openNumpad('c-agua', 'Água por animal/dia (L)')">🔢</button>
+            </div>
           </div>
         </div>
       </div>
@@ -4302,6 +4432,37 @@
         <div style="font-weight: 800; font-size: 0.9rem; text-transform: uppercase;">Quanto custa produzir 1 litro de leite</div>
         <div id="out-custo-litro" class="big-value">R$ 0,00</div>
         <div id="out-semaforo-msg" style="font-weight: 800; font-size: 0.95rem;">Saudável (custo abaixo de 65% do valor de venda)</div>
+      </div>
+
+      <!-- SEMÁFORO DE GASTO COM ALIMENTAÇÃO + NÍVEL DE ÁGUA POR ANIMAL LACTANTE -->
+      <div class="semaforo-sub-grid">
+        <div id="semaforo-alim-box" class="semaforo-mini semaforo-verde">
+          <div class="semaforo-lights">
+            <span id="la-verde" class="light light-g on"></span>
+            <span id="la-amarelo" class="light light-y"></span>
+            <span id="la-vermelho" class="light light-r"></span>
+          </div>
+          <div style="font-weight:800; font-size:0.78rem; text-transform:uppercase;">🌾 Gasto com Alimentação</div>
+          <div id="out-alim-pct" class="semaforo-mini-val">0% da venda</div>
+          <div id="out-alim-msg" class="semaforo-mini-msg">⚪ Preencha a produção e o gasto com alimentação acima</div>
+          <div class="comp-bar-track" aria-hidden="true">
+            <div id="comp-bar-alim" class="comp-bar-alim" style="width:0%;"></div>
+            <div id="comp-bar-outros" class="comp-bar-outros" style="width:0%;"></div>
+          </div>
+          <div id="out-alim-comp" style="font-size:0.74rem; font-weight:700; opacity:0.9;">Composição dos custos: 0% Alimentação • 0% Outros</div>
+        </div>
+
+        <div id="semaforo-agua-box" class="semaforo-mini semaforo-verde">
+          <div class="semaforo-lights">
+            <span id="lw-verde" class="light light-g on"></span>
+            <span id="lw-amarelo" class="light light-y"></span>
+            <span id="lw-vermelho" class="light light-r"></span>
+          </div>
+          <div style="font-weight:800; font-size:0.78rem; text-transform:uppercase;">💧 Água por Animal Lactante</div>
+          <div id="out-agua-val" class="semaforo-mini-val">0 L/dia</div>
+          <div id="out-agua-msg" class="semaforo-mini-msg">⚪ Informe os litros de água por animal lactante acima</div>
+          <div id="out-agua-meta" style="font-size:0.75rem; font-weight:700; margin-top:6px; opacity:0.9;">Meta recomendada: 60 a 100 L/animal/dia</div>
+        </div>
       </div>
 
       <!-- RESULTADOS PRINCIPAIS -->
@@ -4359,6 +4520,65 @@
             <div class="kpi-label">Ganho Extra no Ano</div>
             <div id="out-meta-ano" class="kpi-val" style="color:#166534;">+ R$ 0,00</div>
           </div>
+        </div>
+      </div>
+
+      <!-- RELAÇÃO ENTRE PRODUÇÃO E CUSTO (DIAGNÓSTICO E SUGESTÕES) -->
+      <div class="card">
+        <div class="card-title">⚖️ Relação Produção × Custo (O que Melhorar)</div>
+        <p class="card-sub">Análise automática cruzando produção por matriz, peso dos custos, alimentação e oferta de água:</p>
+
+        <div class="kpi-grid" style="margin-bottom:10px;">
+          <div class="kpi-card">
+            <div class="kpi-label">Alimentação por Litro</div>
+            <div id="out-alim-litro" class="kpi-val">R$ 0,00/L</div>
+            <div id="out-alim-share-sub" class="kpi-sub">0% do custo total</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Eficiência da Fazenda</div>
+            <div id="out-rel-status" class="kpi-val" style="font-size:1.05rem;">Aguardando dados</div>
+            <div id="out-rel-sub" class="kpi-sub">Preencha os campos acima</div>
+          </div>
+        </div>
+
+        <ul id="out-prod-custo-list" class="diag-list">
+          <li class="diag-item">Preencha produção, preço, gastos e água acima para ver sugestões personalizadas.</li>
+        </ul>
+      </div>
+
+      <!-- DICAS DE NUTRIÇÃO, QUALIDADE NUTRICIONAL E COMPOSIÇÃO DA ALIMENTAÇÃO -->
+      <div class="card">
+        <div class="card-title">🌾 Nutrição Animal &amp; Composição da Alimentação</div>
+        <p class="card-sub">Referência prática para montar uma dieta equilibrada, melhorar a qualidade nutricional e manter o gasto com alimentação no verde:</p>
+
+        <div class="nutri-grid">
+          <div class="nutri-pill">
+            <div class="nutri-pill-pct">60% – 70%</div>
+            <div class="nutri-pill-title">🌿 Volumoso (Base)</div>
+            <div class="nutri-pill-desc">Pasto bem manejado, capiaçu, silagem de milho/sorgo ou palma. É a fonte mais barata de fibra e energia.</div>
+          </div>
+          <div class="nutri-pill">
+            <div class="nutri-pill-pct">25% – 35%</div>
+            <div class="nutri-pill-title">🌽 Concentrado</div>
+            <div class="nutri-pill-desc">Milho moído + farelo de soja/algodão (aprox. 1 kg de ração para cada 2,5 a 3 L de leite acima do pasto).</div>
+          </div>
+          <div class="nutri-pill">
+            <div class="nutri-pill-pct">1% – 3% + 💧</div>
+            <div class="nutri-pill-title">🧂 Mineral &amp; Água</div>
+            <div class="nutri-pill-desc">Sal mineral específico para lactação no cocho coberto e água limpa à vontade na sombra.</div>
+          </div>
+        </div>
+
+        <ul class="diag-list" style="margin-top:0;">
+          <li class="diag-item diag-green"><strong>📈 Como aumentar a qualidade nutricional:</strong> colha o capim ou capiaçu ainda verde e tenro (mais proteína e digestibilidade) e misture o volumoso picado com o concentrado no cocho.</li>
+          <li class="diag-item"><strong>🐄 Separe por lote de produção:</strong> matrizes que dão mais leite precisam de mais concentrado; matrizes de baixa produção ou secas ficam no volumoso + sal mineral para não desperdiçar ração.</li>
+          <li class="diag-item"><strong>💧 Água + Sombra = Mais Leite:</strong> cada litro de leite leva cerca de 87% de água. Mantenha bebedouros limpos perto do cocho e dê alimento logo após a ordenha.</li>
+        </ul>
+
+        <div style="margin-top:12px;" class="no-print">
+          <button type="button" class="btn btn-primary" style="padding:11px 12px; font-size:0.88rem;" onclick="goTab('tab-dicas')">
+            💡 Ver Todas as Dicas de Alimentação e Manejo
+          </button>
         </div>
       </div>
       </div> <!-- FIM SUBPAINEL CALCULADORA DO LEITE -->
@@ -6300,8 +6520,38 @@
       if (bd) bd.classList.remove('open');
     }
 
-    function goTab(tabId) {
+    let currentTabId = 'tab-home';
+    let tabHistoryStack = ['tab-home'];
+
+    function closeAnyOpenModal() {
+      const modals = [
+        { id: 'slot-picker-modal', fn: () => typeof closeSlotPicker === 'function' && closeSlotPicker() },
+        { id: 'backup-modal', fn: () => typeof closeBackupModal === 'function' && closeBackupModal() },
+        { id: 'lang-modal', fn: () => typeof closeLangModal === 'function' && closeLangModal() },
+        { id: 'numpad-modal', fn: () => typeof closeNumpad === 'function' && closeNumpad() }
+      ];
+      for (const m of modals) {
+        const el = document.getElementById(m.id);
+        if (el && el.classList.contains('open')) {
+          m.fn();
+          return true;
+        }
+      }
+      return false;
+    }
+
+    function goTab(tabId, fromPopState) {
+      if (!document.getElementById(tabId)) tabId = 'tab-home';
       closeMobileMenu();
+
+      if (!fromPopState && tabId !== currentTabId) {
+        tabHistoryStack.push(tabId);
+        try {
+          history.pushState({ tab: tabId }, '', '#' + tabId);
+        } catch (e) {}
+      }
+      currentTabId = tabId;
+
       document.querySelectorAll('.tab-section').forEach(s => s.classList.remove('active'));
       document.getElementById(tabId).classList.add('active');
       document.body.classList.toggle('instaleite-theme', tabId === 'tab-instaleite');
@@ -6316,8 +6566,79 @@
       if (tabId === 'tab-meu-gado') renderMeuGado();
       if (tabId === 'tab-painel-vet') renderVetCowReview();
       if (tabId === 'tab-painel-premium') { renderMyFarmInPremium(); updateRouteSelection(); }
+      if (typeof currentLang !== 'undefined' && currentLang !== 'pt' && typeof translateFullPage === 'function') {
+        translateFullPage(currentLang);
+      }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
+
+    function goBackInApp() {
+      if (closeAnyOpenModal()) return true;
+      if (tabHistoryStack.length > 1) {
+        tabHistoryStack.pop();
+        const prev = tabHistoryStack[tabHistoryStack.length - 1] || 'tab-home';
+        try {
+          history.back();
+        } catch (e) {
+          goTab(prev, true);
+        }
+        return true;
+      }
+      if (currentTabId !== 'tab-home') {
+        goTab('tab-home', true);
+        return true;
+      }
+      return false;
+    }
+
+    // Interceptar botão Voltar do celular / gesto nativo do navegador
+    try {
+      history.replaceState({ tab: 'tab-home' }, '', '#tab-home');
+    } catch (e) {}
+
+    window.addEventListener('popstate', (e) => {
+      if (closeAnyOpenModal()) {
+        try { history.pushState({ tab: currentTabId }, '', '#' + currentTabId); } catch (err) {}
+        return;
+      }
+      const targetTab = (e.state && e.state.tab) ? e.state.tab : 'tab-home';
+      if (tabHistoryStack.length > 1) {
+        tabHistoryStack.pop();
+      }
+      goTab(targetTab, true);
+    });
+
+    // Gesto de arrastar o dedo para a direita (Swipe Right para voltar)
+    (function initSwipeBackGesture() {
+      let startX = 0, startY = 0, startTime = 0, ignoreSwipe = false;
+      document.addEventListener('touchstart', (e) => {
+        if (!e.touches || e.touches.length !== 1) return;
+        const target = e.target;
+        ignoreSwipe = !!(target && (
+          target.closest('.stories-strip') ||
+          target.closest('.chip-row') ||
+          target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT'
+        ));
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+        startTime = Date.now();
+      }, { passive: true });
+
+      document.addEventListener('touchend', (e) => {
+        if (ignoreSwipe || !e.changedTouches || e.changedTouches.length !== 1) return;
+        const dx = e.changedTouches[0].clientX - startX;
+        const dy = e.changedTouches[0].clientY - startY;
+        const dt = Date.now() - startTime;
+        // Arrasto firme para a direita (> 75px), quase horizontal, em menos de 600ms
+        if (dx > 75 && Math.abs(dy) < 55 && dt < 600) {
+          if (currentTabId !== 'tab-home' || document.querySelector('.picker-modal.open, .numpad-modal.open')) {
+            goBackInApp();
+          }
+        }
+      }, { passive: true });
+    })();
 
     function updateOnlineStatus() {
       const online = navigator.onLine;
@@ -6616,11 +6937,54 @@
       const ganhoExtraMes = (metaExtra * vacas * 30) * Math.max(0, preco * 0.65);
       const ganhoExtraAno = ganhoExtraMes * 12;
 
+      const aguaDia = Math.max(0, parseFloat(document.getElementById('c-agua') ? document.getElementById('c-agua').value : 0) || 0);
+      const pctAlimReceita = (hasData && receitaMes > 0) ? (custoAlim / receitaMes) * 100 : 0;
+      const pctAlimCusto = custoTotalMes > 0 ? (custoAlim / custoTotalMes) * 100 : 0;
+      const pctOutrosCusto = custoTotalMes > 0 ? (custoOutros / custoTotalMes) * 100 : 0;
+      const alimPorLitro = litrosMes > 0 ? custoAlim / litrosMes : 0;
+
+      let alimStatus = 'verde';
+      let alimLabel = hasData
+        ? '🟢 SAUDÁVEL (Alimentação até 45% da venda)'
+        : '⚪ Preencha a produção e o gasto com alimentação';
+      if (hasData && pctAlimReceita > 55) {
+        alimStatus = 'vermelho';
+        alimLabel = '🔴 ALTO (Acima de 55% da venda — revise dieta e volumoso)';
+      } else if (hasData && pctAlimReceita > 45) {
+        alimStatus = 'amarelo';
+        alimLabel = '🟡 ALERTA (45% a 55% da venda — evite desperdício de ração)';
+      }
+
+      // Meta de água por animal lactante (adapta se o rebanho for só caprinos/ovinos ou bovinos/bubalinos)
+      const tiposSel = getSelectedHerdTypes();
+      const onlySmallRuminants = tiposSel.every(t => t.includes('Caprinos') || t.includes('Ovinos'));
+      const aguaMeta = onlySmallRuminants
+        ? Math.max(6, Math.round(4 + mediaVaca * 2.5))
+        : Math.max(60, Math.round(40 + mediaVaca * 3.5));
+
+      let aguaStatus = 'verde';
+      let aguaLabel = '⚪ Informe os litros de água por animal lactante acima';
+      if (aguaDia > 0) {
+        const ratioAgua = aguaDia / aguaMeta;
+        if (ratioAgua < 0.7) {
+          aguaStatus = 'vermelho';
+          aguaLabel = '🔴 INSUFICIENTE — Aumente urgente a água limpa!';
+        } else if (ratioAgua < 0.95) {
+          aguaStatus = 'amarelo';
+          aguaLabel = '🟡 ALERTA — Aumente um pouco a oferta de água na sombra';
+        } else {
+          aguaStatus = 'verde';
+          aguaLabel = '🟢 BOM — Manter estável (água limpa à vontade)';
+        }
+      }
+
       return {
         vacas, litrosDia, litrosMes, litrosAno, preco, custoAlim, custoOutros,
         custoTotalMes, custoLitro, lucroLitro, receitaMes, lucroMes,
         projAnoReceita, projAnoLucro, mediaVaca, lucroVacaMes, pctCusto,
-        status, statusLabel, metaExtra, ganhoExtraMes, ganhoExtraAno
+        status, statusLabel, metaExtra, ganhoExtraMes, ganhoExtraAno,
+        hasData, aguaDia, aguaMeta, aguaStatus, aguaLabel,
+        pctAlimReceita, pctAlimCusto, pctOutrosCusto, alimPorLitro, alimStatus, alimLabel
       };
     }
 
@@ -6656,6 +7020,94 @@
       document.getElementById('meta-extra-lbl').textContent = `+${m.metaExtra} litros/vaca`;
       document.getElementById('out-meta-mes').textContent = `+ ${fmtBRL(m.ganhoExtraMes)}`;
       document.getElementById('out-meta-ano').textContent = `+ ${fmtBRL(m.ganhoExtraAno)}`;
+
+      // Semáforo de Gasto com Alimentação
+      const alimBox = document.getElementById('semaforo-alim-box');
+      if (alimBox) {
+        alimBox.className = `semaforo-mini semaforo-${m.alimStatus}`;
+        document.getElementById('la-verde').classList.toggle('on', m.alimStatus === 'verde');
+        document.getElementById('la-amarelo').classList.toggle('on', m.alimStatus === 'amarelo');
+        document.getElementById('la-vermelho').classList.toggle('on', m.alimStatus === 'vermelho');
+        document.getElementById('out-alim-pct').textContent = `${m.pctAlimReceita.toFixed(0)}% da venda`;
+        document.getElementById('out-alim-msg').textContent = m.alimLabel;
+        document.getElementById('comp-bar-alim').style.width = `${m.pctAlimCusto.toFixed(0)}%`;
+        document.getElementById('comp-bar-outros').style.width = `${m.pctOutrosCusto.toFixed(0)}%`;
+        document.getElementById('out-alim-comp').textContent =
+          `Composição dos gastos: ${m.pctAlimCusto.toFixed(0)}% Alimentação • ${m.pctOutrosCusto.toFixed(0)}% Outros`;
+      }
+
+      // Semáforo do Nível de Água por Animal Lactante
+      const aguaBox = document.getElementById('semaforo-agua-box');
+      if (aguaBox) {
+        aguaBox.className = `semaforo-mini semaforo-${m.aguaStatus}`;
+        document.getElementById('lw-verde').classList.toggle('on', m.aguaStatus === 'verde');
+        document.getElementById('lw-amarelo').classList.toggle('on', m.aguaStatus === 'amarelo');
+        document.getElementById('lw-vermelho').classList.toggle('on', m.aguaStatus === 'vermelho');
+        document.getElementById('out-agua-val').textContent = `${m.aguaDia} L/animal/dia`;
+        document.getElementById('out-agua-msg').textContent = m.aguaLabel;
+        document.getElementById('out-agua-meta').textContent = `Meta recomendada: ~${m.aguaMeta} L/animal/dia`;
+      }
+
+      // Relação Produção x Custo (Diagnóstico & Sugestões)
+      const alimLitroEl = document.getElementById('out-alim-litro');
+      const alimShareSub = document.getElementById('out-alim-share-sub');
+      const relStatusEl = document.getElementById('out-rel-status');
+      const relSubEl = document.getElementById('out-rel-sub');
+      const diagListEl = document.getElementById('out-prod-custo-list');
+
+      if (alimLitroEl) alimLitroEl.textContent = `${fmtBRL(m.alimPorLitro)}/L`;
+      if (alimShareSub) alimShareSub.textContent = `${m.pctAlimCusto.toFixed(0)}% do custo total`;
+
+      if (relStatusEl && relSubEl && diagListEl) {
+        const items = [];
+        if (!m.hasData && m.aguaDia === 0) {
+          relStatusEl.textContent = 'Aguardando dados';
+          relSubEl.textContent = 'Preencha os campos acima';
+          items.push({ cls: '', text: 'Preencha produção, preço de venda, gastos mensais e água por animal para receber o diagnóstico completo.' });
+        } else {
+          if (m.hasData) {
+            if (m.status === 'verde' && m.mediaVaca >= 10) {
+              relStatusEl.textContent = '🟢 Alta Eficiência';
+              relSubEl.textContent = `${m.mediaVaca.toFixed(1)} L/matriz • Custo ${m.pctCusto.toFixed(0)}%`;
+              items.push({ cls: 'diag-green', text: '<strong>✅ Ótima relação Produção × Custo:</strong> sua produção por matriz dilui bem os gastos. Mantenha o padrão nutricional e foque em qualidade do leite para ganhar bonificação.' });
+            } else if (m.status === 'verde' && m.mediaVaca < 10) {
+              relStatusEl.textContent = '🟡 Custo bom, baixa produção';
+              relSubEl.textContent = `${m.mediaVaca.toFixed(1)} L/matriz • Custo ${m.pctCusto.toFixed(0)}%`;
+              items.push({ cls: 'diag-yellow', text: `<strong>📈 Potencial de ganho na nutrição:</strong> seus custos estão sob controle, mas a média está em ${m.mediaVaca.toFixed(1)} L/matriz/dia. Melhorar o volumoso e o sal mineral pode elevar bastante o lucro.` });
+            } else if (m.mediaVaca < 10) {
+              relStatusEl.textContent = '🔴 Custo alto + Baixa produção';
+              relSubEl.textContent = `${m.mediaVaca.toFixed(1)} L/matriz • Custo ${m.pctCusto.toFixed(0)}%`;
+              items.push({ cls: 'diag-red', text: '<strong>🚨 Prioridade máxima:</strong> custo alto com baixa produção por matriz. Revise a dieta, separe as vacas que dão mais leite e evite dar ração cara para animais de baixa resposta.' });
+            } else {
+              relStatusEl.textContent = '🟡 Boa produção, custo alto';
+              relSubEl.textContent = `${m.mediaVaca.toFixed(1)} L/matriz • Custo ${m.pctCusto.toFixed(0)}%`;
+              items.push({ cls: 'diag-yellow', text: '<strong>💰 Foco em reduzir custos:</strong> as matrizes produzem bem, mas os gastos estão comendo a margem. Invista em volumoso próprio (capiaçu/silagem/palma) e compra coletiva de farelo.' });
+            }
+
+            if (m.alimStatus === 'vermelho') {
+              items.push({ cls: 'diag-red', text: `<strong>🌾 Alimentação crítica (${m.pctAlimReceita.toFixed(0)}% da venda):</strong> mais da metade da venda está indo para ração/comida. Aumente a proporção de volumoso de qualidade (60–70% da dieta) e ajuste o concentrado por produção.` });
+            } else if (m.alimStatus === 'amarelo') {
+              items.push({ cls: 'diag-yellow', text: `<strong>🌾 Atenção à alimentação (${m.pctAlimReceita.toFixed(0)}% da venda):</strong> revise sobras no cocho e balanceie energia + proteína para voltar abaixo de 45% da venda.` });
+            } else {
+              items.push({ cls: 'diag-green', text: `<strong>🌾 Alimentação equilibrada (${m.pctAlimReceita.toFixed(0)}% da venda):</strong> composição atual de ${m.pctAlimCusto.toFixed(0)}% dos custos totais está dentro de uma faixa saudável.` });
+            }
+          } else {
+            relStatusEl.textContent = 'Parcial';
+            relSubEl.textContent = 'Falta produção/preço';
+          }
+
+          if (m.aguaDia === 0) {
+            items.push({ cls: '', text: '<strong>💧 Nível de água não informado:</strong> preencha quantos litros de água cada animal lactante recebe por dia para avaliar se precisa aumentar a oferta.' });
+          } else if (m.aguaStatus === 'vermelho') {
+            items.push({ cls: 'diag-red', text: `<strong>💧 Água insuficiente (${m.aguaDia} L/dia vs meta ~${m.aguaMeta} L/dia):</strong> aumente urgente a oferta de água limpa e fresca na sombra. Falta de água reduz o consumo de ração e derruba o leite na hora.` });
+          } else if (m.aguaStatus === 'amarelo') {
+            items.push({ cls: 'diag-yellow', text: `<strong>💧 Aumentar água (${m.aguaDia} L/dia vs meta ~${m.aguaMeta} L/dia):</strong> coloque bebedouros mais próximos do cocho e verifique a limpeza para os animais beberem mais.` });
+          } else {
+            items.push({ cls: 'diag-green', text: `<strong>💧 Água no nível ideal (${m.aguaDia} L/dia):</strong> manter estável! Água limpa e à vontade sustenta a produção diária.` });
+          }
+        }
+        diagListEl.innerHTML = items.map(it => `<li class="diag-item ${it.cls}">${it.text}</li>`).join('');
+      }
 
       saveAll();
     }
@@ -7268,6 +7720,7 @@
         cPreco: document.getElementById('c-preco').value,
         cAlim: document.getElementById('c-alim').value,
         cOutros: document.getElementById('c-outros').value,
+        cAgua: document.getElementById('c-agua') ? document.getElementById('c-agua').value : '0',
         cMetaExtra: document.getElementById('c-meta-extra').value,
         cpfChecks,
         transactions,
@@ -7320,6 +7773,7 @@
           if (d.cPreco !== undefined) document.getElementById('c-preco').value = d.cPreco;
           if (d.cAlim !== undefined) document.getElementById('c-alim').value = d.cAlim;
           if (d.cOutros !== undefined) document.getElementById('c-outros').value = d.cOutros;
+          if (d.cAgua !== undefined && document.getElementById('c-agua')) document.getElementById('c-agua').value = d.cAgua;
           if (d.cMetaExtra !== undefined) document.getElementById('c-meta-extra').value = d.cMetaExtra;
           if (Array.isArray(d.cpfChecks)) {
             d.cpfChecks.forEach((checked, idx) => {
@@ -9619,6 +10073,7 @@
         'Online': 'Online',
         'Offline (Teclado rápido)': 'Offline (Quick pad)',
         'Área do Produtor': 'Producer Area',
+        'Produtor de Leite Clique aqui': 'Dairy Farmer — Click Here',
         'Área do Comprador': 'Buyer Area',
         'Meus Atalhos Personalizáveis': 'My Custom Shortcuts',
         'Personalizar': 'Customize',
@@ -9668,6 +10123,7 @@
         'Online': 'En línea',
         'Offline (Teclado rápido)': 'Sin conexión (Teclado rápido)',
         'Área do Produtor': 'Área del Productor',
+        'Produtor de Leite Clique aqui': 'Productor de Leche — Haz clic aquí',
         'Área do Comprador': 'Área del Comprador',
         'Meus Atalhos Personalizáveis': 'Mis Accesos Personalizables',
         'Personalizar': 'Personalizar',
@@ -9717,6 +10173,7 @@
         'Online': '在线',
         'Offline (Teclado rápido)': '离线（快捷键盘）',
         'Área do Produtor': '牧场主专区',
+        'Produtor de Leite Clique aqui': '奶农专区 — 点击进入',
         'Área do Comprador': '采购商专区',
         'Meus Atalhos Personalizáveis': '自定义快捷入口',
         'Personalizar': '自定义',
@@ -9916,31 +10373,168 @@
       if (m) m.classList.remove('open');
     }
 
-    function translateUiElements(lang) {
-      const dict = UI_DICT[lang] || {};
-      const selectors = [
-        '.story-label',
-        '.square-tile-title',
-        '.custom-section-label',
-        '.btn-backup-subtle',
-        '.back-home-btn',
-        '.card-title',
-        '.calc-mode-btn span:last-child',
-        '.lp-mode-btn span:nth-child(2)',
-        '#tab-home .btn-demo'
-      ];
-      document.querySelectorAll(selectors.join(',')).forEach(el => {
-        if (!el.dataset.i18nPt) {
-          el.dataset.i18nPt = el.textContent.trim();
+    const TEXT_ORIG_MAP = new WeakMap();
+    const TRANSLATION_CACHE_KEY = 'leitepass_i18n_cache_v1';
+    let translationCache = { en: {}, es: {}, zh: {} };
+    try {
+      const rawCache = localStorage.getItem(TRANSLATION_CACHE_KEY);
+      if (rawCache) {
+        const parsed = JSON.parse(rawCache);
+        if (parsed && typeof parsed === 'object') {
+          translationCache = { en: parsed.en || {}, es: parsed.es || {}, zh: parsed.zh || {} };
         }
-        const orig = el.dataset.i18nPt;
+      }
+    } catch (e) {}
+
+    function saveTranslationCache() {
+      try { localStorage.setItem(TRANSLATION_CACHE_KEY, JSON.stringify(translationCache)); } catch (e) {}
+    }
+
+    function shouldSkipTextNode(node) {
+      if (!node || !node.parentElement) return true;
+      const p = node.parentElement;
+      const tag = p.tagName;
+      if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT' || tag === 'CODE' || tag === 'TEXTAREA') return true;
+      if (p.closest('#tab-intl-buyer')) return true; // já tem tradução nativa dedicada
+      if (p.closest('#lang-modal')) return true; // nomes dos idiomas permanecem originais
+      if (p.id === 'lang-toggle-btn' || p.id === 'font-dec-btn' || p.id === 'font-inc-btn') return true;
+      const txt = node.nodeValue || '';
+      const trimmed = txt.trim();
+      if (!trimmed || trimmed.length < 2) return true;
+      // Ignora textos sem letras (apenas números, símbolos, emojis, R$ 0,00)
+      if (!/[A-Za-zÀ-ÿ]/.test(trimmed)) return true;
+      if (/^(R\$\s*)?[\d.,+\-%/\s]+$/.test(trimmed)) return true;
+      if (trimmed === 'LeitePass' || trimmed === 'InstaLeite' || trimmed === 'WhatsApp' || trimmed === 'Google Maps' || trimmed === 'CRMV' || trimmed === 'CEP') return true;
+      return false;
+    }
+
+    async function fetchBatchTranslations(texts, lang) {
+      const tl = lang === 'zh' ? 'zh-CN' : lang;
+      const sep = '\n|||\n';
+      const chunks = [];
+      let cur = [], curLen = 0;
+      for (const t of texts) {
+        if (curLen + t.length > 1400 && cur.length > 0) {
+          chunks.push(cur);
+          cur = [];
+          curLen = 0;
+        }
+        cur.push(t);
+        curLen += t.length + sep.length;
+      }
+      if (cur.length > 0) chunks.push(cur);
+
+      for (const chunk of chunks) {
+        if (currentLang !== lang) return; // usuário trocou de idioma durante o carregamento
+        try {
+          const joined = chunk.join(sep);
+          const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=pt&tl=${encodeURIComponent(tl)}&dt=t&q=${encodeURIComponent(joined)}`;
+          const resp = await fetch(url);
+          if (!resp.ok) continue;
+          const data = await resp.json();
+          const translatedJoined = Array.isArray(data && data[0]) ? data[0].map(part => part[0] || '').join('') : '';
+          const parts = translatedJoined.split(/\s*\|\|\|\s*/);
+          if (parts.length === chunk.length) {
+            chunk.forEach((orig, idx) => {
+              const tr = (parts[idx] || '').trim();
+              if (tr) translationCache[lang][orig] = tr;
+            });
+          } else {
+            // Fallback individual caso o separador seja alterado
+            for (const orig of chunk) {
+              if (currentLang !== lang) return;
+              const u2 = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=pt&tl=${encodeURIComponent(tl)}&dt=t&q=${encodeURIComponent(orig)}`;
+              const r2 = await fetch(u2);
+              if (!r2.ok) continue;
+              const d2 = await r2.json();
+              const tr2 = Array.isArray(d2 && d2[0]) ? d2[0].map(p => p[0] || '').join('').trim() : '';
+              if (tr2) translationCache[lang][orig] = tr2;
+            }
+          }
+        } catch (e) {}
+      }
+      saveTranslationCache();
+    }
+
+    async function translateFullPage(lang) {
+      const dict = UI_DICT[lang] || {};
+      const cache = translationCache[lang] || {};
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+      const textNodes = [];
+      let n;
+      while ((n = walker.nextNode())) {
+        if (!shouldSkipTextNode(n)) textNodes.push(n);
+      }
+
+      const missingSet = new Set();
+
+      // 1. Aplicar tradução imediata (PT original, UI_DICT ou cache) nos nós de texto
+      textNodes.forEach(node => {
+        if (!TEXT_ORIG_MAP.has(node)) {
+          TEXT_ORIG_MAP.set(node, node.nodeValue);
+        }
+        const origFull = TEXT_ORIG_MAP.get(node);
         if (lang === 'pt') {
-          el.textContent = orig;
-        } else if (dict[orig]) {
-          el.textContent = dict[orig];
+          node.nodeValue = origFull;
+          return;
+        }
+        const lead = origFull.match(/^\s*/)[0];
+        const trail = origFull.match(/\s*$/)[0];
+        const core = origFull.trim();
+        const hit = dict[core] || cache[core];
+        if (hit) {
+          node.nodeValue = lead + hit + trail;
+        } else {
+          missingSet.add(core);
         }
       });
 
+      // 2. Aplicar tradução nos placeholders de inputs e textareas
+      const phEls = Array.from(document.querySelectorAll('input[placeholder], textarea[placeholder]'))
+        .filter(el => !el.closest('#tab-intl-buyer'));
+      phEls.forEach(el => {
+        if (el.dataset.i18nOrigPh === undefined) {
+          el.dataset.i18nOrigPh = el.placeholder;
+        }
+        const origPh = el.dataset.i18nOrigPh;
+        if (lang === 'pt') {
+          el.placeholder = origPh;
+          return;
+        }
+        const hit = dict[origPh] || cache[origPh];
+        if (hit) {
+          el.placeholder = hit;
+        } else if (origPh && /[A-Za-zÀ-ÿ]/.test(origPh)) {
+          missingSet.add(origPh);
+        }
+      });
+
+      // 3. Se estiver online e houver textos ainda não traduzidos, busca em lote e aplica na hora
+      if (lang !== 'pt' && missingSet.size > 0 && navigator.onLine) {
+        const missingArr = Array.from(missingSet);
+        await fetchBatchTranslations(missingArr, lang);
+        if (currentLang !== lang) return;
+        const updatedCache = translationCache[lang] || {};
+        textNodes.forEach(node => {
+          const origFull = TEXT_ORIG_MAP.get(node);
+          if (!origFull) return;
+          const lead = origFull.match(/^\s*/)[0];
+          const trail = origFull.match(/\s*$/)[0];
+          const core = origFull.trim();
+          const hit = dict[core] || updatedCache[core];
+          if (hit) node.nodeValue = lead + hit + trail;
+        });
+        phEls.forEach(el => {
+          const origPh = el.dataset.i18nOrigPh;
+          if (!origPh) return;
+          const hit = dict[origPh] || updatedCache[origPh];
+          if (hit) el.placeholder = hit;
+        });
+      }
+    }
+
+    function translateUiElements(lang) {
+      const dict = UI_DICT[lang] || {};
       const connText = document.getElementById('conn-text');
       if (connText) {
         const online = navigator.onLine;
@@ -9948,6 +10542,7 @@
         const basePt = online ? (hasVoice ? 'Online (Voz ativada)' : 'Online') : 'Offline (Teclado rápido)';
         connText.textContent = (lang === 'pt') ? basePt : (dict[basePt] || basePt);
       }
+      translateFullPage(lang);
     }
 
     function renderIntlBuyerContent(lang) {
